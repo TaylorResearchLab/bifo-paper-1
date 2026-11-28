@@ -90,12 +90,15 @@ The build needs network access to install dependencies. Equation conversion and 
 
 The build uses Pandoc 2.19.2, the Manubot commit pinned in `environment.yml`, MathJax 3.2.2, WeasyPrint 53.4, pydyf 0.5.0 and lxml 6.1.1. The Node dependencies are pinned with integrity hashes in `build/package-lock.json`. The review environment used Node.js 24.22.3, Python 3.12.14 and PyYAML 6.0.2 for Python 3.12 compatibility. CI selects Node.js 20. The repository Conda environment retains its Python 3.11 and PyYAML 6.0 pins. Equations, figures and references come from the same source files in both environments. System font and Pango versions may affect page breaks, so output hashes are recorded for each build.
 
-For numerical provenance, verify the cohort aggregates and regenerate the supplement before building.
+For numerical provenance, verify the cohort and recovered historical aggregates and regenerate the supplement before building.
 
 ```sh
 python scripts/verify_10k_results.py --output /tmp/bifo-10k-audit.json
+python scripts/verify_sensitivity_summary.py
+python scripts/verify_historical_benchmark.py
+python scripts/verify_recovered_controls.py
 python scripts/generate_supp_tables.py --update-supplement
 bash build/build.sh
 ```
 
-The first two commands use only the Python standard library. They read committed pathway aggregates. They do not run graph propagation or permutations. CI also checks that supplementary regeneration leaves the committed manuscript tables and ST5 CSV files unchanged.
+The numerical audits and table generator use only the Python standard library. They read committed pathway aggregates. They do not run graph propagation or permutations. CI also checks that supplementary regeneration leaves the committed manuscript tables and ST5 CSV files unchanged.

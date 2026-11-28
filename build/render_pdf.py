@@ -65,7 +65,7 @@ def standalone_document(source: Path, image_root: Path, node: str) -> tuple[byte
         image_count += 1
     for table in document.xpath("//table"):
         headers = [" ".join(e.itertext()).strip().lower() for e in table.xpath(".//thead/tr[1]/th")]
-        wide = next((i for i, name in enumerate(headers) if "pathway" in name or name in {"script", "file", "predicate"}), None)
+        wide = next((i for i, name in enumerate(headers) if "pathway" in name or name in {"script", "file", "predicate", "method", "arm"}), None)
         if wide is not None and len(headers) >= 4:
             for old in table.findall("colgroup"):
                 table.remove(old)
@@ -75,6 +75,12 @@ def standalone_document(source: Path, image_root: Path, node: str) -> tuple[byte
                 col = etree.SubElement(group, "col")
                 col.attrib["style"] = f"width:{name_width if i == wide else (100-name_width)/(len(headers)-1):.4f}%"
             table.insert(0, group)
+        following = table.getnext()
+        if following is not None and following.tag == "p" and re.match(
+            r"Table\s+[A-Za-z0-9.]+\.", " ".join(following.itertext()).strip()
+        ):
+            table.attrib["style"] = table.get("style", "") + ";break-after:avoid;"
+            following.attrib["style"] = following.get("style", "") + ";break-before:avoid;"
     head = document.find("head")
     if head is None:
         head = etree.Element("head")

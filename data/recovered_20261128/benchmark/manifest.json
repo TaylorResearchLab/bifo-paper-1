@@ -1,0 +1,483 @@
+{
+  "purpose": "Historical curated benchmark source reconciliation",
+  "created_utc": "2026-11-28",
+  "analysis_repository": "TaylorResearchLab/bifo-graph",
+  "status": "Historical evidence. No new propagation or permutation calculation.",
+  "privacy": "No seed or heldout gene identity columns, node vectors, graph edges or patient-level records are distributed here.",
+  "sources": {
+    "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "data/benchmark/chd_curated_nodes.csv",
+      "git_blob_sha": "2d9d44675649d7b2013e39d2e31fc5f32ca3aa35",
+      "sha256": "d98dbf00a0793445f8a9570ce2d3e1cadd8006b04c868f767f805f1a11b39dd1",
+      "bytes": 4354989,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_full.csv": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/pathway_scores_full.csv",
+      "git_blob_sha": "bd8f9e6d8252ae8440a3f351ee407131db4dee01",
+      "sha256": "97d66b5ef60b31ab5f50097e4f67877dad1521bc13ee38d2db4ca829d9a9de87",
+      "bytes": 256271,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_full.csv"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_full.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/pathway_metrics_full.json",
+      "git_blob_sha": "575629fa1755a8657772389c55c4db1963ccbf8e",
+      "sha256": "940f7f2bce1ee6b698321bdf1f2d520eb057c27e945d9431fe58b34ca3d2b117",
+      "bytes": 53382,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_full.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_full.json",
+      "git_blob_sha": "bbd1bd6760ed69fab61114fd08d8ddbe2430d272",
+      "sha256": "42e7ec2d956ec02b11b52a028fe1289e81a5aff43237ab63ad67815203c79f34",
+      "bytes": 6624,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full_scores_cond.npy": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_full_scores_cond.npy",
+      "git_blob_sha": "59cc0bee56349ac49902df74b659ee2ced7d30f7",
+      "sha256": "8aea34ff71e53c1d3dbb8c3929d5c7326091803d616b9138688feaac180b229f",
+      "bytes": 276312,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full_scores_cond.npy"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full_scores_raw.npy": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_full_scores_raw.npy",
+      "git_blob_sha": "42992630288c03df878d9e671730bab7153e3664",
+      "sha256": "7d8feb56b6d563061340aa824ba0693b2bfd32e83e82a0ad12fb883768e4c4fe",
+      "bytes": 276312,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full_scores_raw.npy"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full_kept_edges.csv.zip": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_full_kept_edges.csv.zip",
+      "git_blob_sha": "9de7f377492ef27a2e81c607cfdb6cdc61c84d07",
+      "sha256": "23bc20e3fdcf4c35a854c54584216bbd26ea59f66d52edf553dde3dc3ef4bf8a",
+      "bytes": 535863,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_full_kept_edges.csv.zip"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_ablation.csv": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/pathway_scores_ablation.csv",
+      "git_blob_sha": "3a857ffb9eafa23129be21a3266656956d824515",
+      "sha256": "4a3899068184b7e2e2f864ca527fa3da90398afc62c24609ae09afbf4638ca81",
+      "bytes": 154229,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_ablation.csv"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_ablation.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/pathway_metrics_ablation.json",
+      "git_blob_sha": "fc6d0bfeb09adfd1e85801447252f2bd95ac18c9",
+      "sha256": "4a5b4e4c16fa2cff54b01380136085e0c5c3ec6e8f7529aa1673cef36525c3ee",
+      "bytes": 45383,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_ablation.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_ablation.json",
+      "git_blob_sha": "3a584f3631b5180ccd95ce1a99599b446d2132de",
+      "sha256": "fb7e90f8309a7af56d644e6e64a3e86be65c608dc63f9d127fb0674191010fa2",
+      "bytes": 6623,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation_scores_cond.npy": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_ablation_scores_cond.npy",
+      "git_blob_sha": "96bc23444e12a57d48ad3a233290e16435a09c68",
+      "sha256": "5ac46836530d6d7cca6f29f67faf83bec1b4273e127cad21f8400031aa94cc29",
+      "bytes": 276312,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation_scores_cond.npy"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation_scores_raw.npy": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_ablation_scores_raw.npy",
+      "git_blob_sha": "a6f6dc128c89ff94fea8edf0c8d3d6f5881194c6",
+      "sha256": "c897ec321e260790d8d312e4b2c80e2b75f9c09e3835ab572a6a182465815e2c",
+      "bytes": 276312,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation_scores_raw.npy"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation_kept_edges.csv.zip": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_ablation_kept_edges.csv.zip",
+      "git_blob_sha": "8d18e1df2b379934c2ccb40a6f6a753c9f1d8381",
+      "sha256": "60ded405983bf865e854fdd36ecd3301699dbcc94e0a97f0a35d841b33367845",
+      "bytes": 156316,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_ablation_kept_edges.csv.zip"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_mech.csv": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/pathway_scores_mech.csv",
+      "git_blob_sha": "0c3f9fd9d40fdfeba530d0e87be2dc200e4273b9",
+      "sha256": "1cb5bc05de14dc06fac04782a005795b1282a6aa69317debe55bcb9eadd3e176",
+      "bytes": 135143,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_mech.csv"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_mech.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/pathway_metrics_mech.json",
+      "git_blob_sha": "d910299638273cf8f9d5e7296dffd0f77f7e3b50",
+      "sha256": "334eaf662f438493965ec9b1b391ad556d29984c5e8750e07ec282cf45eca982",
+      "bytes": 43911,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_mech.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_mech.json",
+      "git_blob_sha": "79b0b1640a359abd91e200c96be23d4b801f9337",
+      "sha256": "0ffa71c97f02dcadbc9c8b6cb8e6c02836d398938484f603205688d5751f4a54",
+      "bytes": 6588,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech_scores_cond.npy": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_mech_scores_cond.npy",
+      "git_blob_sha": "98b805a25a02ec7be5979f9cbc51e4a516f31544",
+      "sha256": "c84c6aec219f93b815fc66b25af9add41bb574c70df5a7744f46d9c122021353",
+      "bytes": 276312,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech_scores_cond.npy"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech_scores_raw.npy": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_mech_scores_raw.npy",
+      "git_blob_sha": "42992630288c03df878d9e671730bab7153e3664",
+      "sha256": "7d8feb56b6d563061340aa824ba0693b2bfd32e83e82a0ad12fb883768e4c4fe",
+      "bytes": 276312,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech_scores_raw.npy"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech_kept_edges.csv.zip": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_mech_kept_edges.csv.zip",
+      "git_blob_sha": "600e7a6f798fc53d0a6b24822f99d7780b1fdca3",
+      "sha256": "c72aafd81cca993634394090e6feba0a8b3ee03a05651efb591e007de8d0af40",
+      "bytes": 535863,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_mech_kept_edges.csv.zip"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_node_index.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/results_node_index.json",
+      "git_blob_sha": "8eedff19543ff8eccf6fa6ecbdf5503b20863107",
+      "sha256": "3910c1b727e44e71a0c34895e0a08613fa144577f88a2b4a96977d9ca0a76216",
+      "bytes": 1321819,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/results_node_index.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/baseline_comparison.csv": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/baseline_comparison.csv",
+      "git_blob_sha": "55d69701b1781376ec7d4d0626c5e9e9bef6b722",
+      "sha256": "fd5701b8c7eadacf667c5b32025c4c57593952164a5f04320340aeb5af7f1c31",
+      "bytes": 347061,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/baseline_comparison.csv"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/baseline_comparison.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/baseline_comparison.json",
+      "git_blob_sha": "0bd6b204f9176232e4dca003f1db41cac3503dea",
+      "sha256": "2a08e31ff0e95accf5ac8aafd4284adba1b84fa2d0c5eb4d3910ab71a67f1156",
+      "bytes": 4874,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/baseline_comparison.json"
+    },
+    "0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/pathway_scores_full.csv": {
+      "commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "path": "results/chd_benchmark/pathway_scores_full.csv",
+      "git_blob_sha": "1cd5e7b9655c195bf904447c614692ec2dfc5a42",
+      "sha256": "ddc6087bd39abaea7e89bb90f2812a2626991052aeb46707816794a5599790fa",
+      "bytes": 15652,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/pathway_scores_full.csv"
+    },
+    "0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/pathway_metrics_full.json": {
+      "commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "path": "results/chd_benchmark/pathway_metrics_full.json",
+      "git_blob_sha": "3d9208c4fad999bf06e60d0dfe5ea9514655ccc6",
+      "sha256": "3044bee0491a78fa417175b6c40e12c18bae3e02716325ad92fc1c614e9c66cf",
+      "bytes": 36702,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/pathway_metrics_full.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/resampling_results.csv": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/resampling_results.csv",
+      "git_blob_sha": "0cab9f63452808438c55e2d33a780c3b159701f8",
+      "sha256": "eca3224824fdc3b101494452ef8120c792a75c5eae9e9a7e17d95d4cf90b9435",
+      "bytes": 914494,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/resampling_results.csv"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/resampling_summary.json": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "results/chd_benchmark/resampling_summary.json",
+      "git_blob_sha": "7ecd5d40a9b7e4bd4d5799aa39d80de3b06d5d72",
+      "sha256": "fb228ee663da69bc4c75f7e00891a9fd14c78b460bd81bee6d778797b0575591",
+      "bytes": 3663,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/resampling_summary.json"
+    },
+    "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000/results/chd_benchmark/resampling_results.csv": {
+      "commit": "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000",
+      "path": "results/chd_benchmark/resampling_results.csv",
+      "git_blob_sha": "8a01137c5f85c4530cb013058bec61c9003952a0",
+      "sha256": "0c7afaa4dbb9d8a3cac881ca920a4f7711003763ead5d6614de3ccce8bd21689",
+      "bytes": 914297,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000/results/chd_benchmark/resampling_results.csv"
+    },
+    "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000/results/chd_benchmark/resampling_summary.json": {
+      "commit": "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000",
+      "path": "results/chd_benchmark/resampling_summary.json",
+      "git_blob_sha": "beca582d418e2d7369b435543566d710d7e049c4",
+      "sha256": "4613370998386d82b388a28f973b582f9c538b2a9d6653a0efe021cf732594c5",
+      "bytes": 3700,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000/results/chd_benchmark/resampling_summary.json"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_edges_raw.csv.zip": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "data/benchmark/chd_curated_edges_raw.csv.zip",
+      "git_blob_sha": "345846828dd4642c53ada88b6a6b596df678b0f2",
+      "sha256": "69bc0cfab64763f9bc6ca47b73db4f3c4c7e5646fd12cca36efe40b144ce818c",
+      "bytes": 947844,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_edges_raw.csv.zip"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_pathway_membership_edges.csv.zip": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "data/benchmark/chd_curated_pathway_membership_edges.csv.zip",
+      "git_blob_sha": "9ac6336f37a69ff4049146e0b987907c33db71d8",
+      "sha256": "c728a817c8a288e7075ff78c4cc1c8889fc8f19db7884b1f029142c15dd88913",
+      "bytes": 348077,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_pathway_membership_edges.csv.zip"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_pathway_reference.txt": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "data/benchmark/chd_pathway_reference.txt",
+      "git_blob_sha": "1bf410dd0bdf2add477251a30365611baa93954a",
+      "sha256": "23389487d9aee9d190ea108692eee860d348948b991ae2f6f4871fcedde04192",
+      "bytes": 2221,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_pathway_reference.txt"
+    },
+    "0d18047c67d764cde82f47e738f63838eb014f68/config/pipeline_config.benchmark.yaml": {
+      "commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "path": "config/pipeline_config.benchmark.yaml",
+      "git_blob_sha": "ad151ffc5f0ed3edeed58e9b5b18a8222fa23018",
+      "sha256": "a056c7b3477d4d96d9379657c89254511abb649d71fd5a9082a91de7fc04c867",
+      "bytes": 4192,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/config/pipeline_config.benchmark.yaml"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/score_pathways.py": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "pipeline/score_pathways.py",
+      "git_blob_sha": "6fdf55938b6c3fe643c26c3ff1e306c7265e044a",
+      "sha256": "72214d5ed00667e8e37b3a6f68109be7111c64c634dd008805635e9d5ea251ac",
+      "bytes": 75803,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/score_pathways.py"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/chd_resampling_exhaustive.py": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "pipeline/chd_resampling_exhaustive.py",
+      "git_blob_sha": "8453902ed9014c83656809d40599228dc3ad5599",
+      "sha256": "6fd357e8026ef771dbc19ba1a855b08de219fe4b6db4af626a88a2f952fccf84",
+      "bytes": 31697,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/chd_resampling_exhaustive.py"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/baseline_enrichment.py": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "pipeline/baseline_enrichment.py",
+      "git_blob_sha": "3f582133a3561ce04db14d077d3b34bcdb69651a",
+      "sha256": "2995a17fab4763371d1e12bc2ed06f191b61b097235ec080e139b3aa1e685b3d",
+      "bytes": 36679,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/baseline_enrichment.py"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/bifo_conditioning.py": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "pipeline/bifo_conditioning.py",
+      "git_blob_sha": "6bcc7ee25fad4bb30b870d93cd9f917d7db23fdf",
+      "sha256": "f31f3c66712b216d1600a6ba83409635db7476ef0be24ad8c5521804bbd7ea05",
+      "bytes": 42668,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/bifo_conditioning.py"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/REPRODUCE.md": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "REPRODUCE.md",
+      "git_blob_sha": "d1a13635567415c6c3842cb8d7a231ba39e07ae6",
+      "sha256": "59717f11ad712e66aa53775b850ff3bbbbd2cf2c0b3361fd8a4de611c27b63ba",
+      "bytes": 25468,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/REPRODUCE.md"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/BENCHMARK_MANIFEST.md": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "BENCHMARK_MANIFEST.md",
+      "git_blob_sha": "8d85d89a302abf0d0dd7e254b7860f9b4e4e1762",
+      "sha256": "6466c71fbab7aba4f5a8a097a3bbb62193de06c433cd7369057cf22d819579a9",
+      "bytes": 3172,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/BENCHMARK_MANIFEST.md"
+    },
+    "cbb86aa0ca84a805052301d3039423229f2840b6/config/bifo_mapping.yaml": {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "path": "config/bifo_mapping.yaml",
+      "git_blob_sha": "460f282dde18b66ddb61855eece81838e65a46c2",
+      "sha256": "f8a29ed77debc407f886aabe46aba63e1f5db6a028a9d6c4c2c7ec5faef00910",
+      "bytes": 80337,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/cbb86aa0ca84a805052301d3039423229f2840b6/config/bifo_mapping.yaml"
+    },
+    "0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/last_command.txt": {
+      "commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "path": "results/chd_benchmark/last_command.txt",
+      "git_blob_sha": "1f76839e45cbff71dd0df9c4ff97021aaa190265",
+      "sha256": "f14bf6a6a18532f84524fb12673d6ddd66e1bd029ff50f7dfc8ff7de3ab317ea",
+      "bytes": 1404,
+      "url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/last_command.txt"
+    }
+  },
+  "derived_files": [
+    {
+      "file": "cbb86aa_scores_full.csv",
+      "rows": 550,
+      "sha256": "beb9797aaa4ee42a0e3f2fd562b50939705067b8550b1abc85dc545add21cde9",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_full.csv",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv"
+      ],
+      "transformation": "Retained listed pathway aggregates verbatim; removed contributing_seeds and unused fields. Added source_order from first eligible pathway occurrence in nodes.csv to preserve stable ranking ties."
+    },
+    {
+      "file": "cbb86aa_metrics_full.json",
+      "sha256": "1048264a0866ae8b68dbad42601ec5a2d6e22d7f5a69770fa79ced6ba9174819",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_full.json"
+      ],
+      "transformation": "Retained parameters and metrics; omitted top_50 records containing seed identifiers."
+    },
+    {
+      "file": "cbb86aa_scores_ablation.csv",
+      "rows": 550,
+      "sha256": "c70c48e63bd60f60214974edb1d0fa61053d6ccb3661242e2b1a955e0d771cba",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_ablation.csv",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv"
+      ],
+      "transformation": "Retained listed pathway aggregates verbatim; removed contributing_seeds and unused fields. Added source_order from first eligible pathway occurrence in nodes.csv to preserve stable ranking ties."
+    },
+    {
+      "file": "cbb86aa_metrics_ablation.json",
+      "sha256": "896b2bb4f360ad16b45276eb1dd0132d7571c979fd7a857bc4f3e1b144149734",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_ablation.json"
+      ],
+      "transformation": "Retained parameters and metrics; omitted top_50 records containing seed identifiers."
+    },
+    {
+      "file": "cbb86aa_scores_mech.csv",
+      "rows": 550,
+      "sha256": "276ce872c18a03eec56f11cc0aa3c4a2ab82d3223ad12cf7d7451961a72d8b6a",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_scores_mech.csv",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv"
+      ],
+      "transformation": "Retained listed pathway aggregates verbatim; removed contributing_seeds and unused fields. Added source_order from first eligible pathway occurrence in nodes.csv to preserve stable ranking ties."
+    },
+    {
+      "file": "cbb86aa_metrics_mech.json",
+      "sha256": "72159ddbfbd36fe8b65bc31f1b587ede94d7aeb321ee867a4ead26a4a2433cc2",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/pathway_metrics_mech.json"
+      ],
+      "transformation": "Retained parameters and metrics; omitted top_50 records containing seed identifiers."
+    },
+    {
+      "file": "cbb86aa_baseline_ranks.csv",
+      "rows": 2200,
+      "sha256": "76f064ab4ae7c510af5b5a43de1404451f61a9f9714bd63bee9f69c0a7997ceb",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/baseline_comparison.csv"
+      ],
+      "transformation": "Retained aggregate ranking rows for B0, B3, B3b and BIFO only. Excluded the invalid standalone Fisher comparisons."
+    },
+    {
+      "file": "cbb86aa_baseline_metrics.json",
+      "sha256": "cd8d169ed0a61a172b6062fbbe0643b24a44bfa365174dbf1f3ce286fa1e74a6",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/baseline_comparison.json"
+      ],
+      "transformation": "Retained parameters and non-Fisher method metrics. Excluded the invalid standalone Fisher comparisons."
+    },
+    {
+      "file": "may6_scores_full.csv",
+      "rows": 32,
+      "sha256": "f5dcef23e8388406d7fd9498c1a4cdd952bf5a3e82e56d84655576cbd6a8c977",
+      "sources": [
+        "0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/pathway_scores_full.csv",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv"
+      ],
+      "transformation": "Retained listed pathway aggregates verbatim; removed seed identifiers. Added source_order as above."
+    },
+    {
+      "file": "may6_metrics_full.json",
+      "sha256": "dbfedf3d27c69ee3d6a995502d96f6e9d9e31ce605fda4a3cc1a4645381f550c",
+      "sources": [
+        "0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/pathway_metrics_full.json"
+      ],
+      "transformation": "Retained parameters and metrics only."
+    },
+    {
+      "file": "cbb86aa_resampling.csv",
+      "rows": 3003,
+      "sha256": "2186cf990342aeef2b6dcde0b83e41caadf85bfaa3a9f52fbdc761cb1877c3fa",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/resampling_results.csv"
+      ],
+      "transformation": "Removed seeds and heldout identity strings. split_id contains only combinatorial indices 0 through 14. All aggregate metric strings retain source precision."
+    },
+    {
+      "file": "cbb86aa_resampling_summary.json",
+      "sha256": "9a37d8361f9425520fb4b9b9343037202c258bbdf0909d10764bb70924ee4acb",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/results/chd_benchmark/resampling_summary.json"
+      ],
+      "transformation": "Removed seeds and heldout identity strings from original_split; retained all aggregate statistics."
+    },
+    {
+      "file": "b5bb2f8_resampling.csv",
+      "rows": 3003,
+      "sha256": "1107278da4b3543fbb691c8719437c8aa1bfc9aa0ad4f72d609ff5a4c488d1c8",
+      "sources": [
+        "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000/results/chd_benchmark/resampling_results.csv"
+      ],
+      "transformation": "Removed seeds and heldout identity strings. split_id contains only combinatorial indices 0 through 14. All aggregate metric strings retain source precision."
+    },
+    {
+      "file": "b5bb2f8_resampling_summary.json",
+      "sha256": "14e2f06b7c7ec929e8a6af3d7b73af9288367f102fe3366566ddebb997e4f782",
+      "sources": [
+        "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000/results/chd_benchmark/resampling_summary.json"
+      ],
+      "transformation": "Removed seeds and heldout identity strings from original_split; retained all aggregate statistics."
+    },
+    {
+      "file": "membership_universe.csv",
+      "rows": 567,
+      "sha256": "2c91202c4bb5e86bec552a82f3f5bc55dda9762b2158ce89de7f7afc5cdbc417",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_edges_raw.csv.zip",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_pathway_membership_edges.csv.zip",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_curated_nodes.csv",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/data/benchmark/chd_pathway_reference.txt",
+        "0d18047c67d764cde82f47e738f63838eb014f68/config/pipeline_config.benchmark.yaml"
+      ],
+      "transformation": "Reconstructed distinct member counts only from archived edge rows and documented predicates; no PPR. Union of historical563 and current32 IDs contains567 entries. Source-aware counts require matching pathway SAB and HGNC member SAB."
+    },
+    {
+      "file": "experiment_definitions.json",
+      "sha256": "edae239ec493d1c4e3561026d374d5acdab14de44cd2ec35e142777542030755",
+      "sources": [
+        "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/score_pathways.py",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/chd_resampling_exhaustive.py",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/baseline_enrichment.py",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/pipeline/bifo_conditioning.py",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/REPRODUCE.md",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/BENCHMARK_MANIFEST.md",
+        "cbb86aa0ca84a805052301d3039423229f2840b6/config/bifo_mapping.yaml",
+        "0d18047c67d764cde82f47e738f63838eb014f68/config/pipeline_config.benchmark.yaml",
+        "0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/last_command.txt"
+      ],
+      "transformation": "Aggregate definitions and exact Git blob comparisons from recovered source and saved artifacts. Transition message is preserved as provenance, not accepted as validation of every replaced experiment."
+    }
+  ]
+}

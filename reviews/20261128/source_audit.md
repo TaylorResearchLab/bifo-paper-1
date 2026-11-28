@@ -1,5 +1,7 @@
 # BIFO frozen result audit
 
+This record describes the initial frozen-source inspection. Subsequent recovery is documented in [the historical benchmark audit](historical_benchmark_audit.md), [the sensitivity audit](sensitivity_audit.md) and [the HPC assessment](hpc_inventory_assessment.md). Those records resolve the earlier missing 563-pathway resampling source and identify the separate 550-pathway primary experiment.
+
 The 10,000-permutation cohort results are internally consistent at `TaylorResearchLab/bifo-graph` commit `0d18047c67d764cde82f47e738f63838eb014f68`. Other files in the same repository preserve earlier analyses. Cohort results, legacy baselines and the curated benchmark therefore require separate provenance.
 
 ## Verified cohort values

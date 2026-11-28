@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reproduce cohort ST3-ST5 from frozen 10,000-permutation outputs.
+"""Reproduce curated ST1-ST2 and cohort ST3-ST5 from completed outputs.
 
 Run `python scripts/generate_supp_tables.py --update-supplement` from the
 manuscript repository. First import accepts `--import-frozen /path/to/bifo-graph`.
 The import retains numeric CSV strings and records source SHA-256 hashes.
 It includes pathway aggregates and excludes contributing seed identifiers.
 This script reads completed outputs. It does not run propagation/permutations.
-The curated benchmark tables ST1-ST2 are maintained separately.
+The curated tables use the separately recovered historical 550-pathway run.
 """
 
 from __future__ import annotations
@@ -135,6 +135,61 @@ def probability(value):
     return f"{float(value):.3e}" if float(value) < .001 else f"{float(value):.5f}"
 
 
+def render_benchmark_tables():
+    data = ROOT / "data/recovered_20261128/benchmark"
+    manifest = json.loads((data / "manifest.json").read_text())
+    required = {f"cbb86aa_scores_{arm}.csv" for arm in ("full", "ablation", "mech")}
+    required.add("cbb86aa_baseline_ranks.csv")
+    recorded = {item["file"]: item for item in manifest["derived_files"]}
+    for name in required:
+        if sha256(data / name) != recorded[name]["sha256"]:
+            raise ValueError("Recovered benchmark hash mismatch: " + name)
+    lines = ["### ST1: Top-10 ranked pathways per propagation arm, curated CHD benchmark", "",
+        "These tables reproduce the historical primary experiment at analysis commit "
+        "`cbb86aa0ca84a805052301d3039423229f2840b6`. Its scoring universe contains 550 pathways "
+        "and 18 eligible CHD references. Membership sizes range from 8 to 300. The separate "
+        "563-pathway exhaustive analysis uses a broader membership filter. "
+        "Scores are conditioned direct PPR divided by the square root of member count. "
+        "Equal scores retain the source node order. A check mark identifies a reference pathway.", ""]
+    for arm, label in (("full", "BIFO-PPR full arm"), ("ablation", "Raw-input ablation")):
+        rows = read_csv(data / f"cbb86aa_scores_{arm}.csv")
+        if len(rows) != 550 or sum(truth(row["in_chd_set"]) for row in rows) != 18:
+            raise ValueError("Historical primary universe mismatch: " + arm)
+        rows.sort(key=lambda row: (-float(row["degree_norm"]), int(row["source_order"])))
+        rendered = [[rank, row["name"], row["sab"], f"{float(row['degree_norm']):.4e}",
+                     row["member_gene_count"], "✓" if truth(row["in_chd_set"]) else ""]
+                    for rank, row in enumerate(rows[:10], 1)]
+        lines.extend([f"**{label}**", "", table(["Rank", "Pathway", "SAB", "degree_norm", "Members", "Ref."], rendered), ""])
+    mech = read_csv(data / "cbb86aa_scores_mech.csv")
+    if len(mech) != 550 or any(float(row["degree_norm"]) != 0 or float(row["direct"]) != 0 for row in mech):
+        raise ValueError("Mechanistic zero-score result differs from the recovered export")
+    lines.extend(["**Mechanistic arm**", "",
+        "All 550 direct and degree-normalized pathway scores equal zero. Ranking metrics are unevaluable "
+        "because every pathway is tied. The raw-input ablation retains 1,106 Pathway Contribution edges "
+        "compared with 43,698 in the full arm.", "",
+        "### ST2: Recovered primary benchmark method rankings", "",
+        "The following top-20 rankings use the same 550-pathway historical universe with 18 eligible references. "
+        "The score column contains the recorded degree-weighted overlap, preranked enrichment score or "
+        "degree-normalized pathway score for the indicated method. Complete aggregate rankings and source "
+        "hashes are in `data/recovered_20261128/benchmark`.", "",
+        "The earlier standalone Fisher output uses an inconsistent query and background. Its previous tables "
+        "are preserved in `archive/supplementary_benchmark_before_recovery_20261128.md`. A valid matched "
+        "Fisher comparison requires a background that includes eligible query genes. Section SM3 describes "
+        "the separately implemented resampling and external Fisher comparisons.", ""])
+    baseline = read_csv(data / "cbb86aa_baseline_ranks.csv")
+    for method, label in (("degree_overlap", "Degree-weighted seed overlap"),
+                          ("raw_ppr_gsea", "Preranked enrichment of raw PPR gene scores"),
+                          ("cond_ppr_gsea", "Preranked enrichment of conditioned PPR gene scores"),
+                          ("bifo_full", "BIFO-PPR degree-normalized pathway score")):
+        rows = sorted((row for row in baseline if row["method"] == method), key=lambda row: int(row["rank"]))
+        if len(rows) != 550 or [int(row["rank"]) for row in rows] != list(range(1, 551)):
+            raise ValueError("Incomplete historical baseline ordering: " + method)
+        rendered = [[row["rank"], row["name"], row["sab"], f"{float(row['stat']):.6g}",
+                     row["pathway_size"] or "NA", "✓" if truth(row["in_chd_set"]) else ""] for row in rows[:20]]
+        lines.extend([f"**{label}**", "", table(["Rank", "Pathway", "SAB", "Recorded score", "Members", "Ref."], rendered), ""])
+    return "\n".join(lines)
+
+
 def render_st3(cohorts):
     lines = ["### ST3: Top 20 pathways by BIFO-PPR score in the KF cohorts", "",
         "Pathways are ordered by descending degree_norm in the complete scored universe. "
@@ -197,7 +252,7 @@ def main():
     parser.add_argument("--data-directory", type=Path, default=ROOT / "data/frozen_10k")
     parser.add_argument("--import-frozen", type=Path, help="Pinned analysis checkout or verified downloaded file tree")
     parser.add_argument("--update-supplement", action="store_true")
-    parser.add_argument("--output", type=Path, default=ROOT / "output/supp_tables_ST3_ST5.md")
+    parser.add_argument("--output", type=Path, default=ROOT / "output/supp_tables_ST1_ST5.md")
     args = parser.parse_args()
     if args.import_frozen:
         import_frozen(args.import_frozen, args.data_directory)
@@ -208,7 +263,7 @@ def main():
         if sha256(args.data_directory / entry["path"]) != entry["sha256"]:
             raise ValueError(f"Input hash mismatch: {entry['path']}")
     cohorts = {c: load_cohort(args.data_directory, c) for c in COHORTS}
-    content = "\n".join([render_st3(cohorts), render_st4(cohorts), render_st5()])
+    content = "\n".join([render_benchmark_tables(), render_st3(cohorts), render_st4(cohorts), render_st5()])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(content, encoding="utf-8")
     for letter, (name, cohort) in zip("ab", cohorts.items()):
@@ -218,7 +273,7 @@ def main():
     if args.update_supplement:
         path = ROOT / "content/07.supplementary.md"
         original = path.read_text()
-        start, end = original.index("### ST3:"), original.index("### ST6:")
+        start, end = original.index("### ST1:"), original.index("### ST6:")
         path.write_text(original[:start] + content + "\n" + original[end:], encoding="utf-8")
     for name, cohort in cohorts.items():
         print(f"{name}: {len(cohort['rows'])} scored, {len(cohort['calibrated'])} calibrated, "

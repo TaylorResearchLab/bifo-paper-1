@@ -57,9 +57,12 @@ jobs:
         if: github.event.inputs.BUILD_PDF != 'false'
         run: npm ci --prefix build --ignore-scripts --no-audit --no-fund
 
-      - name: Verify frozen cohort results and supplement
+      - name: Verify recovered results and supplement
         run: |
           python scripts/verify_10k_results.py --output "$RUNNER_TEMP/10k_numeric_audit.json"
+          python scripts/verify_sensitivity_summary.py
+          python scripts/verify_historical_benchmark.py
+          python scripts/verify_recovered_controls.py
           python scripts/generate_supp_tables.py --update-supplement
           git diff --exit-code -- content/07.supplementary.md data/frozen_10k/supplementary_data_ST5*.csv
 

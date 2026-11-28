@@ -20,27 +20,17 @@ The report is written to `reviews/20261128/10k_numeric_audit.json`. The source f
 
 ## Curated benchmark source
 
-The manuscript describes 563 scored pathways and 18 reference pathways. The archived history of `results/chd_benchmark/pathway_metrics_full.json` contains 550/18 in four earlier revisions and 32/14 in the May 6 replacement. The corresponding evidence is recorded in `benchmark_history_audit.json`.
+The historical benchmark files have been recovered from Git history. Analysis commit `cbb86aa0ca84a805052301d3039423229f2840b6` contains a 550-pathway primary experiment and a separate 563-pathway exhaustive resampling experiment. Both contain 18 eligible reference pathways. The current HPC checkout contains the later 32-pathway experiment with 14 eligible references.
 
-Recover the matching completed run from the original HPC workspace or another analysis archive. These are the required result files.
+The 550-pathway scoring universe uses merged raw and added pathway-membership edges with the recorded vocabulary/name exclusions and size limits of 8 to 300. The 563-pathway resampling universe retains 13 additional entries because its membership builder uses different vocabulary/name filtering. The later 32-pathway universe uses raw membership edges, size limits of 3 to 300 and canonical/cardiac collection filters. Reconstruction of the membership maps reproduces both the earlier and later scored pathway sets and member counts without PPR. Full and mechanistic PPR vectors have identical hashes across these versions.
 
-| Artifact | Required content |
-| --- | --- |
-| `pathway_scores_full.csv` | Complete pathway identifiers, membership counts, direct scores, degree-normalized scores, reference flags and available null statistics |
-| `pathway_scores_ablation.csv` and `pathway_scores_mech.csv` | The same fields for the two comparison arms with the same declared pathway universe |
-| `pathway_metrics_full.json`, `pathway_metrics_ablation.json` and `pathway_metrics_mech.json` | Scored and reference counts, ranking metrics, scoring parameters and permutation counts for the corresponding score files |
-| `results_full.json`, `results_ablation.json` and `results_mech.json` | Aggregate graph counts, retained edge classes and held-out recovery metrics for those same runs |
-| `chd_resampling_summary.json` and the associated resampling table | Aggregate results for the declared 3,003 splits with their scored universe and reference count |
-| `baseline_comparison.csv` and `baseline_comparison.json` | Valid comparison statistics against the same declared pathway universe with a documented query and background |
-| Run manifest or archived commands and log | Analysis commit, configuration and ontology versions, export and reference hashes, seed/held-out counts, file hashes and execution dates |
+The historical score tables and split-level aggregates support arithmetic reconstruction of their reported metrics. Their final scientific comparison requires an explicit choice of pathway universe and compatible score definitions. The stored rank-improvement statistic compares raw direct PPR ranks with conditioned degree-normalized ranks. It therefore combines conditioning and normalization. The manuscript now distinguishes the 550-pathway primary analysis from the 563-pathway exhaustive analysis.
 
-Older runs may use `resampling_summary.json` and `resampling_results.csv` without the `chd_` prefix. Match files by their recorded inputs and hashes rather than by their names alone. The frozen resampling tables contain `seeds` and `heldout` columns. Retain those identifiers within the private analysis workspace. Public review data need only split identifiers, aggregate scores and provenance hashes.
+The raw-input ablation retains 1,106 Pathway Contribution edges compared with 43,698 in the full graph. It removes the added membership export while retaining pathway links already in the raw graph. The mechanistic arm assigns zero direct and degree-normalized scores to every pathway. Its arbitrary tied ordering is treated as unevaluable.
 
-The matching score files should account for all 563 pathways and identify the 18 reference members. Their reported precision, enrichment and rank improvements should follow from those rows. If the intended analysis instead used 550 or 32 pathways, record that scientific choice explicitly and align the manuscript, figures and supplementary tables to that complete run. These alternatives change the evaluated pathway universe.
+The historical benchmark tables and Figures 3, 5 and 6 have been regenerated from the recovered aggregates. The remaining benchmark requirements are a declared final scoring universe, a valid matched Fisher comparison and a comparison using the same normalization in both propagation arms. Recovered aggregate sources and their manifests are preserved under `data/recovered_20261128/benchmark`. The historical resampling exports omit seed and heldout identity columns from public review data. Complete private inputs remain in the original analysis workspace.
 
-Two arm definitions require particular attention. The archived raw-input ablation retains 1,106 Pathway Contribution edges compared with 43,698 in the full graph. It removes the added membership export while retaining pathway links already in the raw graph. The archived mechanistic arm assigns zero direct and degree-normalized scores to every pathway. Its reported P@10 of 0.50 results from ordering tied zero scores. A zero-score arm can document loss of pathway-node signal; its arbitrary ranking cannot measure pathway recovery.
-
-If the matching completed benchmark cannot be recovered, the bounded replacement is a rerun of the selected curated experiment and its associated comparisons with an explicitly chosen universe. The verified KF-CHD and KF-NBL 10K calculations can remain frozen.
+Future analysis changes belong in `bifo-flow`. The preserved `bifo-graph` and `bifo-ppr` repositories provide the original source record. The verified KF-CHD and KF-NBL 10K calculations remain frozen.
 
 ## Valid KF-NBL Fisher comparison
 
@@ -65,24 +55,32 @@ A deterministic Fisher recalculation from validated k, K, n and N requires no gr
 
 ## Additional source checks
 
-The aggregate data behind the extended-context figure require recovery. Retain source identifiers, entity class, score definition and the distribution used to standardize those scores in the private analysis workspace. The existing image and biological interpretations remain historical review material pending this check.
+The canonical node-score file for Figure 11 has been located on HPC. The pinned exporter defines `z_global_nonseed` relative to positive-score HGNC genes outside the seed set and uses a population standard deviation. The plotting code reads this saved field. Its subtitle counts nodes before class filtering and HGNC sampling. Its historical compound class also includes clinical-vocabulary concepts. Methods 16 now describes these rules. `extended_context_source_audit.md` records the code and hashes.
+
+Run `scripts/export_hpc_review_evidence.py` to verify the count, reference moments, selected non-gene labels and class distributions from the existing node table. The same helper hashes both canonical pathway score CSVs. See the next-step command in `hpc_inventory_assessment.md`. The resulting JSON supplies aggregate evidence while seed identities and HGNC identifiers remain on HPC.
 
 The shared-gene count of 570 was reported against a 1,287-gene CHD list. The canonical graph analysis uses 1,276 resolved seeds. Recover identifiers at each resolution stage before reporting overlap for the canonical gene sets.
 
 ## Methods 5.4 sensitivity grid provenance
 
-The numerical claims for the KF-CHD sensitivity grid have not been independently verified in this reconciliation. Recover the completed 20-cell grid covering M1–M4 and A1–A5. The MAF thresholds are ≤10⁻⁵, ≤10⁻⁴, ≤10⁻³ and ≤10⁻². The restart probabilities are 0.15, 0.30, 0.50, 0.70 and 0.85. M3/A3 is the canonical reference. A manifest should link that reference to its frozen outputs and identify the other 19 cells.
+The aggregate summaries for all 20 cells have been recovered from analysis commit `e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c`. The JSON has an exact hash match to the HPC copy. The CSV and JSON agree on their shared values. `scripts/verify_sensitivity_summary.py` checks source hashes, cell coverage, per-tier counts and the canonical M3/A3 comparison. The audit and findings are recorded in `sensitivity_audit.json` and `sensitivity_audit.md`.
+
+The grid covers MAF thresholds of 10⁻⁵, 10⁻⁴, 10⁻³ and 10⁻² and restart probabilities of 0.15, 0.30, 0.50, 0.70 and 0.85. Stored WP_CILIOPATHIES rank is 1 throughout. The scored pathway counts are 1,729, 1,916, 1,988 and 2,014 across MAF tiers. Null z ranges from 8.30 to 13.89. The maximum within-tier range is 0.173. These values correct the earlier common-universe and range claims.
+
+The remaining computational provenance requires the following records.
 
 | Artifact | Required content |
 | --- | --- |
-| `figures/sensitivity/sweep_summary.csv` and any corresponding `sweep_summary.json` | One row for each of the 20 cells with MAF, restart probability, input and effective seed counts, scored and calibrated pathway counts, and WP_CILIOPATHIES score, null z, empirical p, BH q and defined ranks |
-| Outputs under `runs/sweep_chd_mafalpha/cell_M{m}_A{a}/` or the actual archived locations | Complete pathway score tables, pathway metrics, conditioning summaries and execution logs for each cell. Recover the actual filenames from the run manifest if they differ from these documented paths. |
-| Per-cell configuration and execution record | Exact analysis commit, ontology mapping, configuration files and commands. Record degree_norm scoring, membership rewiring, 10,000 permutations, random seed 42, pathway size limits of 8 to 300 and the retained canonical collection prefixes. Include the scripts used to prepare, execute and aggregate the grid. |
-| Input provenance for each MAF row | Seed files before and after burden exclusions and identifier resolution, graph node and edge exports, membership definitions and the 17-pathway cilia reference. Record hashes and versions. Identify inputs shared across restart probabilities and any inputs that change between MAF rows. Private identifiers can remain in the analysis workspace. |
+| Per-cell pathway score and metric exports | Complete tables for independent reranking and BH verification across the grid |
+| Execution record | Analysis commit, configuration, commands, permutation count, random seed and software versions |
+| Inputs for each MAF tier | Seed counts before and after exclusions and identifier resolution, graph export hashes, membership definitions and reference hashes |
+| Grid aggregation code | The mapping from completed cell outputs to the archived CSV and JSON summaries |
 
-These records are needed to assess the reported resolved seed counts of 670, 1,034, 1,276 and 1,394; the claimed common 1,988-pathway universe; rank 1 in all 20 cells; null_z from 8.34 to 13.90; variation below 0.15 within each MAF row; and the reported increase in null_z across MAF thresholds. Distinguish rank among all scored pathways from rank among pathways passing the null-quality filter. Recovery and review of completed outputs can address these claims without rerunning the sensitivity grid.
+The HPC inventory lists the aggregate summaries. It reports no matching filenames under the expected sweep run directory. That result describes the inventory's filename rules. Input identifiers can remain in the original analysis workspace.
 
 ## HPC file inventory
+
+The first inventory has been received and assessed. See `hpc_inventory_assessment.md` and its accompanying JSON for the actual results. The next requested file is `bifo_hpc_review_evidence.json` from the narrow aggregate helper. The command below documents the initial inventory procedure for reuse.
 
 The recorded HPC project root is `/mnt/isilon/taylor_lab/data/projects/BIFO_2026`. Completed analyses occur both within `bifo-graph/results` and in sibling work directories. Recorded locations include `runs/analysis_2026-05-04/chd`, `runs/sweep_chd_mafalpha`, `kf_chd_results`, `kf_chd_results_perm10k`, `kf_nbl_results` and `kf_nbl_results_perm10k`. The inventory searches the project root to cover these locations.
 
@@ -102,6 +100,6 @@ Default search limits are ten directory levels, 10,000 directories, 200,000 file
 
 The inventory includes both `*_standard` and `*_full` pathway exports. It also finds resampling, Fisher, sensitivity and provenance files. `node_scores.tsv.gz` is a candidate source for the extended-context figure. Archives receive metadata and, when small enough, a hash. They remain compressed.
 
-For benchmark identification, compare `metrics.n_pathways_scored` with `metrics.n_chd_in_reference`. The latter counts eligible references. `parameters.n_chd_reference` describes the supplied reference list and can differ. Retain 550/18 candidates as well as 563/18 candidates. The archived 550/18 result with top-ten enrichment 21.3889 and rank improvement 125.4444 matches two manuscript values. Matching counts and metrics identify a candidate for full provenance review.
+For benchmark identification, compare `metrics.n_pathways_scored` with `metrics.n_chd_in_reference`. The latter counts eligible references. `parameters.n_chd_reference` describes the supplied reference list and can differ. The historical 550/18 primary experiment and 563/18 exhaustive experiment have now been recovered separately. Their recorded membership filters explain the denominator difference.
 
-The initial review requires only `bifo_hpc_inventory.json`. The file list will identify which aggregate exports and configuration records to recover next.
+The initial inventory report has served its purpose. The narrow helper will next verify the canonical score hashes and the Figure 11 source aggregates.

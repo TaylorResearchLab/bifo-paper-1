@@ -1,0 +1,94 @@
+{
+  "historical_primary": {
+    "scored": 550,
+    "eligible_reference": 18,
+    "size_min": 8,
+    "size_max": 300,
+    "membership_input": "raw plus added membership export",
+    "source_vocabulary": [
+      "MSIGDB",
+      "GO",
+      "REACTOME"
+    ],
+    "excluded_name_substrings": [
+      "_Q2",
+      "_Q3",
+      "_Q4",
+      "_Q5",
+      "_Q6",
+      "MIR"
+    ],
+    "unique_member_genes": 4217
+  },
+  "historical_resampling": {
+    "scored": 563,
+    "eligible_reference": 18,
+    "size_min": 8,
+    "size_max": 300,
+    "membership_input": "raw plus added membership export",
+    "source_vocabulary_filter": false,
+    "name_filter_applied": false,
+    "optional_bifo_scores_restriction_effective": false
+  },
+  "current_primary": {
+    "scored": 32,
+    "eligible_reference": 14,
+    "size_min": 3,
+    "size_max": 300,
+    "membership_input": "raw export only",
+    "source_vocabulary": [
+      "MSIGDB"
+    ],
+    "name_prefixes": [
+      "HALLMARK_",
+      "REACTOME_",
+      "WP_",
+      "KEGG_",
+      "BIOCARTA_",
+      "PID_",
+      "BRUNEAU_",
+      "CUI_DEVELOPING_HEART_",
+      "DESCARTES_"
+    ],
+    "excluded_name_substrings": [
+      "_Q2",
+      "_Q3",
+      "_Q4",
+      "_Q5",
+      "_Q6",
+      "MIR"
+    ],
+    "unique_member_genes": 14
+  },
+  "rank_comparison": {
+    "conditioned": "degree_norm = direct conditioned PPR / sqrt(member count)",
+    "raw": "direct raw PPR without membership normalization",
+    "interpretation": "The difference combines graph conditioning and degree normalization."
+  },
+  "source_vector_git_blobs": {
+    "full_conditioned": {
+      "historical": "59cc0bee56349ac49902df74b659ee2ced7d30f7",
+      "current": "59cc0bee56349ac49902df74b659ee2ced7d30f7"
+    },
+    "full_raw": {
+      "historical": "42992630288c03df878d9e671730bab7153e3664",
+      "current": "42992630288c03df878d9e671730bab7153e3664"
+    },
+    "mechanistic_conditioned": {
+      "historical": "98b805a25a02ec7be5979f9cbc51e4a516f31544",
+      "current": "98b805a25a02ec7be5979f9cbc51e4a516f31544"
+    },
+    "mechanistic_raw": {
+      "historical": "42992630288c03df878d9e671730bab7153e3664",
+      "current": "42992630288c03df878d9e671730bab7153e3664"
+    }
+  },
+  "transition_commit": {
+    "sha": "0a50885aa46363124ee83ae45fc24c47f17a2a7e",
+    "message": "results: post-fix substrate (May 4-5 2026 re-runs)\n\nReplace May 3 audit substrate with post-fix substrate produced by:\n- KF-CHD pipeline run on jenner, May 5 14:35-15:13\n- KF-NBL pipeline run on isaac, May 5 14:35-15:11\n- Three-arm CHD benchmark on jenner, May 4 08:15-08:19\n  (executed pre-rename PR with old wrapper interface; substrate is\n  post-fix because PRs #25 and #26 had merged earlier May 4)\n\nBug fixes whose effects are reflected in this substrate:\n- PR #24: NBL cilia reference alignment (added MSIGDB:M39835)\n- PR #25: merge_files.sh dedup (drop_duplicates after pd.concat)\n- PR #26: bifo_conditioning.py defensive dedup at build_sparse_operator\n- PR #27: kf_resampling.py --seed-cuis flag and n=max(idx)+1 fix\n- PR #29: runs/run_kf_*.sh path resolution for absolute paths\n\nVerification (Tier 1 sanity checks confirmed all of):\n  - PPR mass conservation: sum=1.00000000, no negatives, both cohorts\n  - Per-CUI score correlation post-fix vs May 3: r=0.999787 (CHD),\n    r=0.999770 (NBL); median ratio 1.030 (the dedup pulls ~3% mass back\n    from duplicate columns to canonical CUIs as designed)\n  - Pathway-level Spearman: 0.9989 (CHD), 0.9974 (NBL)\n  - Top-50 pathway overlap: 48/50 (CHD), 49/50 (NBL); only boundary\n    pathways at rank 49-50 swapped\n\nWP_CILIOPATHIES headline result:\n  KF-CHD: rank 1, null_z=12.99, empirical_q=0.028, null_calibrated=True\n  KF-NBL: rank 1, null_z=12.77, empirical_q=0.059, null_calibrated=True\n\nMay 3 audit numbers (null_z=17.9 CHD, 19.0 NBL; q=0.013, 0.023) were\ninflated by the dedup-related mass redistribution artifact. Post-fix\nnumbers are the methodologically correct values. The rank=1 finding\nin both cohorts holds; cilia biology recovery is the headline finding.\n\nScore array dimensions (the structural goal of the bug fixes):\n  CHD scores shape (817113,) == len(node_index) == max(idx)+1\n  NBL scores shape (882374,) == len(node_index) == max(idx)+1\n\nSubstrate changes per cohort directory:\n\n  results/chd_benchmark/ (post-fix three-arm benchmark, May 4 08:15-08:19):\n    - Existing Apr 21 substrate replaced with /tmp/bench_threearm/ output\n    - c4_notch/ and c4_mapk/ legacy substrate preserved (used by fig5)\n    - Stale resampling_*.{csv,json} replaced by chd_resampling_*.{csv,json}\n      (new wrapper added 'chd_' prefix for cohort disambiguation)\n    - results_*_kept_edges.csv.zip removed (no longer produced; .csv version\n      kept as the single canonical edge dump)\n    - results_node_index.json removed (the per-arm node index files at\n      results_full_node_index.json etc. are the canonical lookup)\n    - New: node_scores.tsv.gz, last_command.txt, pathway_influential_nodes.tsv,\n      pathway_member_scores.tsv (Step 6 outputs)\n\n  results/kf_chd/ and results/kf_nbl/:\n    - Pre-fix substrate replaced with post-fix runs (May 5 afternoon)\n    - Stale legacy artifacts removed:\n        edges_all_noncc.csv.gz (legacy non-cilia-context edge dump)\n        nodes_clean_noncc.csv.gz (legacy non-cilia-context node dump)\n        pathway_scores_null.csv (pre-Step-X null format; replaced by\n            null_* columns in pathway_scores_standard.csv)\n        provenance.yaml (replaced by RUN_PROVENANCE.md)\n        results_kept_edges.csv.zip (no longer produced)\n    - New: node_scores.tsv.gz (Step 6 PPR score dump per node),\n      run_log.txt (canonical wrapper log per runs/run_kf_*.sh)\n\nNOTE: the deleted *.csv.gz files in kf_chd/ and kf_nbl/ are NOT\nrelated to the new node_scores.tsv.gz files despite git's diff\nheuristic potentially matching them on file-size similarity. The\n*_noncc.csv.gz files were legacy intermediate cleaning artifacts;\nnode_scores.tsv.gz is a new Step 6 canonical output. They have\nnothing to do with each other.\n\n.gitignore additions:\n  - logs/  (operational logs, not for repo)\n  - *.log\n  - *.bak  (editor backup files)\n  - *~\n\nExcluded from this commit (will land in follow-up PR for figures):\n  - figures/* updates (R scripts and PNGs; some need re-render against\n    this committed substrate after merge)\n  - .here marker file (anchors here::here() to bifo-graph/)\n  - 3 new fig9 variants (cilia_reference, cohort_specific, shared_pathways)",
+    "created_at": "2026-05-06T03:21:54Z",
+    "url": "https://github.com/TaylorResearchLab/bifo-graph/commit/0a50885aa46363124ee83ae45fc24c47f17a2a7e",
+    "title": "results: post-fix substrate (May 4-5 2026 re-runs)\n\nReplace May 3 audit substrate with post-fix substrate produced by:\n- KF-CHD pipeline run on jenner, May 5 14:35-15:13\n- KF-NBL pipeline run on isaac, May 5 14:35-15:11\n- Three-arm CHD benchmark on jenner, May 4 08:15-08:19\n  (executed pre-rename PR with old wrapper interface; substrate is\n  post-fix because PRs #25 and #26 had merged earlier May 4)\n\nBug fixes whose effects are reflected in this substrate:\n- PR #24: NBL cilia reference alignment (added MSIGDB:M39835)\n- PR #25: merge_files.sh dedup (drop_duplicates after pd.concat)\n- PR #26: bifo_conditioning.py defensive dedup at build_sparse_operator\n- PR #27: kf_resampling.py --seed-cuis flag and n=max(idx)+1 fix\n- PR #29: runs/run_kf_*.sh path resolution for absolute paths\n\nVerification (Tier 1 sanity checks confirmed all of):\n  - PPR mass conservation: sum=1.00000000, no negatives, both cohorts\n  - Per-CUI score correlation post-fix vs May 3: r=0.999787 (CHD),\n    r=0.999770 (NBL); median ratio 1.030 (the dedup pulls ~3% mass back\n    from duplicate columns to canonical CUIs as designed)\n  - Pathway-level Spearman: 0.9989 (CHD), 0.9974 (NBL)\n  - Top-50 pathway overlap: 48/50 (CHD), 49/50 (NBL); only boundary\n    pathways at rank 49-50 swapped\n\nWP_CILIOPATHIES headline result:\n  KF-CHD: rank 1, null_z=12.99, empirical_q=0.028, null_calibrated=True\n  KF-NBL: rank 1, null_z=12.77, empirical_q=0.059, null_calibrated=True\n\nMay 3 audit numbers (null_z=17.9 CHD, 19.0 NBL; q=0.013, 0.023) were\ninflated by the dedup-related mass redistribution artifact. Post-fix\nnumbers are the methodologically correct values. The rank=1 finding\nin both cohorts holds; cilia biology recovery is the headline finding.\n\nScore array dimensions (the structural goal of the bug fixes):\n  CHD scores shape (817113,) == len(node_index) == max(idx)+1\n  NBL scores shape (882374,) == len(node_index) == max(idx)+1\n\nSubstrate changes per cohort directory:\n\n  results/chd_benchmark/ (post-fix three-arm benchmark, May 4 08:15-08:19):\n    - Existing Apr 21 substrate replaced with /tmp/bench_threearm/ output\n    - c4_notch/ and c4_mapk/ legacy substrate preserved (used by fig5)\n    - Stale resampling_*.{csv,json} replaced by chd_resampling_*.{csv,json}\n      (new wrapper added 'chd_' prefix for cohort disambiguation)\n    - results_*_kept_edges.csv.zip removed (no longer produced; .csv version\n      kept as the single canonical edge dump)\n    - results_node_index.json removed (the per-arm node index files at\n      results_full_node_index.json etc. are the canonical lookup)\n    - New: node_scores.tsv.gz, last_command.txt, pathway_influential_nodes.tsv,\n      pathway_member_scores.tsv (Step 6 outputs)\n\n  results/kf_chd/ and results/kf_nbl/:\n    - Pre-fix substrate replaced with post-fix runs (May 5 afternoon)\n    - Stale legacy artifacts removed:\n        edges_all_noncc.csv.gz (legacy non-cilia-context edge dump)\n        nodes_clean_noncc.csv.gz (legacy non-cilia-context node dump)\n        pathway_scores_null.csv (pre-Step-X null format; replaced by\n            null_* columns in pathway_scores_standard.csv)\n        provenance.yaml (replaced by RUN_PROVENANCE.md)\n        results_kept_edges.csv.zip (no longer produced)\n    - New: node_scores.tsv.gz (Step 6 PPR score dump per node),\n      run_log.txt (canonical wrapper log per runs/run_kf_*.sh)\n\nNOTE: the deleted *.csv.gz files in kf_chd/ and kf_nbl/ are NOT\nrelated to the new node_scores.tsv.gz files despite git's diff\nheuristic potentially matching them on file-size similarity. The\n*_noncc.csv.gz files were legacy intermediate cleaning artifacts;\nnode_scores.tsv.gz is a new Step 6 canonical output. They have\nnothing to do with each other.\n\n.gitignore additions:\n  - logs/  (operational logs, not for repo)\n  - *.log\n  - *.bak  (editor backup files)\n  - *~\n\nExcluded from this commit (will land in follow-up PR for figures):\n  - figures/* updates (R scripts and PNGs; some need re-render against\n    this committed substrate after merge)\n  - .here marker file (anchors here::here() to bifo-graph/)\n  - 3 new fig9 variants (cilia_reference, cohort_specific, shared_pathways)"
+  },
+  "status": "Recovered historical outputs for source reconciliation. Arithmetic checks do not establish validity after subsequent fixes."
+}
