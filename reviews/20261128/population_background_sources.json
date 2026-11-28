@@ -1,0 +1,124 @@
+{
+  "assessment_date": "2026-11-28",
+  "status": "research_assessment_and_proposal",
+  "new_population_analysis_executed": false,
+  "archived_analysis_repositories_modified": false,
+  "inventory_sha256": "69450a269795542239d4397b5948ac9240a8541f670ae9ba81d362a8da161793",
+  "sources": [
+    {
+      "page_id": "39229187800881f59752ee09ee78dec0",
+      "title": "P2 backbone reproduces in the 1KG population baseline (community-occupancy layer)",
+      "url": "https://app.notion.com/p/39229187800881f59752ee09ee78dec0",
+      "role": "population_occupancy_record",
+      "recorded_date": "2026-07-03",
+      "recorded_timestamp": "2026-07-03T11:20:00.000Z",
+      "recorded_status": "Proposed",
+      "page_last_edited_at": "2026-10-22T12:50:06.218Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    },
+    {
+      "page_id": "3922918780088171a7c4f7e1574a816e",
+      "title": "FINAL poster build manifest: panels -> figures -> copy -> code/citation, with P4 ECDF caption + Mann-Whitney reproduction",
+      "url": "https://app.notion.com/p/3922918780088171a7c4f7e1574a816e",
+      "role": "approved_manifest",
+      "recorded_date": "2026-07-03",
+      "recorded_timestamp": null,
+      "recorded_status": "Approved",
+      "page_last_edited_at": "2026-07-03T14:20:16.191Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    },
+    {
+      "page_id": "392291878008815c9feef5f6bc825edb",
+      "title": "GPT Review · original ISMB abstract alignment with current poster pivot",
+      "url": "https://app.notion.com/p/392291878008815c9feef5f6bc825edb",
+      "role": "accepted_interpretation",
+      "recorded_date": "2026-07-03",
+      "recorded_timestamp": "2026-07-03T11:56:00.000Z",
+      "recorded_status": "Accepted",
+      "page_last_edited_at": "2026-10-22T12:49:58.236Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    },
+    {
+      "page_id": "39229187800881ad9fcfd1529feb3947",
+      "title": "Genetics seed-subtraction vs 1KG: baseline-artifact chain fixed; HIGH-tier readout dominated by gene-size/capture",
+      "url": "https://app.notion.com/p/39229187800881ad9fcfd1529feb3947",
+      "role": "corrected_carrier_filter",
+      "recorded_date": "2026-07-03",
+      "recorded_timestamp": "2026-07-03T11:22:00.000Z",
+      "recorded_status": "Proposed",
+      "page_last_edited_at": "2026-10-22T12:49:59.867Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    },
+    {
+      "page_id": "39229187800881658292e7b6c03b424b",
+      "title": "Keratinization verdict (closes pending check): CBTN + CHD-subtracted keratin communities are cornified-envelope/KRTAP gene-family artifacts, not cohort-distinctive biology",
+      "url": "https://app.notion.com/p/39229187800881658292e7b6c03b424b",
+      "role": "completed_chd_subtraction",
+      "recorded_date": "2026-07-03",
+      "recorded_timestamp": "2026-07-03T13:53:00.000Z",
+      "recorded_status": "Proposed",
+      "page_last_edited_at": "2026-10-22T12:49:53.251Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    },
+    {
+      "page_id": "39229187800881f6a25adf7817a87f1f",
+      "title": "SESSION CLOSE: ISMB 2026 poster submission-ready. Collapsing abstract -> honest graph-native methods poster. Handoff + note to GPT.",
+      "url": "https://app.notion.com/p/39229187800881f6a25adf7817a87f1f",
+      "role": "approved_input_definition_correction",
+      "recorded_date": "2026-07-03",
+      "recorded_timestamp": null,
+      "recorded_status": "Approved",
+      "page_last_edited_at": "2026-07-03T20:26:31.484Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    },
+    {
+      "page_id": "3932918780088131a742d85644d677d5",
+      "title": "Post-poster U24 work plan: coordination, DevMap/DevGraph, 1000G expansion, subtraction method, Baylor carrier-frequency collab, discovery phase",
+      "url": "https://app.notion.com/p/3932918780088131a742d85644d677d5",
+      "role": "subsequent_proposal",
+      "recorded_date": "2026-07-04",
+      "recorded_timestamp": "2026-07-04T11:38:00.000Z",
+      "recorded_status": "Proposed",
+      "page_last_edited_at": "2026-10-22T12:49:50.251Z",
+      "evidence_status": "retrieved_record_numeric_exports_not_independently_verified"
+    }
+  ],
+  "verified_source_code": {
+    "repository": "TaylorResearchLab/bifo-graph",
+    "commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+    "findings": [
+      {
+        "file": "pipeline/score_pathways.py",
+        "finding": "contributing_seeds is the same global_top_seeds list copied into every pathway"
+      },
+      {
+        "file": "pipeline/bifo_conditioning.py",
+        "finding": "zero outdegree rows remain zero; final propagated mass is renormalized to one"
+      },
+      {
+        "file": "pipeline/generate_export_cypher.py",
+        "git_blob": "e1b5d54a07b126d3ea16ca2c786cd0402b9e6c54",
+        "finding": "query3 uses undirected match and emits seed as source; actual historical execution requires export provenance"
+      }
+    ]
+  },
+  "unresolved_counts": [
+    {
+      "analysis": "1KG AutoGVP",
+      "notion_input_genes": 1612,
+      "hpc_metrics_seeds": 1593
+    },
+    {
+      "analysis": "CHD VEP HIGH subtraction",
+      "notion_input_genes": 720,
+      "hpc_metrics_seeds": 701
+    }
+  ],
+  "method_status": {
+    "population_burden_contrast": "proposed",
+    "gene_profile_contrast": "proposed",
+    "common_fixed_operator": "required_for_proposed_comparison",
+    "independent_gene_attribution": "requires_recovery_or_calculation",
+    "nbl_subtraction": "no_completed_outcome_located_in_reviewed_records"
+  }
+}

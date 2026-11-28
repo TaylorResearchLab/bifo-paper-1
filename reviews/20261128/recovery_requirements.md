@@ -1,6 +1,16 @@
 # Recovering the remaining BIFO manuscript results
 
-The completed 10,000-permutation cohort results can be retained. `scripts/verify_10k_results.py` reproduces their ranks, denominators, probability floor, ties and BH adjustment from the aggregate files in `data/frozen_10k/`. The remaining work concerns the intended curated benchmark and a valid full-cohort Fisher comparison for KF-NBL.
+The completed 10,000-permutation cohort results can be retained as historical measurements. `scripts/verify_10k_results.py` reproduces their ranks, denominators, probability floor, ties and BH adjustment from the aggregate files in `data/frozen_10k/`. The principal scientific question now concerns disease-associated variation relative to the population reference and the additional information supplied by the graph. The intended curated benchmark and a valid full-cohort Fisher comparison for KF-NBL remain part of that review.
+
+## Population reference and method assessment
+
+The [population background assessment](population_background_assessment.md) reconciles the July 1KG community records and the completed CHD carrier-frequency subtraction experiment. The approved closeout distinguishes AutoGVP P/LP population analyses from the separate VEP HIGH subtraction analysis. Cilia membership enrichment occurs in the population reference. The recorded CHD subtraction weakens complement and xenobiotic communities while leaving a keratin-family signal that the reviewers associated with gene properties and sequence observation.
+
+These are retrieved analysis records pending independent checks of their numerical exports. The HPC inventory locates the population and CHD subtraction outputs. Their source definitions, seed resolution counts and community tables need to be linked to exact run provenance. Existing person-level carrier evidence and callable coding regions are the inputs for a proposed matched population contrast. The proposal measures both total burden and the distribution of burden across genes.
+
+The assessment also documents three source findings. The contributing_seeds field copies a global list into every pathway. The PPR implementation rescales surviving mass after dangling-node loss. One export generator can reverse incoming relationships. The executed export provenance determines the historical scope of the direction finding. A future common-graph comparison needs explicit direction, a common score scale and pathway-specific attribution. Proposed implementation and validation belong in bifo-flow.
+
+The current PDF is a recovery review of the historical results. The population assessment is additional scientific review. Its proposed statistics and comparisons have not been run.
 
 ## Verified cohort evidence
 
