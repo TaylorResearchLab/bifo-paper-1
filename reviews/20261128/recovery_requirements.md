@@ -81,3 +81,27 @@ The numerical claims for the KF-CHD sensitivity grid have not been independently
 | Input provenance for each MAF row | Seed files before and after burden exclusions and identifier resolution, graph node and edge exports, membership definitions and the 17-pathway cilia reference. Record hashes and versions. Identify inputs shared across restart probabilities and any inputs that change between MAF rows. Private identifiers can remain in the analysis workspace. |
 
 These records are needed to assess the reported resolved seed counts of 670, 1,034, 1,276 and 1,394; the claimed common 1,988-pathway universe; rank 1 in all 20 cells; null_z from 8.34 to 13.90; variation below 0.15 within each MAF row; and the reported increase in null_z across MAF thresholds. Distinguish rank among all scored pathways from rank among pathways passing the null-quality filter. Recovery and review of completed outputs can address these claims without rerunning the sensitivity grid.
+
+## HPC file inventory
+
+The recorded HPC project root is `/mnt/isilon/taylor_lab/data/projects/BIFO_2026`. Completed analyses occur both within `bifo-graph/results` and in sibling work directories. Recorded locations include `runs/analysis_2026-05-04/chd`, `runs/sweep_chd_mafalpha`, `kf_chd_results`, `kf_chd_results_perm10k`, `kf_nbl_results` and `kf_nbl_results_perm10k`. The inventory searches the project root to cover these locations.
+
+Run the following from a checkout of this manuscript review branch on the HPC.
+
+```sh
+BIFO_ROOT=/mnt/isilon/taylor_lab/data/projects/BIFO_2026
+BIFO_RECOVERY=$(mktemp -d "$BIFO_ROOT/recovery_inventory.XXXXXX")
+python3 scripts/inventory_hpc_recovery.py \
+  --root "$BIFO_ROOT" \
+  --output "$BIFO_RECOVERY/bifo_hpc_inventory.json"
+```
+
+The script uses Python 3.8 or later and its standard library. It reads source files in place and creates one new JSON report. The report contains file locations, sizes, modification times, small-file SHA-256 hashes, repository heads, selected aggregate JSON fields and pathway table counts. Gene lists, table rows and log excerpts remain in the source files. The script does not execute analyses or change a checkout.
+
+Default search limits are ten directory levels, 10,000 directories, 200,000 filenames and 3,000 matching files. Content reads are limited to 8 MiB per file and 128 MiB in total. Large files receive metadata entries. The report records any reached limits or unreadable paths. Environment directories and named individual-patient directories are excluded. Directory symlinks are recorded without recursive traversal. File symlinks are read only when their resolved targets fall within the supplied roots. Additional roots can be supplied explicitly with `--root` after the first report identifies them.
+
+The inventory includes both `*_standard` and `*_full` pathway exports. It also finds resampling, Fisher, sensitivity and provenance files. `node_scores.tsv.gz` is a candidate source for the extended-context figure. Archives receive metadata and, when small enough, a hash. They remain compressed.
+
+For benchmark identification, compare `metrics.n_pathways_scored` with `metrics.n_chd_in_reference`. The latter counts eligible references. `parameters.n_chd_reference` describes the supplied reference list and can differ. Retain 550/18 candidates as well as 563/18 candidates. The archived 550/18 result with top-ten enrichment 21.3889 and rank improvement 125.4444 matches two manuscript values. Matching counts and metrics identify a candidate for full provenance review.
+
+The initial review requires only `bifo_hpc_inventory.json`. The file list will identify which aggregate exports and configuration records to recover next.
