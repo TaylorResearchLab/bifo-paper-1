@@ -1,0 +1,233 @@
+{
+  "description": "Aggregate inputs for manuscript figure reconciliation. Original computed results are preserved. No new propagation, seed sampling, or null permutations are run by the renderer.",
+  "figure_inputs": {
+    "fig10_fisher_vs_bifo_scatter": "kf_chd_fisher_m3_comparison.csv and metadata",
+    "fig2_gene_recovery": "curated_gene_recovery_*.json",
+    "fig4_baseline_heatmap": "*_seed_subsampling.csv; *_subsampling_metadata.json",
+    "fig7_schematic": "conceptual drawing generated from generic nodes; no empirical data",
+    "fig8_crosscohort": "../frozen_10k/*_pathways.csv and *_seed_subsampling.csv",
+    "fig9_rank_vs_nullz": "../frozen_10k/*_pathways.csv"
+  },
+  "files": [
+    {
+      "path": "kf_chd_seed_subsampling.csv",
+      "sha256": "0f93523c6c3a616ec8c5c4883d67a31bc9e41a81865fe933cf1f88dd0213271a",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "fb1ffc07818627296408a993197ab927ece47834",
+      "source_path": "results/kf_chd/resampling_results.csv",
+      "source_sha256": "4c93d70472732d33d39536a79db5e9eb9b793bed0e6ad1ad4723e71d2f891db7",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/kf_chd/resampling_results.csv",
+      "transformation": {
+        "columns": [
+          "boot_id",
+          "seed_size",
+          "bifo_p10",
+          "bifo_ap",
+          "sf_p10",
+          "sf_ap"
+        ],
+        "operation": "column projection in original row order",
+        "removed": "seed identifiers and unused metric columns"
+      }
+    },
+    {
+      "path": "kf_chd_subsampling_metadata.json",
+      "sha256": "43f13252694188aecb2b6eaf9a16b8c194fb671e7a94b2b0f6036151a04559a3",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "0509ec0da337642e072271153483c46e31ff8c5c",
+      "source_path": "results/kf_chd/resampling_summary.json",
+      "source_sha256": "b57e4407b2317aebbe97359c4c5c2e0aca733b2ba8d066dfdd40324579d56899",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/kf_chd/resampling_summary.json",
+      "transformation": {
+        "keys": [
+          "cohort",
+          "n_boots",
+          "seed_sizes",
+          "pathway_universe",
+          "reference_size",
+          "background_rate",
+          "alpha",
+          "primary_run"
+        ],
+        "operation": "metadata projection",
+        "primary_run_columns": [
+          "boot_id",
+          "seed_size",
+          "bifo_p10",
+          "bifo_ap",
+          "sf_p10",
+          "sf_ap"
+        ]
+      }
+    },
+    {
+      "path": "kf_nbl_seed_subsampling.csv",
+      "sha256": "9f3cb6dcb285f196eb452e2eec49560805f9be42c789cf3d765b57982a5034a3",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "4fe0ea52b4e9623641c85cfc6572c4335caae419",
+      "source_path": "results/kf_nbl/resampling_results.csv",
+      "source_sha256": "77ee4944be195c96cb543bbf1b1e716cd13e0c0a24c18806eda7e0028b159cec",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/kf_nbl/resampling_results.csv",
+      "transformation": {
+        "columns": [
+          "boot_id",
+          "seed_size",
+          "bifo_p10",
+          "bifo_ap",
+          "sf_p10",
+          "sf_ap"
+        ],
+        "operation": "column projection in original row order",
+        "removed": "seed identifiers and unused metric columns"
+      }
+    },
+    {
+      "path": "kf_nbl_subsampling_metadata.json",
+      "sha256": "30c88c4551863f0a6514d0266890281b92a2fd9c04fd4166d80db2b9c5d0f508",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "010ca8a6c23ca8bc3410b509a1cdd0102a3ec8f5",
+      "source_path": "results/kf_nbl/resampling_summary.json",
+      "source_sha256": "5a33c002fa6d603c96b119e17f3a2f25eb4804b23788b4b61e37c3bba483cef1",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/kf_nbl/resampling_summary.json",
+      "transformation": {
+        "keys": [
+          "cohort",
+          "n_boots",
+          "seed_sizes",
+          "pathway_universe",
+          "reference_size",
+          "background_rate",
+          "alpha",
+          "primary_run"
+        ],
+        "operation": "metadata projection",
+        "primary_run_columns": [
+          "boot_id",
+          "seed_size",
+          "bifo_p10",
+          "bifo_ap",
+          "sf_p10",
+          "sf_ap"
+        ]
+      }
+    },
+    {
+      "path": "kf_chd_fisher_m3_comparison.csv",
+      "sha256": "660ca795677354c58bf193dbf70fdd6e32b23bb031c8d01989fa2f5b33770956",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "cefc958bdcb02d58318e99ffb2fac04415265e4e",
+      "source_path": "results/method_comparison_v7.4/kf_chd/M3/method_comparison.csv",
+      "source_sha256": "660ca795677354c58bf193dbf70fdd6e32b23bb031c8d01989fa2f5b33770956",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/method_comparison_v7.4/kf_chd/M3/method_comparison.csv",
+      "transformation": {
+        "operation": "exact copy of aggregate comparison"
+      }
+    },
+    {
+      "path": "kf_chd_fisher_m3_comparison_summary.json",
+      "sha256": "6dd779b29e9b8c12f4a7672c02dda1b871d3180e97397af283d4402ee49353a9",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "5c149e8c00917f81d04739dc743dd25e74630516",
+      "source_path": "results/method_comparison_v7.4/kf_chd/M3/method_comparison_summary.json",
+      "source_sha256": "4f65e0d5536a50a2724743450a4e0fb948d1bd9d7ee1374f766fc3d666710359",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/method_comparison_v7.4/kf_chd/M3/method_comparison_summary.json",
+      "transformation": {
+        "keys": [
+          "cohort",
+          "maf_tier",
+          "n_pathways_bifo",
+          "n_pathways_fisher",
+          "n_pathways_intersection",
+          "spearman_rho_full_intersection",
+          "topn_jaccard",
+          "reference_pathways"
+        ],
+        "operation": "metadata projection"
+      }
+    },
+    {
+      "path": "kf_chd_fisher_m3_metadata.json",
+      "sha256": "030be5c27a6a73a60e0700d21701e865c339c1236008388be820444cf20e3d86",
+      "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+      "source_git_blob": "92c7979cf62f89b836f76254eae137d9f5a8a86a",
+      "source_path": "results/fisher_msigdb_v7.4/kf_chd/M3/fisher_summary.json",
+      "source_sha256": "93aeae2f8c01fbce25939aed0a3cdc27e0b7389d7e41a106ac9c7b6ac7a35e26",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/results/fisher_msigdb_v7.4/kf_chd/M3/fisher_summary.json",
+      "transformation": {
+        "operation": "remove local source path and retain GMT basenames; numerical values unchanged"
+      }
+    },
+    {
+      "path": "curated_gene_recovery_full.json",
+      "sha256": "fbaacff82af15f9fcd7c451ea37d0024d7f8204b59c1c5706ba26ae74b0970b0",
+      "source_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "source_git_blob": "f918fc1afbcd84fad491412141407531ee311d97",
+      "source_path": "results/chd_benchmark/results_full.json",
+      "source_sha256": "69eeaf4ccf1eab2411b5c1d04ddf0e4e21d785f81094d5a4a80549a3cfe9e99a",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/results_full.json",
+      "transformation": {
+        "keys": [
+          "parameters",
+          "graph_stats",
+          "raw",
+          "metadata_filtered",
+          "conditioned",
+          "random_sparsification_control"
+        ],
+        "operation": "metadata and four gene recovery metric records only"
+      }
+    },
+    {
+      "path": "curated_gene_recovery_ablation.json",
+      "sha256": "30c1e07fbf280b0f2a66c64104be3efea6043ec96f96995426d66364f7da141d",
+      "source_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "source_git_blob": "835b2f66cf34d05281981c1677ce7712553efcfd",
+      "source_path": "results/chd_benchmark/results_ablation.json",
+      "source_sha256": "c335d3ecbb56891a1b3c918715782acb996371c0dd68b3d3defe7001c6f55683",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/results_ablation.json",
+      "transformation": {
+        "keys": [
+          "parameters",
+          "graph_stats",
+          "raw",
+          "metadata_filtered",
+          "conditioned",
+          "random_sparsification_control"
+        ],
+        "operation": "metadata and four gene recovery metric records only"
+      }
+    },
+    {
+      "path": "curated_gene_recovery_mech.json",
+      "sha256": "15b64d37db2632ee02263aabdbe5b35a57ba91a32252ed25fdff202893722b3d",
+      "source_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+      "source_git_blob": "da3b264d64bcde6e37d495bd51b5c6171d570d51",
+      "source_path": "results/chd_benchmark/results_mech.json",
+      "source_sha256": "b876d586ccc9ee1d9e730b173f7d2b2588cf5681dfc828d2e5e57e60e11d7841",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/results_mech.json",
+      "transformation": {
+        "keys": [
+          "parameters",
+          "graph_stats",
+          "raw",
+          "metadata_filtered",
+          "conditioned",
+          "random_sparsification_control"
+        ],
+        "operation": "metadata and four gene recovery metric records only"
+      }
+    }
+  ],
+  "metric_definitions": {
+    "entropy": "Frozen pipeline/bifo_conditioning.py computes -sum(p*ln(p)); the unit is nats.",
+    "gene_average_precision": "Frozen pipeline/bifo_conditioning.py calls sklearn.metrics.average_precision_score.",
+    "heldout_probability_mass": "Frozen pipeline/bifo_conditioning.py localization(signal, positives) sums PPR probability across the five heldout genes."
+  },
+  "rank_definitions": {
+    "cross_cohort": "Degree-normalized score descending. Ties resolved by null z descending then pathway name. All scored pathways determine the rank denominator.",
+    "method_comparison": "Stored ranks from current pipeline/method_comparison.py. Both methods re-ranked within the 1988 pathway intersection. BIFO ordered by degree_norm descending then null_z descending. Fisher ordered by p ascending then odds ratio descending."
+  },
+  "retrieved_on": "2026-11-28",
+  "source_repository": "TaylorResearchLab/bifo-graph",
+  "study_boundary": "The archived gene recovery records support Figure2. They do not resolve the inconsistent pathway denominators and benchmark metrics in other curated experiment figures."
+}

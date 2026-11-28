@@ -1,0 +1,313 @@
+{
+  "source_commits": [
+    "0d18047c67d764cde82f47e738f63838eb014f68",
+    "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000",
+    "cbb86aa0ca84a805052301d3039423229f2840b6"
+  ],
+  "aggregate_file_hashes_verified": 16,
+  "scope": "Saved result arithmetic and membership definitions only. No PPR or permutations.",
+  "validity_status": "Historical evidence awaiting a matched comparison under the selected corrected configuration.",
+  "primary_550": {
+    "full": {
+      "scored": 550,
+      "reference": 18,
+      "permutations": 1000,
+      "recorded_p10": 0.7,
+      "recorded_enrichment10": 21.388888888888886,
+      "mean_conditioned_degree_norm_rank": 86.55555555555556,
+      "mean_raw_direct_rank": 212,
+      "recorded_rank_difference": 125.44444444444444,
+      "all_scores_zero": false,
+      "ranking_interpretation": "Observed score ranking"
+    },
+    "ablation": {
+      "scored": 550,
+      "reference": 18,
+      "permutations": 0,
+      "recorded_p10": 0.6,
+      "recorded_enrichment10": 18.333333333333332,
+      "mean_conditioned_degree_norm_rank": 86.27777777777777,
+      "mean_raw_direct_rank": 99.77777777777777,
+      "recorded_rank_difference": 13.5,
+      "all_scores_zero": false,
+      "ranking_interpretation": "Observed score ranking"
+    },
+    "mech": {
+      "scored": 550,
+      "reference": 18,
+      "permutations": 0,
+      "recorded_p10": 0.0,
+      "recorded_enrichment10": 0.0,
+      "mean_conditioned_degree_norm_rank": 177.27777777777777,
+      "mean_raw_direct_rank": 212,
+      "recorded_rank_difference": 34.72222222222223,
+      "all_scores_zero": true,
+      "ranking_interpretation": "Arbitrary tied order"
+    }
+  },
+  "resampling": {
+    "cbb86aa": {
+      "partitions_verified": 3003,
+      "scored": 563,
+      "reference": 18,
+      "robustness": {
+        "bifo_p10_ge_0.5": 1314,
+        "bifo_p10_ge_0.3": 2835,
+        "rank_imp_positive": 3003,
+        "bifo_beats_sf_ap": 722
+      },
+      "bifo_p10_mean": 0.4302364302364302,
+      "bifo_ap_mean": 0.3076532139717522,
+      "fisher_ap_mean": 0.3492396542902067,
+      "primary_bifo_ap": 0.4087562071311083,
+      "primary_fisher_ap": 0.4264120916208177,
+      "primary_rank_difference": 128.94444444444446,
+      "primary_ap_inclusive_percentile": 97.53579753579754
+    },
+    "b5bb2f8": {
+      "partitions_verified": 3003,
+      "scored": 550,
+      "reference": 18,
+      "robustness": {
+        "bifo_p10_ge_0.5": 1555,
+        "bifo_p10_ge_0.3": 2857,
+        "rank_imp_positive": 3003,
+        "bifo_beats_sf_ap": 687
+      },
+      "bifo_p10_mean": 0.44515484515484505,
+      "bifo_ap_mean": 0.3046652173182729,
+      "fisher_ap_mean": 0.35141914516216877,
+      "primary_bifo_ap": 0.40837747108120115,
+      "primary_fisher_ap": 0.4310144894509536,
+      "primary_rank_difference": 99.22222222222223,
+      "primary_ap_inclusive_percentile": 97.43589743589743
+    }
+  },
+  "historical_non_fisher_baselines": [
+    {
+      "method": "degree_overlap",
+      "scored": 550,
+      "reference": 18,
+      "p10": 0.4,
+      "average_precision": 0.3428894942689527,
+      "mean_reference_rank": 83.33333333333333
+    },
+    {
+      "method": "raw_ppr_gsea",
+      "scored": 550,
+      "reference": 18,
+      "p10": 0.1,
+      "average_precision": 0.11673827774443415,
+      "mean_reference_rank": 161.94444444444446
+    },
+    {
+      "method": "cond_ppr_gsea",
+      "scored": 550,
+      "reference": 18,
+      "p10": 0.1,
+      "average_precision": 0.08770062554242863,
+      "mean_reference_rank": 259.94444444444446
+    },
+    {
+      "method": "bifo_full",
+      "scored": 550,
+      "reference": 18,
+      "p10": 0.7,
+      "average_precision": 0.4075827205782675,
+      "mean_reference_rank": 86.55555555555556
+    }
+  ],
+  "universe_comparison": {
+    "primary_550": 550,
+    "resampling_563": 563,
+    "current_32": 32,
+    "extra_13": [
+      {
+        "concept_id": "C0020291",
+        "name": "Hydrolysis",
+        "sab": "NCI",
+        "predicate_merged_members": "149",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C0872079",
+        "name": "Protein-Protein Interaction",
+        "sab": "LCH_NW",
+        "predicate_merged_members": "125",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C1510699",
+        "name": "ATP Hydrolysis",
+        "sab": "NCI",
+        "predicate_merged_members": "26",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C1511632",
+        "name": "Cytoskeletal Modeling",
+        "sab": "NCI",
+        "predicate_merged_members": "48",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C1514762",
+        "name": "Receptor Signaling",
+        "sab": "NCI",
+        "predicate_merged_members": "259",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C1516355",
+        "name": "Cell Movement Process",
+        "sab": "NCI",
+        "predicate_merged_members": "56",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C1519726",
+        "name": "Tyrosine Phosphorylation",
+        "sab": "NCI",
+        "predicate_merged_members": "34",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "C3537076",
+        "name": "Cytoskeletal Process",
+        "sab": "MTH",
+        "predicate_merged_members": "57",
+        "source_aware_merged_members": "0",
+        "source_aware_raw_members": "0",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "source vocabulary"
+      },
+      {
+        "concept_id": "MSIGDB:M2372",
+        "name": "IKEDA_MIR1_TARGETS_UP",
+        "sab": "MSIGDB",
+        "predicate_merged_members": "11",
+        "source_aware_merged_members": "11",
+        "source_aware_raw_members": "1",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "MIR name substring"
+      },
+      {
+        "concept_id": "MSIGDB:M2588",
+        "name": "SMIRNOV_RESPONSE_TO_IR_6HR_UP",
+        "sab": "MSIGDB",
+        "predicate_merged_members": "50",
+        "source_aware_merged_members": "50",
+        "source_aware_raw_members": "1",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "MIR name substring"
+      },
+      {
+        "concept_id": "MSIGDB:M39390",
+        "name": "WP_ROLE_OF_OSX_AND_MIRNAS_IN_TOOTH_DEVELOPMENT",
+        "sab": "MSIGDB",
+        "predicate_merged_members": "9",
+        "source_aware_merged_members": "9",
+        "source_aware_raw_members": "2",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "MIR name substring"
+      },
+      {
+        "concept_id": "MSIGDB:M39405",
+        "name": "WP_GENES_TARGETED_BY_MIRNAS_IN_ADIPOCYTES",
+        "sab": "MSIGDB",
+        "predicate_merged_members": "10",
+        "source_aware_merged_members": "10",
+        "source_aware_raw_members": "1",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "MIR name substring"
+      },
+      {
+        "concept_id": "MSIGDB:M41838",
+        "name": "REACTOME_SIGNALING_BY_RHO_GTPASES_MIRO_GTPASES_AND_RHOBTB3",
+        "sab": "MSIGDB",
+        "predicate_merged_members": "162",
+        "source_aware_merged_members": "162",
+        "source_aware_raw_members": "1",
+        "in_reference": "False",
+        "in_563_resampling": "True",
+        "in_550_primary": "False",
+        "in_32_current": "False",
+        "primary_exclusion": "MIR name substring"
+      }
+    ],
+    "current_entries_outside_historical_550": [
+      "MSIGDB:M27459",
+      "MSIGDB:M509",
+      "MSIGDB:M5223",
+      "MSIGDB:M9884"
+    ],
+    "eligible_references": {
+      "primary": 18,
+      "resampling": 18,
+      "current": 14
+    }
+  },
+  "identical_full_and_mechanistic_vectors": true,
+  "rank_comparison": {
+    "conditioned": "degree_norm = direct conditioned PPR / sqrt(member count)",
+    "raw": "direct raw PPR without membership normalization",
+    "interpretation": "The difference combines graph conditioning and degree normalization."
+  }
+}

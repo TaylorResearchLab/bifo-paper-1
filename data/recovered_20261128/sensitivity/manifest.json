@@ -1,0 +1,52 @@
+{
+  "description": "Archived aggregate CHD sensitivity summaries recovered from the analysis repository and compared with the HPC inventory.",
+  "source_repository": "TaylorResearchLab/bifo-graph",
+  "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+  "hpc_inventory": {
+    "filename": "bifo_hpc_inventory.json",
+    "sha256": "69450a269795542239d4397b5948ac9240a8541f670ae9ba81d362a8da161793",
+    "created_utc": "2026-11-28T14:20:10.001086+00:00",
+    "repository_head": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+    "search_complete_within_scope": true,
+    "content_read_bytes": 134217716,
+    "content_read_limit_bytes": 134217728,
+    "directory_or_filename_limits_reached": [],
+    "errors": []
+  },
+  "files": [
+    {
+      "path": "sweep_summary.json",
+      "source_path": "figures/sensitivity/sweep_summary.json",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/figures/sensitivity/sweep_summary.json",
+      "git_blob": "8ec39a51dc32d14c8c938fb0b7b724f2caa42fd6",
+      "sha256": "60b702e0187bafad957036a12fd1827821cb8878968aada73ccdab05baa38444",
+      "bytes": 4178,
+      "hpc_observation": {
+        "path": "/mnt/isilon/taylor_lab/data/projects/BIFO_2026/bifo-graph/figures/sensitivity/sweep_summary.json",
+        "bytes": 4178,
+        "sha256": "60b702e0187bafad957036a12fd1827821cb8878968aada73ccdab05baa38444",
+        "content_status": "hashed",
+        "comparison": "exact_sha256_match"
+      }
+    },
+    {
+      "path": "sweep_summary.csv",
+      "source_path": "figures/sensitivity/sweep_summary.csv",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c/figures/sensitivity/sweep_summary.csv",
+      "git_blob": "26b56004a4cc3aad21a4381af80d994c8308bb21",
+      "sha256": "e9491b7686a30e6776c6db17aafe9aa2341b03c2f0006b6a19dc78a81c6b5d4e",
+      "bytes": 3072,
+      "hpc_observation": {
+        "path": "/mnt/isilon/taylor_lab/data/projects/BIFO_2026/bifo-graph/figures/sensitivity/sweep_summary.csv",
+        "bytes": 3072,
+        "content_status": "metadata_only_total_read_limit",
+        "comparison": "file_size_match_only"
+      }
+    }
+  ],
+  "interpretation": {
+    "verified": "The summary JSON in the HPC inventory has the same SHA256 as the archived Git blob. The CSV and JSON agree on all shared per-cell metrics.",
+    "scope": "Stored aggregate results for 20 cells. The audit compares the canonical cell with the independently verified frozen CHD aggregates.",
+    "pending": "Per-cell pathway exports, seed counts, configuration, input hashes, run commands and permutation provenance require recovery."
+  }
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "commit": "ee0fc8455f76a47b85ea7cb9416eeffa08bf9bc1",
+    "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+    "parameters": {
+      "score_variant": "degree_norm",
+      "n_seeds": 10,
+      "n_chd_reference": 36
+    },
+    "metrics": {
+      "n_pathways_scored": 550,
+      "n_chd_in_reference": 18,
+      "background_chd_rate": 0.03272727272727273,
+      "top10_precision": 0.7,
+      "top10_enrichment_ratio": 21.388888888888886,
+      "top20_precision": 0.35,
+      "top20_enrichment_ratio": 10.694444444444443,
+      "top50_precision": 0.16,
+      "top50_enrichment_ratio": 4.888888888888888,
+      "mean_rank_chd_cond": 112.88888888888889,
+      "mean_rank_chd_raw": 212,
+      "rank_improvement_cond_vs_raw": 99.11111111111111,
+      "top10_hub_fraction": 0,
+      "top20_hub_fraction": 0.1,
+      "top50_hub_fraction": 0.1
+    }
+  },
+  {
+    "commit": "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000",
+    "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+    "parameters": {
+      "score_variant": "degree_norm",
+      "n_seeds_provided": 10,
+      "n_seeds_effective": 10,
+      "n_chd_reference": 36,
+      "n_permutations": 1000,
+      "null_type": "membership-rewiring",
+      "ppr_alpha": 0.5,
+      "random_seed": 42
+    },
+    "metrics": {
+      "n_pathways_scored": 550,
+      "n_chd_in_reference": 18,
+      "background_chd_rate": 0.03272727272727273,
+      "top10_precision": 0.7,
+      "top10_enrichment_ratio": 21.388888888888886,
+      "top20_precision": 0.35,
+      "top20_enrichment_ratio": 10.694444444444443,
+      "top50_precision": 0.16,
+      "top50_enrichment_ratio": 4.888888888888888,
+      "mean_rank_chd_cond": 86.55555555555556,
+      "mean_rank_chd_raw": 212,
+      "rank_improvement_cond_vs_raw": 125.44444444444444,
+      "top10_hub_fraction": 0,
+      "top20_hub_fraction": 0.1,
+      "top50_hub_fraction": 0.08,
+      "n_significant_q05": 66,
+      "n_significant_q10": 69,
+      "null_universe_size": 4217,
+      "n_effective_seeds": 10,
+      "n_permutations_run": 1000,
+      "n_significant_member_mean_q05": 24
+    }
+  },
+  {
+    "commit": "dff0fc232c8d1a9817e01d7beb33aa60135e874d",
+    "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+    "parameters": {
+      "score_variant": "degree_norm",
+      "n_seeds_provided": 10,
+      "n_seeds_effective": 10,
+      "n_chd_reference": 36,
+      "n_permutations": 0,
+      "null_type": "membership-rewiring",
+      "ppr_alpha": 0.5,
+      "random_seed": 42
+    },
+    "metrics": {
+      "n_pathways_scored": 550,
+      "n_chd_in_reference": 18,
+      "background_chd_rate": 0.03272727272727273,
+      "top10_precision": 0.7,
+      "top10_enrichment_ratio": 21.388888888888886,
+      "top20_precision": 0.35,
+      "top20_enrichment_ratio": 10.694444444444443,
+      "top50_precision": 0.16,
+      "top50_enrichment_ratio": 4.888888888888888,
+      "mean_rank_chd_cond": 86.55555555555556,
+      "mean_rank_chd_raw": 212,
+      "rank_improvement_cond_vs_raw": 125.44444444444444,
+      "top10_hub_fraction": 0,
+      "top20_hub_fraction": 0.1,
+      "top50_hub_fraction": 0.08
+    }
+  },
+  {
+    "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+    "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+    "parameters": {
+      "score_variant": "degree_norm",
+      "n_seeds_provided": 10,
+      "n_seeds_effective": 10,
+      "n_chd_reference": 36,
+      "n_permutations": 1000,
+      "null_type": "membership-rewiring",
+      "ppr_alpha": 0.5,
+      "random_seed": 42
+    },
+    "metrics": {
+      "n_pathways_scored": 550,
+      "n_chd_in_reference": 18,
+      "background_chd_rate": 0.03272727272727273,
+      "top10_precision": 0.7,
+      "top10_enrichment_ratio": 21.388888888888886,
+      "top20_precision": 0.35,
+      "top20_enrichment_ratio": 10.694444444444443,
+      "top50_precision": 0.16,
+      "top50_enrichment_ratio": 4.888888888888888,
+      "mean_rank_chd_cond": 86.55555555555556,
+      "mean_rank_chd_raw": 212,
+      "rank_improvement_cond_vs_raw": 125.44444444444444,
+      "top10_hub_fraction": 0,
+      "top20_hub_fraction": 0.1,
+      "top50_hub_fraction": 0.08,
+      "n_significant_q05": 16,
+      "n_significant_q10": 28,
+      "null_universe_size": 4217,
+      "n_effective_seeds": 10,
+      "n_permutations_run": 1000,
+      "n_significant_member_mean_q05": 17
+    }
+  },
+  {
+    "commit": "0a50885aa46363124ee83ae45fc24c47f17a2a7e",
+    "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+    "parameters": {
+      "score_variant": "degree_norm",
+      "n_seeds_provided": 10,
+      "n_seeds_effective": 10,
+      "n_chd_reference": 36,
+      "n_permutations": 1000,
+      "null_type": "membership-rewiring",
+      "ppr_alpha": 0.5,
+      "random_seed": 42
+    },
+    "metrics": {
+      "n_pathways_scored": 32,
+      "n_chd_in_reference": 14,
+      "background_chd_rate": 0.4375,
+      "top10_precision": 0.7,
+      "top10_enrichment_ratio": 1.5999999999999999,
+      "top20_precision": 0.45,
+      "top20_enrichment_ratio": 1.0285714285714287,
+      "top50_precision": 0.28,
+      "top50_enrichment_ratio": 0.64,
+      "mean_rank_chd_cond": 13.428571428571429,
+      "mean_rank_chd_raw": 15,
+      "rank_improvement_cond_vs_raw": 1.5714285714285712,
+      "top10_hub_fraction": 1,
+      "top20_hub_fraction": 1,
+      "top50_hub_fraction": 0.64,
+      "n_significant_q05": 7,
+      "n_significant_q10": 7,
+      "n_null_calibrated": 24,
+      "n_null_degenerate": 8,
+      "null_universe_size": 14,
+      "n_effective_seeds": 10,
+      "n_permutations_run": 1000,
+      "n_significant_member_mean_q05": 0
+    }
+  }
+]

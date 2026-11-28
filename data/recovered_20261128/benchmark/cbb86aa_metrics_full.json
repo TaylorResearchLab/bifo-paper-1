@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "score_variant": "degree_norm",
+    "n_seeds_provided": 10,
+    "n_seeds_effective": 10.0,
+    "n_chd_reference": 36,
+    "n_permutations": 1000,
+    "null_type": "membership-rewiring",
+    "ppr_alpha": 0.5,
+    "random_seed": 42
+  },
+  "metrics": {
+    "n_pathways_scored": 550.0,
+    "n_chd_in_reference": 18.0,
+    "background_chd_rate": 0.03272727272727273,
+    "top10_precision": 0.7,
+    "top10_enrichment_ratio": 21.388888888888886,
+    "top20_precision": 0.35,
+    "top20_enrichment_ratio": 10.694444444444443,
+    "top50_precision": 0.16,
+    "top50_enrichment_ratio": 4.888888888888888,
+    "mean_rank_chd_cond": 86.55555555555556,
+    "mean_rank_chd_raw": 212.0,
+    "rank_improvement_cond_vs_raw": 125.44444444444444,
+    "top10_hub_fraction": 0.0,
+    "top20_hub_fraction": 0.1,
+    "top50_hub_fraction": 0.08,
+    "n_significant_q05": 16.0,
+    "n_significant_q10": 28.0,
+    "null_universe_size": 4217.0,
+    "n_effective_seeds": 10.0,
+    "n_permutations_run": 1000.0,
+    "n_significant_member_mean_q05": 17.0
+  }
+}

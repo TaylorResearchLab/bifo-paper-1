@@ -1,0 +1,1712 @@
+{
+  "source_inventory_sha256": "69450a269795542239d4397b5948ac9240a8541f670ae9ba81d362a8da161793",
+  "source_inventory_created_utc": "2026-11-28T14:20:10.001086+00:00",
+  "source_inventory_script_sha256": "bc256fe2d3c35f7a324ee1d85f32c42661a6052611660e7eeed5851a37d5833b",
+  "search_root": "/mnt/isilon/taylor_lab/data/projects/BIFO_2026",
+  "directories_visited": 703,
+  "files_examined": 8934,
+  "candidate_files": 1318,
+  "content_status_counts": {
+    "hashed": 221,
+    "metadata_only_file_limit": 406,
+    "metadata_only_total_read_limit": 691
+  },
+  "bytes_read": 134217716,
+  "maximum_bytes_read": 134217728,
+  "traversal_errors": [],
+  "traversal_limits_reached": [],
+  "repository_heads": {
+    "bifo-graph": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+    "bifo-flow": "bcb8bf0d0ca58a05bb10f3d98f8181b1b1a67470",
+    "bifo-paper-1": "f33b0db4b600748a79aa3fd0949783631cff8b2d",
+    "bifo-ppr": "73ee17ad0bf2602dc05607b9e12fa59a677de254",
+    "bifo-spectral-null": "35b9f9f2c333fc989d5aa810f3db74f5d0a0f0f4"
+  },
+  "scope_note": "Selected BIFO manuscript source locations and aggregate inventory fields. Files listed without a hash have not had their bytes compared. A missing filename match does not establish that a directory is absent. Modification times are filesystem observations, not verified run dates.",
+  "files": [
+    {
+      "bytes": 7377,
+      "mtime_utc": "2026-05-15T20:25:47.791101+00:00",
+      "target_bytes": 7377,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/config/analysis_provenance_template.yaml"
+    },
+    {
+      "bytes": 80337,
+      "mtime_utc": "2026-04-30T12:02:25.908537+00:00",
+      "target_bytes": 80337,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/config/bifo_mapping_ddkg.yaml"
+    },
+    {
+      "bytes": 4192,
+      "mtime_utc": "2026-05-03T20:50:17.359239+00:00",
+      "target_bytes": 4192,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/config/pipeline_config.benchmark.yaml"
+    },
+    {
+      "bytes": 12195,
+      "mtime_utc": "2026-05-15T20:25:47.807490+00:00",
+      "target_bytes": 12195,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/config/pipeline_config.yaml"
+    },
+    {
+      "bytes": 307,
+      "mtime_utc": "2026-04-16T20:23:13.000381+00:00",
+      "target_bytes": 307,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/c4_mapk_heldout_nodes.txt"
+    },
+    {
+      "bytes": 563,
+      "mtime_utc": "2026-04-16T20:23:13.039526+00:00",
+      "target_bytes": 563,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/c4_mapk_pathway_reference.txt"
+    },
+    {
+      "bytes": 787,
+      "mtime_utc": "2026-04-15T15:57:12+00:00",
+      "target_bytes": 787,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/c4_mapk_seed_nodes.txt"
+    },
+    {
+      "bytes": 182,
+      "mtime_utc": "2026-04-16T20:23:13.011944+00:00",
+      "target_bytes": 182,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/c4_notch_heldout_nodes.txt"
+    },
+    {
+      "bytes": 766,
+      "mtime_utc": "2026-04-16T20:23:13.021720+00:00",
+      "target_bytes": 766,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/c4_notch_pathway_reference.txt"
+    },
+    {
+      "bytes": 479,
+      "mtime_utc": "2026-04-16T20:23:12.983325+00:00",
+      "target_bytes": 479,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/c4_notch_seed_nodes.txt"
+    },
+    {
+      "bytes": 947844,
+      "mtime_utc": "2026-04-16T20:32:58+00:00",
+      "target_bytes": 947844,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/chd_curated_edges_raw.csv.zip"
+    },
+    {
+      "bytes": 4354989,
+      "mtime_utc": "2026-04-19T04:17:06.854566+00:00",
+      "target_bytes": 4354989,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/chd_curated_nodes.csv"
+    },
+    {
+      "bytes": 348077,
+      "mtime_utc": "2026-04-16T20:32:58+00:00",
+      "target_bytes": 348077,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/chd_curated_pathway_membership_edges.csv.zip"
+    },
+    {
+      "bytes": 45,
+      "mtime_utc": "2026-04-19T04:21:23.349196+00:00",
+      "target_bytes": 45,
+      "sha256": "ea5baad36a8dca099c8aeb82738a010b38508a10bd07018c293205ac40bce7e6",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/data/benchmark/chd_heldout_nodes.txt"
+    },
+    {
+      "bytes": 2221,
+      "mtime_utc": "2026-04-16T20:23:13.030988+00:00",
+      "target_bytes": 2221,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/chd_pathway_reference.txt"
+    },
+    {
+      "bytes": 90,
+      "mtime_utc": "2026-04-19T04:21:23.307216+00:00",
+      "target_bytes": 90,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/data/benchmark/chd_seed_nodes.txt"
+    },
+    {
+      "bytes": 3072,
+      "mtime_utc": "2026-05-07T12:59:28.127826+00:00",
+      "target_bytes": 3072,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/figures/sensitivity/sweep_summary.csv"
+    },
+    {
+      "bytes": 4178,
+      "mtime_utc": "2026-05-07T12:59:28.137367+00:00",
+      "target_bytes": 4178,
+      "sha256": "60b702e0187bafad957036a12fd1827821cb8878968aada73ccdab05baa38444",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/figures/sensitivity/sweep_summary.json"
+    },
+    {
+      "bytes": 15635,
+      "mtime_utc": "2026-05-06T11:42:09.401388+00:00",
+      "target_bytes": 15635,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/baseline_comparison.csv"
+    },
+    {
+      "bytes": 3945,
+      "mtime_utc": "2026-05-06T11:24:15.077498+00:00",
+      "target_bytes": 3945,
+      "sha256": "81b1dc3bb508ff62d6189f3f0c3bed12573831dd32289f3d2bf4b1e685519277",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.min_members": 8,
+        "parameters.max_members": 300,
+        "parameters.n_chd_reference": 36,
+        "parameters.n_seeds": 10
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/baseline_comparison.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 3590,
+      "mtime_utc": "2026-04-18T16:42:07.341593+00:00",
+      "target_bytes": 3590,
+      "sha256": "7a2145d00374408a7be1458b780dd6a4d61d54776a273ab182fb0541a1a7d776",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.min_members": 8,
+        "parameters.max_members": 300,
+        "parameters.n_chd_reference": 10,
+        "parameters.n_seeds": 63
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/baseline_comparison.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 45771,
+      "mtime_utc": "2026-04-21T03:11:20.804431+00:00",
+      "target_bytes": 45771,
+      "sha256": "48c16d6b91957b2cc89a7904af9148c5bbf21563c8184fbbaad9760139fb1a9a",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 63,
+        "parameters.n_seeds_effective": 63,
+        "parameters.n_chd_reference": 10,
+        "parameters.n_permutations": 0,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 550.0,
+        "metrics.n_chd_in_reference": 10.0,
+        "metrics.background_chd_rate": 0.01818181818181818,
+        "metrics.top10_precision": 0.1,
+        "metrics.top10_enrichment_ratio": 5.500000000000001,
+        "metrics.top20_precision": 0.1,
+        "metrics.top20_enrichment_ratio": 5.500000000000001,
+        "metrics.top50_precision": 0.12,
+        "metrics.top50_enrichment_ratio": 6.6,
+        "metrics.mean_rank_chd_cond": 148.7,
+        "metrics.mean_rank_chd_raw": 94.3,
+        "metrics.rank_improvement_cond_vs_raw": -54.39999999999999
+      },
+      "scored_and_eligible_reference_counts": [
+        550.0,
+        10.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/pathway_metrics.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 154304,
+      "mtime_utc": "2026-04-21T03:11:20.785834+00:00",
+      "target_bytes": 154304,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/pathway_scores.csv"
+    },
+    {
+      "bytes": 6662,
+      "mtime_utc": "2026-04-18T16:42:07.192582+00:00",
+      "target_bytes": 6662,
+      "sha256": "c9f2b1f92b0338b49a7210448142218027e36194e247a7862fae34d485f2b176",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 63,
+        "graph_stats.raw_concept_edges": 174352,
+        "graph_stats.conditioned_propagating_edges": 94309
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/results.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 500996,
+      "mtime_utc": "2026-04-18T16:42:07.310255+00:00",
+      "target_bytes": 500996,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/results_kept_edges.csv.zip"
+    },
+    {
+      "bytes": 1321819,
+      "mtime_utc": "2026-04-18T16:42:07.230286+00:00",
+      "target_bytes": 1321819,
+      "sha256": "3910c1b727e44e71a0c34895e0a08613fa144577f88a2b4a96977d9ca0a76216",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/results_node_index.json"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-04-18T16:42:07.262388+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/results_scores_cond.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-04-18T16:42:07.291362+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_mapk/results_scores_raw.npy"
+    },
+    {
+      "bytes": 3753,
+      "mtime_utc": "2026-04-18T16:42:07.160563+00:00",
+      "target_bytes": 3753,
+      "sha256": "5b4991672ef51bb251e501f5f3243edc2509396161fe010fd888e7688572de80",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.min_members": 8,
+        "parameters.max_members": 300,
+        "parameters.n_chd_reference": 11,
+        "parameters.n_seeds": 30
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/baseline_comparison.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 45792,
+      "mtime_utc": "2026-04-21T03:11:00.941431+00:00",
+      "target_bytes": 45792,
+      "sha256": "ebb12412d001dba08c769b75ac24de6d2df45afd1426308168ebd154a525710c",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 30,
+        "parameters.n_seeds_effective": 30,
+        "parameters.n_chd_reference": 11,
+        "parameters.n_permutations": 0,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 550.0,
+        "metrics.n_chd_in_reference": 11.0,
+        "metrics.background_chd_rate": 0.02,
+        "metrics.top10_precision": 0.5,
+        "metrics.top10_enrichment_ratio": 25.0,
+        "metrics.top20_precision": 0.4,
+        "metrics.top20_enrichment_ratio": 20.0,
+        "metrics.top50_precision": 0.16,
+        "metrics.top50_enrichment_ratio": 8.0,
+        "metrics.mean_rank_chd_cond": 72.72727272727273,
+        "metrics.mean_rank_chd_raw": 41.18181818181818,
+        "metrics.rank_improvement_cond_vs_raw": -31.545454545454554
+      },
+      "scored_and_eligible_reference_counts": [
+        550.0,
+        11.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/pathway_metrics.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 154434,
+      "mtime_utc": "2026-04-21T03:11:00.931349+00:00",
+      "target_bytes": 154434,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/pathway_scores.csv"
+    },
+    {
+      "bytes": 6666,
+      "mtime_utc": "2026-04-18T16:42:07.019317+00:00",
+      "target_bytes": 6666,
+      "sha256": "df65fcd1db6a4a76c6c97d5c7234cd18ed9e9b47dd90083619526460738f42b3",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 30,
+        "graph_stats.raw_concept_edges": 174352,
+        "graph_stats.conditioned_propagating_edges": 94309
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/results.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 500996,
+      "mtime_utc": "2026-04-18T16:42:07.109943+00:00",
+      "target_bytes": 500996,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/results_kept_edges.csv.zip"
+    },
+    {
+      "bytes": 1321819,
+      "mtime_utc": "2026-04-18T16:42:07.051805+00:00",
+      "target_bytes": 1321819,
+      "sha256": "3910c1b727e44e71a0c34895e0a08613fa144577f88a2b4a96977d9ca0a76216",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/results_node_index.json"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-04-18T16:42:07.075831+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/results_scores_cond.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-04-18T16:42:07.089732+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/c4_notch/results_scores_raw.npy"
+    },
+    {
+      "bytes": 898896,
+      "mtime_utc": "2026-05-06T11:24:23.873346+00:00",
+      "target_bytes": 898896,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/chd_resampling_results.csv"
+    },
+    {
+      "bytes": 3688,
+      "mtime_utc": "2026-05-06T11:24:23.884755+00:00",
+      "target_bytes": 3688,
+      "sha256": "9a0a76449ee1378b7c645d0b73a288dd68adf65d2b8a249ececad08414877d36",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "n_splits_total": 3003,
+        "n_splits_run": 3003,
+        "alpha": 0.5,
+        "pathway_universe": 31,
+        "chd_reference": 14,
+        "background_rate": 0.45161290322580644,
+        "original_split.bifo_p10": 0.8,
+        "original_split.bifo_p20": 0.6,
+        "original_split.bifo_enrich10": 1.7714285714285716,
+        "original_split.bifo_ndcg10": 0.8364586133797037,
+        "original_split.bifo_ap": 0.7718911137022593,
+        "original_split.bifo_mean_rank": 11.214285714285714,
+        "original_split.rank_improvement": 2.7857142857142865,
+        "original_split.gene_auprc": 0.8142857142857143,
+        "original_split.sf_p10": 0.6,
+        "original_split.sf_ap": 0.7773408087317862
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/chd_resampling_summary.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 10278116,
+      "mtime_utc": "2026-05-06T11:19:55.713990+00:00",
+      "target_bytes": 10278116,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/edges_merged_chd.csv"
+    },
+    {
+      "bytes": 1404,
+      "mtime_utc": "2026-05-06T11:42:09.414281+00:00",
+      "target_bytes": 1404,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/last_command.txt"
+    },
+    {
+      "bytes": 1624115,
+      "mtime_utc": "2026-05-06T11:42:09.436525+00:00",
+      "target_bytes": 1624115,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/node_scores.tsv.gz"
+    },
+    {
+      "bytes": 37076,
+      "mtime_utc": "2026-05-06T11:22:53.246127+00:00",
+      "target_bytes": 37076,
+      "sha256": "ac78ea7eda4430eadc6ab592fec1d820e76643027cd25d8cb39a2ef8e1d80614",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 10,
+        "parameters.n_seeds_effective": 10.0,
+        "parameters.n_chd_reference": 36,
+        "parameters.n_permutations": 1000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 32.0,
+        "metrics.n_chd_in_reference": 14.0,
+        "metrics.background_chd_rate": 0.4375,
+        "metrics.top10_precision": 0.7,
+        "metrics.top10_enrichment_ratio": 1.5999999999999999,
+        "metrics.top20_precision": 0.55,
+        "metrics.top20_enrichment_ratio": 1.2571428571428573,
+        "metrics.top50_precision": 0.28,
+        "metrics.top50_enrichment_ratio": 0.64,
+        "metrics.mean_rank_chd_cond": 11.857142857142858,
+        "metrics.mean_rank_chd_raw": 10.928571428571429,
+        "metrics.rank_improvement_cond_vs_raw": -0.9285714285714288,
+        "metrics.n_significant_q05": 6.0,
+        "metrics.n_significant_q10": 11.0,
+        "metrics.n_null_calibrated": 32.0,
+        "metrics.n_null_degenerate": 0.0,
+        "metrics.null_universe_size": 14.0,
+        "metrics.n_effective_seeds": 10.0,
+        "metrics.n_permutations_run": 1000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        32.0,
+        14.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/pathway_metrics_ablation.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 36702,
+      "mtime_utc": "2026-05-06T11:22:30.239530+00:00",
+      "target_bytes": 36702,
+      "sha256": "3044bee0491a78fa417175b6c40e12c18bae3e02716325ad92fc1c614e9c66cf",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 10,
+        "parameters.n_seeds_effective": 10.0,
+        "parameters.n_chd_reference": 36,
+        "parameters.n_permutations": 1000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 32.0,
+        "metrics.n_chd_in_reference": 14.0,
+        "metrics.background_chd_rate": 0.4375,
+        "metrics.top10_precision": 0.7,
+        "metrics.top10_enrichment_ratio": 1.5999999999999999,
+        "metrics.top20_precision": 0.45,
+        "metrics.top20_enrichment_ratio": 1.0285714285714287,
+        "metrics.top50_precision": 0.28,
+        "metrics.top50_enrichment_ratio": 0.64,
+        "metrics.mean_rank_chd_cond": 13.428571428571429,
+        "metrics.mean_rank_chd_raw": 15.0,
+        "metrics.rank_improvement_cond_vs_raw": 1.5714285714285712,
+        "metrics.n_significant_q05": 7.0,
+        "metrics.n_significant_q10": 7.0,
+        "metrics.n_null_calibrated": 24.0,
+        "metrics.n_null_degenerate": 8.0,
+        "metrics.null_universe_size": 14.0,
+        "metrics.n_effective_seeds": 10.0,
+        "metrics.n_permutations_run": 1000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        32.0,
+        14.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/pathway_metrics_full.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 34486,
+      "mtime_utc": "2026-05-06T11:23:55.836872+00:00",
+      "target_bytes": 34486,
+      "sha256": "ceb5b0bd6c87ee0f16d50083ea1e8bcd166876edaec933b918b8f3e262f7d665",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 10,
+        "parameters.n_seeds_effective": 10.0,
+        "parameters.n_chd_reference": 36,
+        "parameters.n_permutations": 1000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 32.0,
+        "metrics.n_chd_in_reference": 14.0,
+        "metrics.background_chd_rate": 0.4375,
+        "metrics.top10_precision": 0.5,
+        "metrics.top10_enrichment_ratio": 1.1428571428571428,
+        "metrics.top20_precision": 0.4,
+        "metrics.top20_enrichment_ratio": 0.9142857142857144,
+        "metrics.top50_precision": 0.28,
+        "metrics.top50_enrichment_ratio": 0.64,
+        "metrics.mean_rank_chd_cond": 15.714285714285714,
+        "metrics.mean_rank_chd_raw": 15.0,
+        "metrics.rank_improvement_cond_vs_raw": -0.7142857142857135,
+        "metrics.n_significant_q05": 0.0,
+        "metrics.n_significant_q10": 0.0,
+        "metrics.n_null_calibrated": 32.0,
+        "metrics.n_null_degenerate": 0.0,
+        "metrics.null_universe_size": 14.0,
+        "metrics.n_effective_seeds": 10.0,
+        "metrics.n_permutations_run": 1000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        32.0,
+        14.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/pathway_metrics_mech.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 16106,
+      "mtime_utc": "2026-05-06T11:22:53.205873+00:00",
+      "target_bytes": 16106,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/pathway_scores_ablation.csv"
+    },
+    {
+      "bytes": 15652,
+      "mtime_utc": "2026-05-06T11:22:30.225861+00:00",
+      "target_bytes": 15652,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/pathway_scores_full.csv"
+    },
+    {
+      "bytes": 13532,
+      "mtime_utc": "2026-05-06T11:23:55.822274+00:00",
+      "target_bytes": 13532,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/pathway_scores_mech.csv"
+    },
+    {
+      "bytes": 6621,
+      "mtime_utc": "2026-05-06T11:20:58.546680+00:00",
+      "target_bytes": 6621,
+      "sha256": "c335d3ecbb56891a1b3c918715782acb996371c0dd68b3d3defe7001c6f55683",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 10,
+        "graph_stats.raw_concept_edges": 94790,
+        "graph_stats.conditioned_propagating_edges": 14413
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 2755177,
+      "mtime_utc": "2026-05-06T11:20:58.928372+00:00",
+      "target_bytes": 2755177,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation_kept_edges.csv"
+    },
+    {
+      "bytes": 1321819,
+      "mtime_utc": "2026-05-06T11:20:58.752500+00:00",
+      "target_bytes": 1321819,
+      "sha256": "3910c1b727e44e71a0c34895e0a08613fa144577f88a2b4a96977d9ca0a76216",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation_node_index.json"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:58.593039+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation_scores_cond.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:58.652653+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation_scores_meta.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:58.682428+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation_scores_rand.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:58.623767+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_ablation_scores_raw.npy"
+    },
+    {
+      "bytes": 6623,
+      "mtime_utc": "2026-05-06T11:20:33.393981+00:00",
+      "target_bytes": 6623,
+      "sha256": "69eeaf4ccf1eab2411b5c1d04ddf0e4e21d785f81094d5a4a80549a3cfe9e99a",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 10,
+        "graph_stats.raw_concept_edges": 174352,
+        "graph_stats.conditioned_propagating_edges": 57005
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 11810275,
+      "mtime_utc": "2026-05-06T11:20:33.807052+00:00",
+      "target_bytes": 11810275,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full_kept_edges.csv"
+    },
+    {
+      "bytes": 1321819,
+      "mtime_utc": "2026-05-06T11:20:33.474354+00:00",
+      "target_bytes": 1321819,
+      "sha256": "3910c1b727e44e71a0c34895e0a08613fa144577f88a2b4a96977d9ca0a76216",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full_node_index.json"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:33.403373+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full_scores_cond.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:33.420879+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full_scores_meta.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:33.429650+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full_scores_rand.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:20:33.412246+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_full_scores_raw.npy"
+    },
+    {
+      "bytes": 6590,
+      "mtime_utc": "2026-05-06T11:21:34.430491+00:00",
+      "target_bytes": 6590,
+      "sha256": "b876d586ccc9ee1d9e730b173f7d2b2588cf5681dfc828d2e5e57e60e11d7841",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 10,
+        "graph_stats.raw_concept_edges": 174352,
+        "graph_stats.conditioned_propagating_edges": 9710
+      },
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 11810275,
+      "mtime_utc": "2026-05-06T11:21:34.865494+00:00",
+      "target_bytes": 11810275,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech_kept_edges.csv"
+    },
+    {
+      "bytes": 1321819,
+      "mtime_utc": "2026-05-06T11:21:34.509487+00:00",
+      "target_bytes": 1321819,
+      "sha256": "3910c1b727e44e71a0c34895e0a08613fa144577f88a2b4a96977d9ca0a76216",
+      "content_status": "hashed",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech_node_index.json"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:21:34.440023+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech_scores_cond.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:21:34.456048+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech_scores_meta.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:21:34.464170+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech_scores_rand.npy"
+    },
+    {
+      "bytes": 276312,
+      "mtime_utc": "2026-05-06T11:21:34.448408+00:00",
+      "target_bytes": 276312,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/chd_benchmark/results_mech_scores_raw.npy"
+    },
+    {
+      "bytes": 1061,
+      "mtime_utc": "2026-05-08T21:19:27.469467+00:00",
+      "target_bytes": 1061,
+      "sha256": "ea1f7b083562e20c57ee7d57217cbf35442bb52fe5ed39ebb332dd22c4809060",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "cohort": "kf_chd",
+        "maf_tier": "M1",
+        "max_size": 300,
+        "min_size": 8,
+        "n_background_genes": 12756,
+        "n_pathways_tested": 2619,
+        "n_q_lt_001": 1,
+        "n_q_lt_01": 6,
+        "n_q_lt_05": 41,
+        "n_seeds_dropped_no_pathway": 109,
+        "n_seeds_input": 692,
+        "n_seeds_used": 583,
+        "wp_ciliopathies_n_pathway": 184,
+        "wp_ciliopathies_n_seeds_in_pathway": 27,
+        "wp_ciliopathies_odds_ratio": 3.7166292443752003,
+        "wp_ciliopathies_p_value": 7.425089288782894e-08,
+        "wp_ciliopathies_q_value": 0.00019446308847322397,
+        "wp_ciliopathies_rank": 1
+      },
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M1/fisher_summary.json",
+      "matching_retrieved_source_files": [
+        "current_e36bf7d"
+      ]
+    },
+    {
+      "bytes": 201835,
+      "mtime_utc": "2026-05-08T21:19:27.484189+00:00",
+      "target_bytes": 201835,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M1/pathway_scores_fisher.csv"
+    },
+    {
+      "bytes": 1064,
+      "mtime_utc": "2026-05-08T21:19:27.501606+00:00",
+      "target_bytes": 1064,
+      "sha256": "5ec7e0583324750f994a72a8ec6786674edc8622a17e2d85d8baf39a220ffb73",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "cohort": "kf_chd",
+        "maf_tier": "M2",
+        "max_size": 300,
+        "min_size": 8,
+        "n_background_genes": 12756,
+        "n_pathways_tested": 2619,
+        "n_q_lt_001": 25,
+        "n_q_lt_01": 47,
+        "n_q_lt_05": 103,
+        "n_seeds_dropped_no_pathway": 170,
+        "n_seeds_input": 1060,
+        "n_seeds_used": 890,
+        "wp_ciliopathies_n_pathway": 184,
+        "wp_ciliopathies_n_seeds_in_pathway": 50,
+        "wp_ciliopathies_odds_ratio": 5.211442786069652,
+        "wp_ciliopathies_p_value": 1.8600997564091743e-17,
+        "wp_ciliopathies_q_value": 4.871601262035627e-14,
+        "wp_ciliopathies_rank": 1
+      },
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M2/fisher_summary.json",
+      "matching_retrieved_source_files": [
+        "current_e36bf7d"
+      ]
+    },
+    {
+      "bytes": 206603,
+      "mtime_utc": "2026-05-08T21:19:27.518791+00:00",
+      "target_bytes": 206603,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M2/pathway_scores_fisher.csv"
+    },
+    {
+      "bytes": 1065,
+      "mtime_utc": "2026-05-08T21:19:27.534482+00:00",
+      "target_bytes": 1065,
+      "sha256": "93aeae2f8c01fbce25939aed0a3cdc27e0b7389d7e41a106ac9c7b6ac7a35e26",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "cohort": "kf_chd",
+        "maf_tier": "M3",
+        "max_size": 300,
+        "min_size": 8,
+        "n_background_genes": 12756,
+        "n_pathways_tested": 2619,
+        "n_q_lt_001": 47,
+        "n_q_lt_01": 86,
+        "n_q_lt_05": 137,
+        "n_seeds_dropped_no_pathway": 206,
+        "n_seeds_input": 1305,
+        "n_seeds_used": 1099,
+        "wp_ciliopathies_n_pathway": 184,
+        "wp_ciliopathies_n_seeds_in_pathway": 61,
+        "wp_ciliopathies_odds_ratio": 5.510706956780551,
+        "wp_ciliopathies_p_value": 2.7615445562349346e-21,
+        "wp_ciliopathies_q_value": 7.232485192779294e-18,
+        "wp_ciliopathies_rank": 1
+      },
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M3/fisher_summary.json",
+      "matching_retrieved_source_files": [
+        "current_e36bf7d"
+      ]
+    },
+    {
+      "bytes": 210735,
+      "mtime_utc": "2026-05-08T21:19:27.550849+00:00",
+      "target_bytes": 210735,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M3/pathway_scores_fisher.csv"
+    },
+    {
+      "bytes": 1065,
+      "mtime_utc": "2026-05-08T21:19:27.568953+00:00",
+      "target_bytes": 1065,
+      "sha256": "c27717f3239e3eb003a0b038dee04aeb5a0f50ae903f55cb3a5748b80dd64842",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "cohort": "kf_chd",
+        "maf_tier": "M4",
+        "max_size": 300,
+        "min_size": 8,
+        "n_background_genes": 12756,
+        "n_pathways_tested": 2619,
+        "n_q_lt_001": 55,
+        "n_q_lt_01": 99,
+        "n_q_lt_05": 152,
+        "n_seeds_dropped_no_pathway": 222,
+        "n_seeds_input": 1424,
+        "n_seeds_used": 1202,
+        "wp_ciliopathies_n_pathway": 184,
+        "wp_ciliopathies_n_seeds_in_pathway": 67,
+        "wp_ciliopathies_odds_ratio": 5.77039045144772,
+        "wp_ciliopathies_p_value": 1.0374695729792866e-23,
+        "wp_ciliopathies_q_value": 1.4791526702348998e-20,
+        "wp_ciliopathies_rank": 1
+      },
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M4/fisher_summary.json",
+      "matching_retrieved_source_files": [
+        "current_e36bf7d"
+      ]
+    },
+    {
+      "bytes": 210716,
+      "mtime_utc": "2026-05-08T21:19:27.584812+00:00",
+      "target_bytes": 210716,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/fisher_msigdb_v7.4/kf_chd/M4/pathway_scores_fisher.csv"
+    },
+    {
+      "bytes": 6277,
+      "mtime_utc": "2026-05-15T21:07:15.012167+00:00",
+      "target_bytes": 6277,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/RUN_PROVENANCE.md"
+    },
+    {
+      "bytes": 1349756,
+      "mtime_utc": "2026-05-06T03:26:11.899769+00:00",
+      "target_bytes": 1349756,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/baseline_comparison.csv"
+    },
+    {
+      "bytes": 4558,
+      "mtime_utc": "2026-05-06T03:26:11.922797+00:00",
+      "target_bytes": 4558,
+      "sha256": "e4e555e8a9e30d6b14dfd287342df634491652c37e0c5990a2860757e9623ddc",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.min_members": 8,
+        "parameters.max_members": 300,
+        "parameters.n_chd_reference": 17,
+        "parameters.n_seeds": 1276
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_chd/baseline_comparison.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 344899590,
+      "mtime_utc": "2026-05-13T02:12:07.905502+00:00",
+      "target_bytes": 344899590,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_edges_all.csv"
+    },
+    {
+      "bytes": 358294997,
+      "mtime_utc": "2026-05-13T02:02:34.808243+00:00",
+      "target_bytes": 358294997,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_edges_raw.csv"
+    },
+    {
+      "bytes": 107840838,
+      "mtime_utc": "2026-05-13T02:11:48.475091+00:00",
+      "target_bytes": 107840838,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_nodes_extended.csv"
+    },
+    {
+      "bytes": 35168637,
+      "mtime_utc": "2026-05-13T02:10:26.008808+00:00",
+      "target_bytes": 35168637,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_pathway_membership_edges.csv"
+    },
+    {
+      "bytes": 6277,
+      "mtime_utc": "2026-05-13T10:21:31.864916+00:00",
+      "target_bytes": 6277,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/RUN_PROVENANCE.md"
+    },
+    {
+      "bytes": 935,
+      "mtime_utc": "2026-05-13T04:47:12.164130+00:00",
+      "target_bytes": 935,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/last_command.txt"
+    },
+    {
+      "bytes": 31290878,
+      "mtime_utc": "2026-05-13T04:55:40.755734+00:00",
+      "target_bytes": 31290878,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/node_scores.tsv.gz"
+    },
+    {
+      "bytes": 58073,
+      "mtime_utc": "2026-05-13T04:47:12.157360+00:00",
+      "target_bytes": 58073,
+      "sha256": "a231b38d16b005f847fa508a415d44b1c280337c034a44803d660a8ee88b8d7e",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 1276,
+        "parameters.n_seeds_effective": 1276.0,
+        "parameters.n_chd_reference": 17,
+        "parameters.n_permutations": 10000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 1988.0,
+        "metrics.n_chd_in_reference": 17.0,
+        "metrics.background_chd_rate": 0.008551307847082495,
+        "metrics.top10_precision": 0.1,
+        "metrics.top10_enrichment_ratio": 11.694117647058823,
+        "metrics.top20_precision": 0.15,
+        "metrics.top20_enrichment_ratio": 17.541176470588233,
+        "metrics.top50_precision": 0.08,
+        "metrics.top50_enrichment_ratio": 9.355294117647059,
+        "metrics.mean_rank_chd_cond": 416.88235294117646,
+        "metrics.mean_rank_chd_raw": 442.94117647058823,
+        "metrics.rank_improvement_cond_vs_raw": 26.058823529411768,
+        "metrics.n_significant_q05": 92.0,
+        "metrics.n_significant_q10": 140.0,
+        "metrics.n_null_calibrated": 1987.0,
+        "metrics.n_null_degenerate": 1.0,
+        "metrics.null_universe_size": 12339.0,
+        "metrics.n_effective_seeds": 1276.0,
+        "metrics.n_permutations_run": 10000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        1988.0,
+        17.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/pathway_metrics_standard.json"
+    },
+    {
+      "bytes": 976831,
+      "mtime_utc": "2026-05-13T04:47:12.138839+00:00",
+      "target_bytes": 976831,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/pathway_scores_standard.csv"
+    },
+    {
+      "bytes": 3866,
+      "mtime_utc": "2026-05-13T02:33:13.303102+00:00",
+      "target_bytes": 3866,
+      "sha256": "31df814cc0f8d95f826240346cdbc6634e4f0a78efa1e6569c5aa54feeca6a28",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 1276,
+        "graph_stats.raw_concept_edges": 5137790,
+        "graph_stats.conditioned_propagating_edges": 1395519
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results.json"
+    },
+    {
+      "bytes": 223443131,
+      "mtime_utc": "2026-05-13T02:33:20.334939+00:00",
+      "target_bytes": 223443131,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results_kept_edges.csv"
+    },
+    {
+      "bytes": 43975877,
+      "mtime_utc": "2026-05-13T02:33:14.214297+00:00",
+      "target_bytes": 43975877,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results_node_index.json"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T02:33:13.328466+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results_scores_cond.npy"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T02:33:13.417719+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results_scores_meta.npy"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T02:33:13.462265+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results_scores_rand.npy"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T02:33:13.360631+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_results/results_scores_raw.npy"
+    },
+    {
+      "bytes": 38470,
+      "mtime_utc": "2026-05-13T02:12:10.847048+00:00",
+      "target_bytes": 38470,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/kf_chd_seed_cuis.txt"
+    },
+    {
+      "bytes": 935,
+      "mtime_utc": "2026-05-15T21:07:15.642053+00:00",
+      "target_bytes": 935,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/last_command.txt"
+    },
+    {
+      "bytes": 31290878,
+      "mtime_utc": "2026-05-15T21:07:15.884520+00:00",
+      "target_bytes": 31290878,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/node_scores.tsv.gz"
+    },
+    {
+      "bytes": 58073,
+      "mtime_utc": "2026-05-13T04:55:56.620159+00:00",
+      "target_bytes": 58073,
+      "sha256": "a231b38d16b005f847fa508a415d44b1c280337c034a44803d660a8ee88b8d7e",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 1276,
+        "parameters.n_seeds_effective": 1276.0,
+        "parameters.n_chd_reference": 17,
+        "parameters.n_permutations": 10000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 1988.0,
+        "metrics.n_chd_in_reference": 17.0,
+        "metrics.background_chd_rate": 0.008551307847082495,
+        "metrics.top10_precision": 0.1,
+        "metrics.top10_enrichment_ratio": 11.694117647058823,
+        "metrics.top20_precision": 0.15,
+        "metrics.top20_enrichment_ratio": 17.541176470588233,
+        "metrics.top50_precision": 0.08,
+        "metrics.top50_enrichment_ratio": 9.355294117647059,
+        "metrics.mean_rank_chd_cond": 416.88235294117646,
+        "metrics.mean_rank_chd_raw": 442.94117647058823,
+        "metrics.rank_improvement_cond_vs_raw": 26.058823529411768,
+        "metrics.n_significant_q05": 92.0,
+        "metrics.n_significant_q10": 140.0,
+        "metrics.n_null_calibrated": 1987.0,
+        "metrics.n_null_degenerate": 1.0,
+        "metrics.null_universe_size": 12339.0,
+        "metrics.n_effective_seeds": 1276.0,
+        "metrics.n_permutations_run": 10000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        1988.0,
+        17.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/kf_chd/pathway_metrics_standard.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 976831,
+      "mtime_utc": "2026-05-13T04:55:56.663321+00:00",
+      "target_bytes": 976831,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/pathway_scores_standard.csv"
+    },
+    {
+      "bytes": 4309,
+      "mtime_utc": "2026-05-13T10:16:33.147869+00:00",
+      "target_bytes": 4309,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/provenance.yaml"
+    },
+    {
+      "bytes": 446545,
+      "mtime_utc": "2026-05-09T02:52:47.669811+00:00",
+      "target_bytes": 446545,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/resampling_results.csv"
+    },
+    {
+      "bytes": 446878,
+      "mtime_utc": "2026-05-06T03:26:12.464722+00:00",
+      "target_bytes": 446878,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/resampling_results.pre10K.csv"
+    },
+    {
+      "bytes": 15894,
+      "mtime_utc": "2026-05-09T02:52:47.684568+00:00",
+      "target_bytes": 15894,
+      "sha256": "b57e4407b2317aebbe97359c4c5c2e0aca733b2ba8d066dfdd40324579d56899",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "cohort": "kf_chd",
+        "n_boots": 500,
+        "pathway_universe": 1988,
+        "reference_size": 17,
+        "background_rate": 0.008551307847082495,
+        "alpha": 0.5,
+        "primary_run.seed_size": 1276,
+        "primary_run.bifo_p10": 0.1,
+        "primary_run.bifo_enrich10": 11.694117647058823,
+        "primary_run.bifo_ndcg10": 0.22009176629808017,
+        "primary_run.bifo_ap": 0.10988612022367966,
+        "primary_run.bifo_mean_rank": 416.88235294117646,
+        "primary_run.rank_improvement": 26.058823529411768,
+        "primary_run.sf_p10": 0.3,
+        "primary_run.sf_ap": 0.16975861100719736
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_chd/resampling_summary.json",
+      "matching_retrieved_source_files": [
+        "current_e36bf7d"
+      ]
+    },
+    {
+      "bytes": 15846,
+      "mtime_utc": "2026-05-06T03:26:12.483757+00:00",
+      "target_bytes": 15846,
+      "sha256": "e01df34f79a3da68fb37756a8cace6d36b604eb55503f7361e7b6587b1a002c3",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "n_boots": 500,
+        "pathway_universe": 1988,
+        "reference_size": 17,
+        "background_rate": 0.008551307847082495,
+        "alpha": 0.5,
+        "primary_run.seed_size": 1276,
+        "primary_run.bifo_p10": 0.2,
+        "primary_run.bifo_enrich10": 23.388235294117646,
+        "primary_run.bifo_ndcg10": 0.2934556883974402,
+        "primary_run.bifo_ap": 0.11944055249209704,
+        "primary_run.bifo_mean_rank": 403.11764705882354,
+        "primary_run.rank_improvement": 38.117647058823536,
+        "primary_run.sf_p10": 0.3,
+        "primary_run.sf_ap": 0.16975861100719736
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_chd/resampling_summary.pre10K.json"
+    },
+    {
+      "bytes": 3866,
+      "mtime_utc": "2026-05-13T04:55:56.677960+00:00",
+      "target_bytes": 3866,
+      "sha256": "31df814cc0f8d95f826240346cdbc6634e4f0a78efa1e6569c5aa54feeca6a28",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 1276,
+        "graph_stats.raw_concept_edges": 5137790,
+        "graph_stats.conditioned_propagating_edges": 1395519
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 223443131,
+      "mtime_utc": "2026-05-13T04:55:57.095745+00:00",
+      "target_bytes": 223443131,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results_kept_edges.csv"
+    },
+    {
+      "bytes": 43975877,
+      "mtime_utc": "2026-05-13T04:55:57.888887+00:00",
+      "target_bytes": 43975877,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results_node_index.json"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T04:55:58.241876+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results_scores_cond.npy"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T04:55:58.308632+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results_scores_meta.npy"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T04:55:58.365304+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results_scores_rand.npy"
+    },
+    {
+      "bytes": 6537032,
+      "mtime_utc": "2026-05-13T04:55:58.402498+00:00",
+      "target_bytes": 6537032,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_chd/results_scores_raw.npy"
+    },
+    {
+      "bytes": 6637,
+      "mtime_utc": "2026-05-15T21:07:16.074995+00:00",
+      "target_bytes": 6637,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/RUN_PROVENANCE.md"
+    },
+    {
+      "bytes": 1398740,
+      "mtime_utc": "2026-05-06T03:26:13.275724+00:00",
+      "target_bytes": 1398740,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/baseline_comparison.csv"
+    },
+    {
+      "bytes": 4332,
+      "mtime_utc": "2026-05-06T03:26:13.296749+00:00",
+      "target_bytes": 4332,
+      "sha256": "d7cb6f03cb34d3aac642c8a5bf18aa0f2ab0592e8c5a7b67768176fd2217f12e",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.min_members": 8,
+        "parameters.max_members": 300,
+        "parameters.n_chd_reference": 16,
+        "parameters.n_seeds": 1395
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/baseline_comparison.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 360580993,
+      "mtime_utc": "2026-05-13T02:12:15.429114+00:00",
+      "target_bytes": 360580993,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_edges_all.csv"
+    },
+    {
+      "bytes": 376415107,
+      "mtime_utc": "2026-05-13T02:02:39.637834+00:00",
+      "target_bytes": 376415107,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_edges_raw.csv"
+    },
+    {
+      "bytes": 116237096,
+      "mtime_utc": "2026-05-13T02:11:57.090708+00:00",
+      "target_bytes": 116237096,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_nodes_extended.csv"
+    },
+    {
+      "bytes": 35168637,
+      "mtime_utc": "2026-05-13T02:10:28.436594+00:00",
+      "target_bytes": 35168637,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_pathway_membership_edges.csv"
+    },
+    {
+      "bytes": 6637,
+      "mtime_utc": "2026-05-13T10:21:47.366671+00:00",
+      "target_bytes": 6637,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/RUN_PROVENANCE.md"
+    },
+    {
+      "bytes": 935,
+      "mtime_utc": "2026-05-13T05:08:03.322719+00:00",
+      "target_bytes": 935,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/last_command.txt"
+    },
+    {
+      "bytes": 33598012,
+      "mtime_utc": "2026-05-13T05:19:21.881164+00:00",
+      "target_bytes": 33598012,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/node_scores.tsv.gz"
+    },
+    {
+      "bytes": 57928,
+      "mtime_utc": "2026-05-13T05:08:03.318185+00:00",
+      "target_bytes": 57928,
+      "sha256": "08b6d0be92320d7e96bde7fc576957c3970ca9bc6cd0a571529f4460f086bd20",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 1395,
+        "parameters.n_seeds_effective": 1395.0,
+        "parameters.n_chd_reference": 17,
+        "parameters.n_permutations": 10000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 2056.0,
+        "metrics.n_chd_in_reference": 17.0,
+        "metrics.background_chd_rate": 0.008268482490272374,
+        "metrics.top10_precision": 0.2,
+        "metrics.top10_enrichment_ratio": 24.188235294117646,
+        "metrics.top20_precision": 0.2,
+        "metrics.top20_enrichment_ratio": 24.188235294117646,
+        "metrics.top50_precision": 0.08,
+        "metrics.top50_enrichment_ratio": 9.67529411764706,
+        "metrics.mean_rank_chd_cond": 442.6470588235294,
+        "metrics.mean_rank_chd_raw": 475.5882352941176,
+        "metrics.rank_improvement_cond_vs_raw": 32.94117647058823,
+        "metrics.n_significant_q05": 60.0,
+        "metrics.n_significant_q10": 126.0,
+        "metrics.n_null_calibrated": 2055.0,
+        "metrics.n_null_degenerate": 1.0,
+        "metrics.null_universe_size": 12360.0,
+        "metrics.n_effective_seeds": 1395.0,
+        "metrics.n_permutations_run": 10000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        2056.0,
+        17.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/pathway_metrics_standard.json"
+    },
+    {
+      "bytes": 1019313,
+      "mtime_utc": "2026-05-13T05:08:03.305039+00:00",
+      "target_bytes": 1019313,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/pathway_scores_standard.csv"
+    },
+    {
+      "bytes": 3897,
+      "mtime_utc": "2026-05-13T02:36:00.901421+00:00",
+      "target_bytes": 3897,
+      "sha256": "b5a97c61426510a35ae4fced013461eeeb96ccd3324d37c2189927cf5a36a32e",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 1395,
+        "graph_stats.raw_concept_edges": 5340650,
+        "graph_stats.conditioned_propagating_edges": 1518065
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results.json"
+    },
+    {
+      "bytes": 240449589,
+      "mtime_utc": "2026-05-13T02:36:08.082428+00:00",
+      "target_bytes": 240449589,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results_kept_edges.csv"
+    },
+    {
+      "bytes": 47725306,
+      "mtime_utc": "2026-05-13T02:36:01.825176+00:00",
+      "target_bytes": 47725306,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results_node_index.json"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T02:36:00.924838+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results_scores_cond.npy"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T02:36:01.010043+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results_scores_meta.npy"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T02:36:01.047362+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results_scores_rand.npy"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T02:36:00.957730+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_results/results_scores_raw.npy"
+    },
+    {
+      "bytes": 42086,
+      "mtime_utc": "2026-05-13T02:12:18.691404+00:00",
+      "target_bytes": 42086,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/kf_nbl_seed_cuis.txt"
+    },
+    {
+      "bytes": 935,
+      "mtime_utc": "2026-05-15T21:07:16.684378+00:00",
+      "target_bytes": 935,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/last_command.txt"
+    },
+    {
+      "bytes": 33598012,
+      "mtime_utc": "2026-05-15T21:07:16.962038+00:00",
+      "target_bytes": 33598012,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/node_scores.tsv.gz"
+    },
+    {
+      "bytes": 57928,
+      "mtime_utc": "2026-05-13T05:19:38.949268+00:00",
+      "target_bytes": 57928,
+      "sha256": "08b6d0be92320d7e96bde7fc576957c3970ca9bc6cd0a571529f4460f086bd20",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.score_variant": "degree_norm",
+        "parameters.n_seeds_provided": 1395,
+        "parameters.n_seeds_effective": 1395.0,
+        "parameters.n_chd_reference": 17,
+        "parameters.n_permutations": 10000,
+        "parameters.null_type": "membership-rewiring",
+        "parameters.ppr_alpha": 0.5,
+        "parameters.random_seed": 42,
+        "metrics.n_pathways_scored": 2056.0,
+        "metrics.n_chd_in_reference": 17.0,
+        "metrics.background_chd_rate": 0.008268482490272374,
+        "metrics.top10_precision": 0.2,
+        "metrics.top10_enrichment_ratio": 24.188235294117646,
+        "metrics.top20_precision": 0.2,
+        "metrics.top20_enrichment_ratio": 24.188235294117646,
+        "metrics.top50_precision": 0.08,
+        "metrics.top50_enrichment_ratio": 9.67529411764706,
+        "metrics.mean_rank_chd_cond": 442.6470588235294,
+        "metrics.mean_rank_chd_raw": 475.5882352941176,
+        "metrics.rank_improvement_cond_vs_raw": 32.94117647058823,
+        "metrics.n_significant_q05": 60.0,
+        "metrics.n_significant_q10": 126.0,
+        "metrics.n_null_calibrated": 2055.0,
+        "metrics.n_null_degenerate": 1.0,
+        "metrics.null_universe_size": 12360.0,
+        "metrics.n_effective_seeds": 1395.0,
+        "metrics.n_permutations_run": 10000.0
+      },
+      "scored_and_eligible_reference_counts": [
+        2056.0,
+        17.0
+      ],
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/pathway_metrics_standard.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 1019313,
+      "mtime_utc": "2026-05-13T05:19:38.993136+00:00",
+      "target_bytes": 1019313,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/pathway_scores_standard.csv"
+    },
+    {
+      "bytes": 4682,
+      "mtime_utc": "2026-05-13T10:16:47.518024+00:00",
+      "target_bytes": 4682,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/provenance.yaml"
+    },
+    {
+      "bytes": 447523,
+      "mtime_utc": "2026-05-09T02:52:47.706830+00:00",
+      "target_bytes": 447523,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/resampling_results.csv"
+    },
+    {
+      "bytes": 418661,
+      "mtime_utc": "2026-05-06T03:26:13.800406+00:00",
+      "target_bytes": 418661,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/resampling_results.pre10K.csv"
+    },
+    {
+      "bytes": 16939,
+      "mtime_utc": "2026-05-09T02:52:47.721397+00:00",
+      "target_bytes": 16939,
+      "sha256": "5a33c002fa6d603c96b119e17f3a2f25eb4804b23788b4b61e37c3bba483cef1",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "cohort": "kf_nbl",
+        "n_boots": 500,
+        "pathway_universe": 2056,
+        "reference_size": 17,
+        "background_rate": 0.008268482490272374,
+        "alpha": 0.5,
+        "primary_run.seed_size": 1395,
+        "primary_run.bifo_p10": 0.2,
+        "primary_run.bifo_enrich10": 24.188235294117646,
+        "primary_run.bifo_ndcg10": 0.2984900352767555,
+        "primary_run.bifo_ap": 0.12546597212601132,
+        "primary_run.bifo_mean_rank": 442.6470588235294,
+        "primary_run.rank_improvement": 32.94117647058823,
+        "primary_run.sf_p10": 0.3,
+        "primary_run.sf_ap": 0.14926520109145525
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/resampling_summary.json",
+      "matching_retrieved_source_files": [
+        "current_e36bf7d"
+      ]
+    },
+    {
+      "bytes": 16738,
+      "mtime_utc": "2026-05-06T03:26:13.817662+00:00",
+      "target_bytes": 16738,
+      "sha256": "ae77e6f1944dbf17f6b02556e918bbd1508a8bd3ea7bd806d7498cbdf25d225c",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "n_boots": 500,
+        "pathway_universe": 2056,
+        "reference_size": 16,
+        "background_rate": 0.007782101167315175,
+        "alpha": 0.5,
+        "primary_run.seed_size": 1395,
+        "primary_run.bifo_p10": 0.1,
+        "primary_run.bifo_enrich10": 12.850000000000001,
+        "primary_run.bifo_ndcg10": 0.22009176629808017,
+        "primary_run.bifo_ap": 0.10351346803291281,
+        "primary_run.bifo_mean_rank": 458.375,
+        "primary_run.rank_improvement": 43.75,
+        "primary_run.sf_p10": 0.2,
+        "primary_run.sf_ap": 0.11050085553660462
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/resampling_summary.pre10K.json"
+    },
+    {
+      "bytes": 3897,
+      "mtime_utc": "2026-05-13T05:19:39.007993+00:00",
+      "target_bytes": 3897,
+      "sha256": "b5a97c61426510a35ae4fced013461eeeb96ccd3324d37c2189927cf5a36a32e",
+      "content_status": "hashed",
+      "aggregate_fields": {
+        "parameters.alpha": 0.5,
+        "parameters.n_seeds_provided": 1395,
+        "graph_stats.raw_concept_edges": 5340650,
+        "graph_stats.conditioned_propagating_edges": 1518065
+      },
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results.json",
+      "matching_retrieved_source_files": [
+        "frozen_0d18047"
+      ]
+    },
+    {
+      "bytes": 240449589,
+      "mtime_utc": "2026-05-13T05:19:39.740822+00:00",
+      "target_bytes": 240449589,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results_kept_edges.csv"
+    },
+    {
+      "bytes": 47725306,
+      "mtime_utc": "2026-05-13T05:19:39.975568+00:00",
+      "target_bytes": 47725306,
+      "content_status": "metadata_only_file_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results_node_index.json"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T05:19:40.274979+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results_scores_cond.npy"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T05:19:40.337888+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results_scores_meta.npy"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T05:19:40.406251+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results_scores_rand.npy"
+    },
+    {
+      "bytes": 7059120,
+      "mtime_utc": "2026-05-13T05:19:40.466469+00:00",
+      "target_bytes": 7059120,
+      "content_status": "metadata_only_total_read_limit",
+      "path_relative_to_project": "bifo-graph/results/kf_nbl/results_scores_raw.npy"
+    }
+  ]
+}

@@ -1,0 +1,860 @@
+{
+  "source_repository": "TaylorResearchLab/bifo-graph",
+  "frozen_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+  "checked_at": "2026-11-28",
+  "cohorts": {
+    "kf_chd": {
+      "scored": 1988,
+      "calibrated": 1987,
+      "ciliopathies": {
+        "concept_id": "MSIGDB:M39880",
+        "name": "WP_CILIOPATHIES",
+        "sab": "MSIGDB",
+        "direct": 3.1113516537582115e-05,
+        "member_mean": 0.0001741817677058,
+        "member_max": 0.0005240364504653,
+        "degree_norm": 2.299977323877757e-06,
+        "local_bg": -0.0002301346578608,
+        "direct_raw": 3.7744280318879074e-05,
+        "raw_vs_cond_delta": -6.63076378129696e-06,
+        "member_gene_count": 183,
+        "degree": 183,
+        "degree_flag": false,
+        "in_chd_set": true,
+        "empirical_p": 9.999000099990002e-05,
+        "empirical_q": 0.0060206100602061,
+        "null_mean": 5.089595221405023e-07,
+        "null_sd": 1.352903917017182e-07,
+        "null_z": 13.238322243060727,
+        "null_calibrated": true,
+        "signal_to_null_mean": 4.518978865362166,
+        "member_mean_p": 0.0795920407959204,
+        "member_mean_q": 0.7570764454655012,
+        "member_mean_null_mean": 0.0001716066962294,
+        "member_mean_null_sd": 2.6433771754892787e-06,
+        "member_mean_null_z": 0.9741596849046024
+      },
+      "ranks": {
+        "degree_norm": 1,
+        "null_z": 1
+      },
+      "tied_cilia_empirical_p": 33,
+      "tied_cilia_q": 33,
+      "lowest_q": 0.0060206100602061,
+      "q_below_05": 92,
+      "q_below_01": 40,
+      "uncalibrated": [
+        {
+          "concept_id": "MSIGDB:M27006",
+          "name": "REACTOME_TERMINAL_PATHWAY_OF_COMPLEMENT",
+          "sab": "MSIGDB",
+          "direct": 3.3490467426662943e-06,
+          "member_mean": 0.0002611861345875,
+          "member_max": 0.0005223722691751,
+          "degree_norm": 1.1840668311250274e-06,
+          "local_bg": -0.0003448991327074,
+          "direct_raw": 1.336006890570286e-06,
+          "raw_vs_cond_delta": 2.0130398520960084e-06,
+          "member_gene_count": 8,
+          "degree": 8,
+          "degree_flag": false,
+          "in_chd_set": false,
+          "empirical_p": null,
+          "empirical_q": null,
+          "null_mean": 1.086609469440961e-07,
+          "null_sd": 1.398869544305982e-07,
+          "null_z": null,
+          "null_calibrated": false,
+          "signal_to_null_mean": 10.896894095117782,
+          "member_mean_p": 1.0,
+          "member_mean_q": 1.0,
+          "member_mean_null_mean": 0.0002758414231096,
+          "member_mean_null_sd": 2.721441467616576e-05,
+          "member_mean_null_z": -0.5385119869928954
+        }
+      ],
+      "max_abs_q_difference_recomputed_bh": 2.220446049250313e-16,
+      "calibration_fraction": 0.9994969818913481
+    },
+    "kf_nbl": {
+      "scored": 2056,
+      "calibrated": 2055,
+      "ciliopathies": {
+        "concept_id": "MSIGDB:M39880",
+        "name": "WP_CILIOPATHIES",
+        "sab": "MSIGDB",
+        "direct": 2.954843439981541e-05,
+        "member_mean": 0.0001671816651001,
+        "member_max": 0.0004792133197539,
+        "degree_norm": 2.184283123174937e-06,
+        "local_bg": -0.0002181419019112,
+        "direct_raw": 3.6079120818079673e-05,
+        "raw_vs_cond_delta": -6.53068641826426e-06,
+        "member_gene_count": 183,
+        "degree": 183,
+        "degree_flag": false,
+        "in_chd_set": true,
+        "empirical_p": 9.999000099990002e-05,
+        "empirical_q": 0.0256849315068493,
+        "null_mean": 5.1048984910465e-07,
+        "null_sd": 1.2763822256965597e-07,
+        "null_z": 13.11357397786426,
+        "null_calibrated": true,
+        "signal_to_null_mean": 4.278798348304004,
+        "member_mean_p": 0.290970902909709,
+        "member_mean_q": 1.0,
+        "member_mean_null_mean": 0.0001672965897564,
+        "member_mean_null_sd": 2.284641615909044e-06,
+        "member_mean_null_z": -0.0503031440708777
+      },
+      "ranks": {
+        "degree_norm": 1,
+        "null_z": 1
+      },
+      "tied_cilia_empirical_p": 8,
+      "tied_cilia_q": 8,
+      "lowest_q": 0.0256849315068493,
+      "q_below_05": 60,
+      "q_below_01": 0,
+      "uncalibrated": [
+        {
+          "concept_id": "MSIGDB:M27006",
+          "name": "REACTOME_TERMINAL_PATHWAY_OF_COMPLEMENT",
+          "sab": "MSIGDB",
+          "direct": 3.226219475386096e-06,
+          "member_mean": 0.000298622703839,
+          "member_max": 0.0004777963261424,
+          "degree_norm": 1.140640834320807e-06,
+          "local_bg": -0.0003643094160187,
+          "direct_raw": 1.24469302407228e-06,
+          "raw_vs_cond_delta": 1.981526451313816e-06,
+          "member_gene_count": 8,
+          "degree": 8,
+          "degree_flag": false,
+          "in_chd_set": false,
+          "empirical_p": null,
+          "empirical_q": null,
+          "null_mean": 1.0843076045817865e-07,
+          "null_sd": 1.3197313173903853e-07,
+          "null_z": null,
+          "null_calibrated": false,
+          "signal_to_null_mean": 10.519531814597466,
+          "member_mean_p": 0.4581541845815418,
+          "member_mean_q": 1.0,
+          "member_mean_null_mean": 0.0002706123928344,
+          "member_mean_null_sd": 3.742742015217108e-05,
+          "member_mean_null_z": 0.7483901078602129
+        }
+      ],
+      "max_abs_q_difference_recomputed_bh": 2.220446049250313e-16,
+      "calibration_fraction": 0.9995136186770428
+    }
+  },
+  "curated_history": [
+    {
+      "commit": "ee0fc8455f76a47b85ea7cb9416eeffa08bf9bc1",
+      "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+      "parameters": {
+        "score_variant": "degree_norm",
+        "n_seeds": 10,
+        "n_chd_reference": 36
+      },
+      "metrics": {
+        "n_pathways_scored": 550,
+        "n_chd_in_reference": 18,
+        "background_chd_rate": 0.03272727272727273,
+        "top10_precision": 0.7,
+        "top10_enrichment_ratio": 21.388888888888886,
+        "top20_precision": 0.35,
+        "top20_enrichment_ratio": 10.694444444444443,
+        "top50_precision": 0.16,
+        "top50_enrichment_ratio": 4.888888888888888,
+        "mean_rank_chd_cond": 112.88888888888889,
+        "mean_rank_chd_raw": 212,
+        "rank_improvement_cond_vs_raw": 99.11111111111111,
+        "top10_hub_fraction": 0,
+        "top20_hub_fraction": 0.1,
+        "top50_hub_fraction": 0.1
+      }
+    },
+    {
+      "commit": "b5bb2f8a8eabe9e4c7c6a22175785e5b94d02000",
+      "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+      "parameters": {
+        "score_variant": "degree_norm",
+        "n_seeds_provided": 10,
+        "n_seeds_effective": 10,
+        "n_chd_reference": 36,
+        "n_permutations": 1000,
+        "null_type": "membership-rewiring",
+        "ppr_alpha": 0.5,
+        "random_seed": 42
+      },
+      "metrics": {
+        "n_pathways_scored": 550,
+        "n_chd_in_reference": 18,
+        "background_chd_rate": 0.03272727272727273,
+        "top10_precision": 0.7,
+        "top10_enrichment_ratio": 21.388888888888886,
+        "top20_precision": 0.35,
+        "top20_enrichment_ratio": 10.694444444444443,
+        "top50_precision": 0.16,
+        "top50_enrichment_ratio": 4.888888888888888,
+        "mean_rank_chd_cond": 86.55555555555556,
+        "mean_rank_chd_raw": 212,
+        "rank_improvement_cond_vs_raw": 125.44444444444444,
+        "top10_hub_fraction": 0,
+        "top20_hub_fraction": 0.1,
+        "top50_hub_fraction": 0.08,
+        "n_significant_q05": 66,
+        "n_significant_q10": 69,
+        "null_universe_size": 4217,
+        "n_effective_seeds": 10,
+        "n_permutations_run": 1000,
+        "n_significant_member_mean_q05": 24
+      }
+    },
+    {
+      "commit": "dff0fc232c8d1a9817e01d7beb33aa60135e874d",
+      "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+      "parameters": {
+        "score_variant": "degree_norm",
+        "n_seeds_provided": 10,
+        "n_seeds_effective": 10,
+        "n_chd_reference": 36,
+        "n_permutations": 0,
+        "null_type": "membership-rewiring",
+        "ppr_alpha": 0.5,
+        "random_seed": 42
+      },
+      "metrics": {
+        "n_pathways_scored": 550,
+        "n_chd_in_reference": 18,
+        "background_chd_rate": 0.03272727272727273,
+        "top10_precision": 0.7,
+        "top10_enrichment_ratio": 21.388888888888886,
+        "top20_precision": 0.35,
+        "top20_enrichment_ratio": 10.694444444444443,
+        "top50_precision": 0.16,
+        "top50_enrichment_ratio": 4.888888888888888,
+        "mean_rank_chd_cond": 86.55555555555556,
+        "mean_rank_chd_raw": 212,
+        "rank_improvement_cond_vs_raw": 125.44444444444444,
+        "top10_hub_fraction": 0,
+        "top20_hub_fraction": 0.1,
+        "top50_hub_fraction": 0.08
+      }
+    },
+    {
+      "commit": "cbb86aa0ca84a805052301d3039423229f2840b6",
+      "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+      "parameters": {
+        "score_variant": "degree_norm",
+        "n_seeds_provided": 10,
+        "n_seeds_effective": 10,
+        "n_chd_reference": 36,
+        "n_permutations": 1000,
+        "null_type": "membership-rewiring",
+        "ppr_alpha": 0.5,
+        "random_seed": 42
+      },
+      "metrics": {
+        "n_pathways_scored": 550,
+        "n_chd_in_reference": 18,
+        "background_chd_rate": 0.03272727272727273,
+        "top10_precision": 0.7,
+        "top10_enrichment_ratio": 21.388888888888886,
+        "top20_precision": 0.35,
+        "top20_enrichment_ratio": 10.694444444444443,
+        "top50_precision": 0.16,
+        "top50_enrichment_ratio": 4.888888888888888,
+        "mean_rank_chd_cond": 86.55555555555556,
+        "mean_rank_chd_raw": 212,
+        "rank_improvement_cond_vs_raw": 125.44444444444444,
+        "top10_hub_fraction": 0,
+        "top20_hub_fraction": 0.1,
+        "top50_hub_fraction": 0.08,
+        "n_significant_q05": 16,
+        "n_significant_q10": 28,
+        "null_universe_size": 4217,
+        "n_effective_seeds": 10,
+        "n_permutations_run": 1000,
+        "n_significant_member_mean_q05": 17
+      }
+    },
+    {
+      "commit": "0a50885aa46363124ee83ae45fc24c47f17a2a7e",
+      "source_path": "results/chd_benchmark/pathway_metrics_full.json",
+      "parameters": {
+        "score_variant": "degree_norm",
+        "n_seeds_provided": 10,
+        "n_seeds_effective": 10,
+        "n_chd_reference": 36,
+        "n_permutations": 1000,
+        "null_type": "membership-rewiring",
+        "ppr_alpha": 0.5,
+        "random_seed": 42
+      },
+      "metrics": {
+        "n_pathways_scored": 32,
+        "n_chd_in_reference": 14,
+        "background_chd_rate": 0.4375,
+        "top10_precision": 0.7,
+        "top10_enrichment_ratio": 1.5999999999999999,
+        "top20_precision": 0.45,
+        "top20_enrichment_ratio": 1.0285714285714287,
+        "top50_precision": 0.28,
+        "top50_enrichment_ratio": 0.64,
+        "mean_rank_chd_cond": 13.428571428571429,
+        "mean_rank_chd_raw": 15,
+        "rank_improvement_cond_vs_raw": 1.5714285714285712,
+        "top10_hub_fraction": 1,
+        "top20_hub_fraction": 1,
+        "top50_hub_fraction": 0.64,
+        "n_significant_q05": 7,
+        "n_significant_q10": 7,
+        "n_null_calibrated": 24,
+        "n_null_degenerate": 8,
+        "null_universe_size": 14,
+        "n_effective_seeds": 10,
+        "n_permutations_run": 1000,
+        "n_significant_member_mean_q05": 0
+      }
+    }
+  ],
+  "curated_arm_findings": {
+    "frozen_scored_pathways": 32,
+    "frozen_reference_pathways": 14,
+    "full_p_at_10": 0.7,
+    "ablation_p_at_10": 0.7,
+    "mechanistic_reported_p_at_10": 0.5,
+    "mechanistic_nonzero_direct_scores": 0,
+    "mechanistic_nonzero_degree_norm_scores": 0,
+    "full_pathway_contribution_edges": 43698,
+    "ablation_pathway_contribution_edges": 1106,
+    "mechanistic_pathway_contribution_edges": 0,
+    "ablation_definition": "Omit added pathway-membership export; raw input still contains pathway links",
+    "mechanistic_rank_interpretation": "All degree_norm scores are tied at zero. Reported precision follows input/tie ordering.",
+    "member_score_fallback": false,
+    "manuscript_563_pathway_result_recovered": false
+  },
+  "legacy_fisher_findings": {
+    "kf_chd_cilia_stored_rank": 365,
+    "kf_nbl_cilia_stored_rank": 694,
+    "kf_chd_fisher_gene_universe_size": 60711,
+    "kf_nbl_fisher_gene_universe_size": 60951,
+    "kf_chd_seeds": 1276,
+    "kf_nbl_seeds": 1395,
+    "actual_n_in_default_code": 0,
+    "root_cause": "build_membership_and_universe removes seed_ids before seed_fisher_enrichment intersects seed_ids with gene_universe, yielding n=0 while overlap k>0.",
+    "diagnostic_recalculation_possible": "Reintroducing seeds would change N and K. Its original all-C-prefixed-node universe is not a verified gene background. Use independent corrected external GMT results for manuscript comparisons.",
+    "canonical_corrected_nbl_fisher_file_recovered": false
+  },
+  "null_implementation": {
+    "path": "pipeline/score_pathways.py",
+    "membership_rewiring_reruns_ppr": true,
+    "original_seed_set_fixed": true,
+    "nonbridge_edges_fixed": true,
+    "member_mean_null_reruns_ppr": false,
+    "alpha": 0.5,
+    "random_seed": 42,
+    "permutations": 10000,
+    "calibration_exclusion": "observed / mean(null) > 10",
+    "p_formula": "(1 + count(null >= observed)) / (10000 + 1)",
+    "bh_family": "Only rows with null_calibrated=True",
+    "z_definition": "(observed - mean(null)) / std(null), with ddof=0"
+  },
+  "download_hashes": [
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 30983,
+      "git_sha": "7ade0ccc59665d0336bab30d983313d856fd53b9",
+      "matches": true,
+      "sha256": "ac1e68b8c19fc06de07daa760e0fa0e67b362b3d1e099ac666b3b315e1dc8a33"
+    },
+    {
+      "path": "data/benchmark/chd_pathway_reference.txt",
+      "bytes": 2221,
+      "git_sha": "1bf410dd0bdf2add477251a30365611baa93954a",
+      "matches": true,
+      "sha256": "23389487d9aee9d190ea108692eee860d348948b991ae2f6f4871fcedde04192"
+    },
+    {
+      "path": "data/cohorts/chd/kf_chd_cilia_reference.txt",
+      "bytes": 233,
+      "git_sha": "45e96a784134070fdb8661c58a83ebec098e26c8",
+      "matches": true,
+      "sha256": "edbd3219af6c43e958888ae69ffe96eefa4405df96462bfd09f63b57cf158de7"
+    },
+    {
+      "path": "data/cohorts/nbl/kf_nbl_cilia_reference.txt",
+      "bytes": 233,
+      "git_sha": "45e96a784134070fdb8661c58a83ebec098e26c8",
+      "matches": true,
+      "sha256": "edbd3219af6c43e958888ae69ffe96eefa4405df96462bfd09f63b57cf158de7"
+    },
+    {
+      "path": "figures/CHANGES.md",
+      "bytes": 4596,
+      "git_sha": "f6a760fc9cf0e2c60c81b73e117e44f709185cbe",
+      "matches": true,
+      "sha256": "5f6577f874d090bc2f423e15e3a22a5b595900163b3cf8784a44f916960b0c3a"
+    },
+    {
+      "path": "figures/fig1_conditioning.R",
+      "bytes": 8699,
+      "git_sha": "72cac3e14bae20bfa95edaadb18adab0f466326e",
+      "matches": true,
+      "sha256": "3fc971f0ab2cf3ca9c7de11d318352350e0983aa547ec71eb47a3a388049a15e"
+    },
+    {
+      "path": "figures/fig2_gene_recovery.R",
+      "bytes": 7759,
+      "git_sha": "347684e7fd21570b42e65bda5d0093acabbdf3a3",
+      "matches": true,
+      "sha256": "fd545066f127b701b7f19697cb0412ace43a2af88172ee49d2cbfaed8184e65d"
+    },
+    {
+      "path": "figures/fig3_ablation.R",
+      "bytes": 8926,
+      "git_sha": "e47e29803a2c9284779717f71025884351ff8a3c",
+      "matches": true,
+      "sha256": "53eec1d99470f253edd0d338fb5cd80907692709422b763c009cbf7330ab6259"
+    },
+    {
+      "path": "figures/fig4_baseline_heatmap.R",
+      "bytes": 6841,
+      "git_sha": "81fd8463d3f7d7555d3d21f2baef5a0eadb3f1d1",
+      "matches": true,
+      "sha256": "1b3f3c298d91a892620cbd5cd6a35e971e18c6fecedb60858ff82e99ca356897"
+    },
+    {
+      "path": "figures/fig5_c4_controls.R",
+      "bytes": 9617,
+      "git_sha": "fb83c4a1a19197dc2d3aeefd118376529e713a97",
+      "matches": true,
+      "sha256": "f24780b2114f28559f0bb85d6a134d655b098923c69d0db954b2324238e5dc52"
+    },
+    {
+      "path": "figures/fig6_resampling.R",
+      "bytes": 13069,
+      "git_sha": "4e76d598cc965675b4089ff5851e6cecc9b37cab",
+      "matches": true,
+      "sha256": "cf0517912ee706b44f9b624e4ad1c311c34149c8f1c5253e276c8c2e61207d29"
+    },
+    {
+      "path": "figures/fig8_crosscohort.R",
+      "bytes": 12806,
+      "git_sha": "5a30103e7217638edd7499d8d9bd9bdedd187186",
+      "matches": true,
+      "sha256": "67fc836101e984625847c008e18c32262a42ffbe8e078917a8ea03ec197bbf46"
+    },
+    {
+      "path": "figures/fig9_cilia_reference.R",
+      "bytes": 9845,
+      "git_sha": "2de82d5f7a92825148a52288fbc2901553eca588",
+      "matches": true,
+      "sha256": "3f8ee35d154c811b2ae77f271da47c42aa11331247f5f72a655fdee5d7e6160d"
+    },
+    {
+      "path": "figures/fig9_rank_vs_nullz.R",
+      "bytes": 7387,
+      "git_sha": "75f247dab6eb17b5f0d761506ba71a7632d8d9dc",
+      "matches": true,
+      "sha256": "1dd36411cbd1c68d7abf4a69fef62ca6439b50f04654d0a9bca9d60e3a2e21e9"
+    },
+    {
+      "path": "figures/fig9b_cohort_specific.R",
+      "bytes": 10166,
+      "git_sha": "8ffdd9bbc92164e86336dcfaf3c9b20299c56d0c",
+      "matches": true,
+      "sha256": "5e2fe4112b5a04dccb61ce08197fd3ac6953a482a7d0b1214383c4e1ac239a74"
+    },
+    {
+      "path": "figures/fig9c_shared_pathways.R",
+      "bytes": 15645,
+      "git_sha": "82e0383c66f08d08516efc8257b3045846df88e6",
+      "matches": true,
+      "sha256": "81dc6ba4c946b4a89c6363147bdac67e6f709d94335e0d9d6f04c9446652ea4c"
+    },
+    {
+      "path": "figures/render_all.sh",
+      "bytes": 1752,
+      "git_sha": "b88b562ebc6fc30b239fa37e6bb0d6ea806deba5",
+      "matches": true,
+      "sha256": "aaef9319ca22b9e9cf450002d4ef9f1625ced1794294ca4a1ed71dbe0b004115"
+    },
+    {
+      "path": "pipeline/baseline_enrichment.py",
+      "bytes": 36679,
+      "git_sha": "3f582133a3561ce04db14d077d3b34bcdb69651a",
+      "matches": true,
+      "sha256": "2995a17fab4763371d1e12bc2ed06f191b61b097235ec080e139b3aa1e685b3d"
+    },
+    {
+      "path": "pipeline/bifo_conditioning.py",
+      "bytes": 43767,
+      "git_sha": "5816624eca8d62484857349f900eff1941f88fcd",
+      "matches": true,
+      "sha256": "a74574c5218bc31dca911fa08db3e32d6e4b3bf5caf771cb4097742d1450f0b2"
+    },
+    {
+      "path": "pipeline/chd_resampling_exhaustive.py",
+      "bytes": 31956,
+      "git_sha": "3654066389f031da35f0672c68fd42cfc9eea464",
+      "matches": true,
+      "sha256": "defa6e731abe8005905f316bb8141879eb7bdac7b5aedc18098bdcfef42bd5cd"
+    },
+    {
+      "path": "pipeline/kf_resampling.py",
+      "bytes": 22470,
+      "git_sha": "66ce86919c4c28ee2d86e268726d97ae65fb5055",
+      "matches": true,
+      "sha256": "d227be3d2892beab9e0124f300dbc9d47b9a9b1bd688bd6c8ca39ee8bdfd6ab8"
+    },
+    {
+      "path": "pipeline/score_pathways.py",
+      "bytes": 108234,
+      "git_sha": "8ec40f7ca2ecb6b24b986125cea43bf96cd874ae",
+      "matches": true,
+      "sha256": "78acd20003196220200d302e8786c19dd85d01d138775b2cb275d8faa583c9e6"
+    },
+    {
+      "path": "results/chd_benchmark/baseline_comparison.csv",
+      "bytes": 15635,
+      "git_sha": "2ab18b32c20f810b58892c7cf1066a70a7b00403",
+      "matches": true,
+      "sha256": "4f033f9efd88600fdb302c74f5b2bc907613f39220f80b48c63783c4961a078a"
+    },
+    {
+      "path": "results/chd_benchmark/baseline_comparison.json",
+      "bytes": 3945,
+      "git_sha": "24253bdf3d1fdf5f878335bfd7b4616251d70060",
+      "matches": true,
+      "sha256": "81b1dc3bb508ff62d6189f3f0c3bed12573831dd32289f3d2bf4b1e685519277"
+    },
+    {
+      "path": "results/chd_benchmark/c4_mapk/baseline_comparison.json",
+      "bytes": 3590,
+      "git_sha": "5e55cc2f543911638c58673156a09a852703650b",
+      "matches": true,
+      "sha256": "7a2145d00374408a7be1458b780dd6a4d61d54776a273ab182fb0541a1a7d776"
+    },
+    {
+      "path": "results/chd_benchmark/c4_mapk/pathway_metrics.json",
+      "bytes": 45771,
+      "git_sha": "15fd062f66b4285d3b1eddd31900eae752ed43b7",
+      "matches": true,
+      "sha256": "48c16d6b91957b2cc89a7904af9148c5bbf21563c8184fbbaad9760139fb1a9a"
+    },
+    {
+      "path": "results/chd_benchmark/c4_mapk/pathway_scores.csv",
+      "bytes": 154304,
+      "git_sha": "6c547cfa61e070d60866975d71e7040bdd44056b",
+      "matches": true,
+      "sha256": "27b46064da0f8ec445d245f1bf854580b391cf537cc56bd6a459f419fad84bd7"
+    },
+    {
+      "path": "results/chd_benchmark/c4_mapk/results.json",
+      "bytes": 6662,
+      "git_sha": "7da0f3f360cd8095420499cbd8a4922755251788",
+      "matches": true,
+      "sha256": "c9f2b1f92b0338b49a7210448142218027e36194e247a7862fae34d485f2b176"
+    },
+    {
+      "path": "results/chd_benchmark/c4_notch/baseline_comparison.json",
+      "bytes": 3753,
+      "git_sha": "07435581345dd85fd6037aad99c4319028609800",
+      "matches": true,
+      "sha256": "5b4991672ef51bb251e501f5f3243edc2509396161fe010fd888e7688572de80"
+    },
+    {
+      "path": "results/chd_benchmark/c4_notch/pathway_metrics.json",
+      "bytes": 45792,
+      "git_sha": "1c5cfaf4b903c587b9282622a250f97ed7d88150",
+      "matches": true,
+      "sha256": "ebb12412d001dba08c769b75ac24de6d2df45afd1426308168ebd154a525710c"
+    },
+    {
+      "path": "results/chd_benchmark/c4_notch/pathway_scores.csv",
+      "bytes": 154434,
+      "git_sha": "80c827e78618c64fc92b71e678deb11b026159e7",
+      "matches": true,
+      "sha256": "0533f076f73a64419e99ee8df19398bba871058d117fd87e42cf75d70352db10"
+    },
+    {
+      "path": "results/chd_benchmark/c4_notch/results.json",
+      "bytes": 6666,
+      "git_sha": "2bfc58d1048f2be2675ed07e949b377d8a496af0",
+      "matches": true,
+      "sha256": "df65fcd1db6a4a76c6c97d5c7234cd18ed9e9b47dd90083619526460738f42b3"
+    },
+    {
+      "path": "results/chd_benchmark/chd_resampling_results.csv",
+      "bytes": 898896,
+      "git_sha": "bf948f81b70d5176a0fd390c2b42fbbe57fd02c9",
+      "matches": true,
+      "sha256": "1615c4767ce44484353384e71e282787a486aa36240bc67aaaace2ba8e622661"
+    },
+    {
+      "path": "results/chd_benchmark/chd_resampling_summary.json",
+      "bytes": 3688,
+      "git_sha": "817bf27697950d246fd48b7be017018f03c59668",
+      "matches": true,
+      "sha256": "9a0a76449ee1378b7c645d0b73a288dd68adf65d2b8a249ececad08414877d36"
+    },
+    {
+      "path": "results/chd_benchmark/last_command.txt",
+      "bytes": 1404,
+      "git_sha": "1f76839e45cbff71dd0df9c4ff97021aaa190265",
+      "matches": true,
+      "sha256": "f14bf6a6a18532f84524fb12673d6ddd66e1bd029ff50f7dfc8ff7de3ab317ea"
+    },
+    {
+      "path": "results/chd_benchmark/pathway_metrics_ablation.json",
+      "bytes": 37076,
+      "git_sha": "eb9803ab974c251296ae29921f17733132a9452e",
+      "matches": true,
+      "sha256": "ac78ea7eda4430eadc6ab592fec1d820e76643027cd25d8cb39a2ef8e1d80614"
+    },
+    {
+      "path": "results/chd_benchmark/pathway_metrics_full.json",
+      "bytes": 36702,
+      "git_sha": "3d9208c4fad999bf06e60d0dfe5ea9514655ccc6",
+      "matches": true,
+      "sha256": "3044bee0491a78fa417175b6c40e12c18bae3e02716325ad92fc1c614e9c66cf"
+    },
+    {
+      "path": "results/chd_benchmark/pathway_metrics_mech.json",
+      "bytes": 34486,
+      "git_sha": "6693c65fc87fd9a90a42e7e7c426a9388f4e219e",
+      "matches": true,
+      "sha256": "ceb5b0bd6c87ee0f16d50083ea1e8bcd166876edaec933b918b8f3e262f7d665"
+    },
+    {
+      "path": "results/chd_benchmark/pathway_scores_ablation.csv",
+      "bytes": 16106,
+      "git_sha": "d921403cbbff8262aaeae4fec7a8dec6c91e8e3a",
+      "matches": true,
+      "sha256": "53b037209bda760a66f501cb986622407f5402472157f59c786d4dc9342bcbd9"
+    },
+    {
+      "path": "results/chd_benchmark/pathway_scores_full.csv",
+      "bytes": 15652,
+      "git_sha": "1cd5e7b9655c195bf904447c614692ec2dfc5a42",
+      "matches": true,
+      "sha256": "ddc6087bd39abaea7e89bb90f2812a2626991052aeb46707816794a5599790fa"
+    },
+    {
+      "path": "results/chd_benchmark/pathway_scores_mech.csv",
+      "bytes": 13532,
+      "git_sha": "2dfafefcdd7b329524279f3de21db035dbd7a790",
+      "matches": true,
+      "sha256": "f069a674962b785844a85dde78ec643339f5c2ef28301329810ba38a88990f02"
+    },
+    {
+      "path": "results/chd_benchmark/results_ablation.json",
+      "bytes": 6621,
+      "git_sha": "835b2f66cf34d05281981c1677ce7712553efcfd",
+      "matches": true,
+      "sha256": "c335d3ecbb56891a1b3c918715782acb996371c0dd68b3d3defe7001c6f55683"
+    },
+    {
+      "path": "results/chd_benchmark/results_full.json",
+      "bytes": 6623,
+      "git_sha": "f918fc1afbcd84fad491412141407531ee311d97",
+      "matches": true,
+      "sha256": "69eeaf4ccf1eab2411b5c1d04ddf0e4e21d785f81094d5a4a80549a3cfe9e99a"
+    },
+    {
+      "path": "results/chd_benchmark/results_mech.json",
+      "bytes": 6590,
+      "git_sha": "da3b264d64bcde6e37d495bd51b5c6171d570d51",
+      "matches": true,
+      "sha256": "b876d586ccc9ee1d9e730b173f7d2b2588cf5681dfc828d2e5e57e60e11d7841"
+    },
+    {
+      "path": "results/chd_benchmark/run_log.txt",
+      "bytes": 49348,
+      "git_sha": "d707c0c5045916eabeea226152efa3751b680054",
+      "matches": true,
+      "sha256": "dfbfec3df8f6028dedfd63658cc438af0867469f77f550b0ef13724403dfe5d3"
+    },
+    {
+      "path": "results/kf_chd/RUN_PROVENANCE.md",
+      "bytes": 3540,
+      "git_sha": "ad3120b2dacf7361d7ba3afa95b578df8ce2032b",
+      "matches": true,
+      "sha256": "ff6aeb6927e77d112cb1e1dc7087d2809c7997f4f5d8c3ae0288e41ad8f0da0e"
+    },
+    {
+      "path": "results/kf_chd/baseline_comparison.csv",
+      "bytes": 1349756,
+      "git_sha": "914ea20327db76b204b05babae91c05f60bce78f",
+      "matches": true,
+      "sha256": "e0a60031d761dea5bc1271f4a8e6e0cf6340784b1bd74db69a02d3cd63243e60"
+    },
+    {
+      "path": "results/kf_chd/baseline_comparison.json",
+      "bytes": 4558,
+      "git_sha": "ff418bd53b766f36ab3ac876e8ffc3ad78efeee9",
+      "matches": true,
+      "sha256": "e4e555e8a9e30d6b14dfd287342df634491652c37e0c5990a2860757e9623ddc"
+    },
+    {
+      "path": "results/kf_chd/last_command.txt",
+      "bytes": 951,
+      "git_sha": "561e10fb8b025baaedad1390f72874af0c83a142",
+      "matches": true,
+      "sha256": "8620eaa40fb366191fc5c584a4846404c9717b23c636dbdc237a19d4faf39cd5"
+    },
+    {
+      "path": "results/kf_chd/pathway_metrics_standard.json",
+      "bytes": 58073,
+      "git_sha": "52575f19fc542619511cc311401291f84a54916b",
+      "matches": true,
+      "sha256": "a231b38d16b005f847fa508a415d44b1c280337c034a44803d660a8ee88b8d7e"
+    },
+    {
+      "path": "results/kf_chd/pathway_results_llm.md",
+      "bytes": 70500,
+      "git_sha": "a1e55e711609686f2e3159c917c0959296501eb8",
+      "matches": true,
+      "sha256": "a6d9538c16e827b69cdcb06fd9598f51da8beb7321e0427c62b16154a7778b8a"
+    },
+    {
+      "path": "results/kf_chd/pathway_results_summary.tsv",
+      "bytes": 627246,
+      "git_sha": "1f713c11891f12f4f1a508ad61f5b37bf330e771",
+      "matches": true,
+      "sha256": "540b0857db73b381047499480447304c1b69c5e8a1809043cf77a3a438cee6e6"
+    },
+    {
+      "path": "results/kf_chd/pathway_scores_standard.csv",
+      "bytes": 976831,
+      "git_sha": "e11db4321bea2011cbd64835255a07a1e4bfbba0",
+      "matches": true,
+      "sha256": "523a4e0d5ff4fd5987fa6e590e69ac83bdc69ac9d551ecdad49dbe99c6ebbe4b"
+    },
+    {
+      "path": "results/kf_chd/resampling_results.csv",
+      "bytes": 446878,
+      "git_sha": "0bf89de5ce3047146df24dde400cfbdd3a29a10a",
+      "matches": true,
+      "sha256": "ab9143b9fd575df7663f00b325ba8fbbee5529fbc0889887f9efef876f44e914"
+    },
+    {
+      "path": "results/kf_chd/resampling_summary.json",
+      "bytes": 15846,
+      "git_sha": "cc1d21e771fe4cac6df3383c5ca683208ef0aad7",
+      "matches": true,
+      "sha256": "e01df34f79a3da68fb37756a8cace6d36b604eb55503f7361e7b6587b1a002c3"
+    },
+    {
+      "path": "results/kf_chd/results.json",
+      "bytes": 3866,
+      "git_sha": "ac914fb08d43ff91fe6be2cf4956c0308347a865",
+      "matches": true,
+      "sha256": "31df814cc0f8d95f826240346cdbc6634e4f0a78efa1e6569c5aa54feeca6a28"
+    },
+    {
+      "path": "results/kf_chd/run_log.txt",
+      "bytes": 89180,
+      "git_sha": "0452fbc278094601418a0c8985d766844ef70c36",
+      "matches": true,
+      "sha256": "711c8b71d0e028dda2ac868afce8b62cf688de5c26390b90e96ffd8fa8df4f33"
+    },
+    {
+      "path": "results/kf_nbl/RUN_PROVENANCE.md",
+      "bytes": 3540,
+      "git_sha": "00443e8eb988e5f92c2e2bdebf7268232db07f54",
+      "matches": true,
+      "sha256": "4f472ea3040b6ac8e342c6a596db9e0548e88cb967227e8e677609a37ae12323"
+    },
+    {
+      "path": "results/kf_nbl/baseline_comparison.csv",
+      "bytes": 1398740,
+      "git_sha": "3ca1e280047cf6ecb20dad7d0513c7bea74373b9",
+      "matches": true,
+      "sha256": "1a389fcc357c96d3242c1c1990bd454f8d39469fea55e6a945658fce321cbe33"
+    },
+    {
+      "path": "results/kf_nbl/baseline_comparison.json",
+      "bytes": 4332,
+      "git_sha": "5d718f2c8a5d59fdebff2e9d99b549a04743fbc3",
+      "matches": true,
+      "sha256": "d7cb6f03cb34d3aac642c8a5bf18aa0f2ab0592e8c5a7b67768176fd2217f12e"
+    },
+    {
+      "path": "results/kf_nbl/last_command.txt",
+      "bytes": 951,
+      "git_sha": "38379944ba77a008dc7cc1d7e2e829bd6b22e2ea",
+      "matches": true,
+      "sha256": "52bba57fab07879e3bb8ab5610fcedd28a9be4ddff0091ec1beb661c77f45043"
+    },
+    {
+      "path": "results/kf_nbl/pathway_metrics_standard.json",
+      "bytes": 57928,
+      "git_sha": "f08c642ab0e3350bf808325b15c10799efda9370",
+      "matches": true,
+      "sha256": "08b6d0be92320d7e96bde7fc576957c3970ca9bc6cd0a571529f4460f086bd20"
+    },
+    {
+      "path": "results/kf_nbl/pathway_results_llm.md",
+      "bytes": 75894,
+      "git_sha": "6f09b4c09ed9ecd1a31083e80fab2efd6359b713",
+      "matches": true,
+      "sha256": "a714da87b93d38aecc6cdd96d7f4a97da8729d50db2a41a568dae0e18f780ec0"
+    },
+    {
+      "path": "results/kf_nbl/pathway_results_summary.tsv",
+      "bytes": 657086,
+      "git_sha": "3d3237049b4c90d3443cf558887d44f5800cd6dc",
+      "matches": true,
+      "sha256": "58530e6c3605ec6b9827187842ffa37de5022dec87d0060c95e9e0e6a59cf859"
+    },
+    {
+      "path": "results/kf_nbl/pathway_scores_standard.csv",
+      "bytes": 1019313,
+      "git_sha": "c60056f32aa5700f4390f3eb8fc7fe4c498eb4b1",
+      "matches": true,
+      "sha256": "f61d1ea3438c98e4bbb76606280048584111dbb8f2fb564d9c6ddcbe0454efca"
+    },
+    {
+      "path": "results/kf_nbl/resampling_results.csv",
+      "bytes": 418661,
+      "git_sha": "aa89ec89568ff593732cfdb60373d18c09d8e7bc",
+      "matches": true,
+      "sha256": "3a158ea280399bb6c1462dc44a1521ee6f49f494420ed6fb8972530c7bc799f8"
+    },
+    {
+      "path": "results/kf_nbl/resampling_summary.json",
+      "bytes": 16738,
+      "git_sha": "4c628a5e1f05c4c9affd9a36436aec8fa337b9fa",
+      "matches": true,
+      "sha256": "ae77e6f1944dbf17f6b02556e918bbd1508a8bd3ea7bd806d7498cbdf25d225c"
+    },
+    {
+      "path": "results/kf_nbl/results.json",
+      "bytes": 3897,
+      "git_sha": "5860a8659ef509c13ff8bb76bcbb42a93bfc94d7",
+      "matches": true,
+      "sha256": "b5a97c61426510a35ae4fced013461eeeb96ccd3324d37c2189927cf5a36a32e"
+    },
+    {
+      "path": "results/kf_nbl/run_log.txt",
+      "bytes": 95785,
+      "git_sha": "d4b4efe653c1f1e71b7cdab1d2edad2167fbaa15",
+      "matches": true,
+      "sha256": "f0b94d041ab8f946f3f199300f83a54a083b684d713247ba9222007f68b4257b"
+    },
+    {
+      "path": "scripts/run_threearm_benchmark.sh",
+      "bytes": 6451,
+      "git_sha": "5efe20c966403a53e039f556c9d986f4b896c537",
+      "matches": true,
+      "sha256": "147e8779a0e25ec65f8c4b704cc9d2566faaa30a9151bd378082454548e87a2d"
+    }
+  ],
+  "scope": "Initial frozen-source audit before manuscript reconciliation; aggregate findings and provenance only"
+}

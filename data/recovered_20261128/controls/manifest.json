@@ -1,0 +1,39 @@
+{
+  "source_repository": "TaylorResearchLab/bifo-graph",
+  "source_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+  "transformation": "Keep aggregate pathway identifiers, membership counts, scores and reference flags. Omit contributing seed identities. Preserve numeric parameter and metric dictionaries only.",
+  "files": [
+    {
+      "path": "c4_notch_pathways.csv",
+      "source_path": "results/chd_benchmark/c4_notch/pathway_scores.csv",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/c4_notch/pathway_scores.csv",
+      "source_sha256": "0533f076f73a64419e99ee8df19398bba871058d117fd87e42cf75d70352db10",
+      "source_git_blob": "80c827e78618c64fc92b71e678deb11b026159e7",
+      "sha256": "9fd2d7ec8d7e8d5e0b23ee7f4ad7aab1f590afb018a81c627dce4689d28cadaa"
+    },
+    {
+      "path": "c4_notch_metrics.json",
+      "source_path": "results/chd_benchmark/c4_notch/pathway_metrics.json",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/c4_notch/pathway_metrics.json",
+      "source_sha256": "ebb12412d001dba08c769b75ac24de6d2df45afd1426308168ebd154a525710c",
+      "source_git_blob": "1c5cfaf4b903c587b9282622a250f97ed7d88150",
+      "sha256": "f7384df7f4468c2ab02920441e59f8f4f6cee6a17e7a86f217b3858c03e6ef48"
+    },
+    {
+      "path": "c4_mapk_pathways.csv",
+      "source_path": "results/chd_benchmark/c4_mapk/pathway_scores.csv",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/c4_mapk/pathway_scores.csv",
+      "source_sha256": "27b46064da0f8ec445d245f1bf854580b391cf537cc56bd6a459f419fad84bd7",
+      "source_git_blob": "6c547cfa61e070d60866975d71e7040bdd44056b",
+      "sha256": "71d0c40d3c03cf04cf99fc66f4152b0eb0851a4f25285bdfd7636ac5a6790705"
+    },
+    {
+      "path": "c4_mapk_metrics.json",
+      "source_path": "results/chd_benchmark/c4_mapk/pathway_metrics.json",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/chd_benchmark/c4_mapk/pathway_metrics.json",
+      "source_sha256": "48c16d6b91957b2cc89a7904af9148c5bbf21563c8184fbbaad9760139fb1a9a",
+      "source_git_blob": "15fd062f66b4285d3b1eddd31900eae752ed43b7",
+      "sha256": "b55b46de230b6053dc1bea3ad4225a172639d25941dd4900021c0189afeea76b"
+    }
+  ]
+}

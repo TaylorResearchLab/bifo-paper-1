@@ -1,0 +1,138 @@
+{
+  "all_shared_csv_json_values_equal": true,
+  "all_stored_ciliopathy_ranks_equal_one": true,
+  "by_maf": [
+    {
+      "calibrated_pathways": 1725,
+      "ciliopathy_rank_values": [
+        1
+      ],
+      "eligible_references": 17,
+      "maf_maximum": 1e-05,
+      "maf_tier": "M1",
+      "n_cells": 5,
+      "null_z_max": 8.476885844375383,
+      "null_z_min": 8.30413095191949,
+      "null_z_range": 0.17275489245589348,
+      "q_max": 0.0344965503449655,
+      "q_min": 0.0344965503449655,
+      "scored_pathways": 1729
+    },
+    {
+      "calibrated_pathways": 1915,
+      "ciliopathy_rank_values": [
+        1
+      ],
+      "eligible_references": 17,
+      "maf_maximum": 0.0001,
+      "maf_tier": "M2",
+      "n_cells": 5,
+      "null_z_max": 12.5433278756735,
+      "null_z_min": 12.402609087807903,
+      "null_z_range": 0.14071878786559644,
+      "q_max": 0.0068386018541003,
+      "q_min": 0.0066027879970623,
+      "scored_pathways": 1916
+    },
+    {
+      "calibrated_pathways": 1987,
+      "ciliopathy_rank_values": [
+        1
+      ],
+      "eligible_references": 17,
+      "maf_maximum": 0.001,
+      "maf_tier": "M3",
+      "n_cells": 5,
+      "null_z_max": 13.30000916838452,
+      "null_z_min": 13.175190748881317,
+      "null_z_range": 0.12481841950320316,
+      "q_max": 0.0060206100602061,
+      "q_min": 0.0058435332937294,
+      "scored_pathways": 1988
+    },
+    {
+      "calibrated_pathways": 2013,
+      "ciliopathy_rank_values": [
+        1
+      ],
+      "eligible_references": 17,
+      "maf_maximum": 0.01,
+      "maf_tier": "M4",
+      "n_cells": 5,
+      "null_z_max": 13.89456738205789,
+      "null_z_min": 13.794065538733893,
+      "null_z_range": 0.10050184332399681,
+      "q_max": 0.0054399965408864,
+      "q_min": 0.0054399965408864,
+      "scored_pathways": 2014
+    }
+  ],
+  "canonical_absolute_tolerance": 1e-12,
+  "canonical_comparisons": {
+    "calibrated_pathways": {
+      "absolute_difference": 0.0,
+      "frozen_chd": 1987.0,
+      "summary": 1987
+    },
+    "ciliopathy_null_z": {
+      "absolute_difference": 1.7763568394002505e-15,
+      "frozen_chd": 13.238322243060729,
+      "summary": 13.238322243060727
+    },
+    "ciliopathy_q": {
+      "absolute_difference": 8.673617379884035e-19,
+      "frozen_chd": 0.0060206100602061005,
+      "summary": 0.0060206100602061
+    },
+    "ciliopathy_score_rank": {
+      "absolute_difference": 0,
+      "frozen_chd": 1,
+      "summary": 1
+    },
+    "eligible_reference_pathways": {
+      "absolute_difference": 0.0,
+      "frozen_chd": 17.0,
+      "summary": 17
+    },
+    "mean_cilia_reference_rank": {
+      "absolute_difference": 0.0,
+      "frozen_chd": 416.88235294117646,
+      "summary": 416.88235294117646
+    },
+    "restart_probability": {
+      "absolute_difference": 0.0,
+      "frozen_chd": 0.5,
+      "summary": 0.5
+    },
+    "scored_pathways": {
+      "absolute_difference": 0.0,
+      "frozen_chd": 1988.0,
+      "summary": 1988
+    }
+  },
+  "frozen_chd_aggregate_sha256": {
+    "kf_chd_metrics.json": "f17d309f0baa5457abc6c23df5d0ff40e6a67c3a4c2f4158a3f96c45a948689f",
+    "kf_chd_pathways.csv": "cb56d7c9906252c18a4e5650db3efb651dd6461d70fdaf782b74488a4f6aeaba"
+  },
+  "hpc_csv_comparison": "file_size_match_only",
+  "hpc_inventory_sha256": "69450a269795542239d4397b5948ac9240a8541f670ae9ba81d362a8da161793",
+  "hpc_json_comparison": "exact_sha256_match",
+  "input_sha256": {
+    "sweep_summary.csv": "e9491b7686a30e6776c6db17aafe9aa2341b03c2f0006b6a19dc78a81c6b5d4e",
+    "sweep_summary.json": "60b702e0187bafad957036a12fd1827821cb8878968aada73ccdab05baa38444"
+  },
+  "manifest_sha256": "9fc903b79c3dd9691d515b1442e02d8fc1325adca00b6c30a35ea1d0b9d5cba1",
+  "n_unique_cells": 20,
+  "null_z_max": 13.89456738205789,
+  "null_z_min": 8.30413095191949,
+  "remaining_source_requirements": [
+    "Per-cell pathway exports for independent reranking and BH verification",
+    "Per-cell seed counts, input hashes, configuration and run commands",
+    "Per-cell permutation counts, random seed and null-model provenance"
+  ],
+  "scope": "Archived aggregate consistency and canonical CHD comparison",
+  "script_sha256": "69e8f548580007a694bd2355b1c87f015479d760f662253e6fd260fc9e6b1dd9",
+  "source_commit": "e36bf7d18e4dcd00ed3d73b7a9ca4b8e7294285c",
+  "source_repository": "TaylorResearchLab/bifo-graph",
+  "status": "passed"
+}

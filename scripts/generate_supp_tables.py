@@ -1,368 +1,285 @@
 #!/usr/bin/env python3
-"""
-generate_supp_tables.py
-Generates Supplementary Tables ST1–ST4 as markdown from BIFO pipeline outputs.
+"""Reproduce curated ST1-ST2 and cohort ST3-ST5 from completed outputs.
 
-Usage (on HPC):
-    cd /mnt/isilon/taylor_lab/data/projects/BIFO_2026/
-    python3 generate_supp_tables.py
-
-Output:
-    supp_tables_ST1_ST4.md  — review, then paste sections into 07.supplementary.md
+Run `python scripts/generate_supp_tables.py --update-supplement` from the
+manuscript repository. First import accepts `--import-frozen /path/to/bifo-graph`.
+The import retains numeric CSV strings and records source SHA-256 hashes.
+It includes pathway aggregates and excludes contributing seed identifiers.
+This script reads completed outputs. It does not run propagation/permutations.
+The curated tables use the separately recovered historical 550-pathway run.
 """
 
-import pandas as pd
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
 import json
-import os
-import sys
+import math
+from pathlib import Path
 
-# =============================================================================
-# PATHS
-# =============================================================================
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_REPO = "TaylorResearchLab/bifo-graph"
+SOURCE_COMMIT = "0d18047c67d764cde82f47e738f63838eb014f68"
+COHORTS = {"kf_chd": "KF-CHD", "kf_nbl": "KF-NBL"}
+FIELDS = ["concept_id", "name", "sab", "degree_norm", "member_gene_count",
+          "degree_flag", "in_chd_set", "empirical_p", "empirical_q", "null_mean",
+          "null_sd", "null_z", "null_calibrated", "signal_to_null_mean"]
 
-CHD_BENCHMARK  = "/mnt/isilon/taylor_lab/data/projects/BIFO_2026/results/chd_curated"
-KF_CHD_RESULTS = "/mnt/isilon/taylor_lab/data/projects/BIFO_2026/bifo_run_chd/kf_chd_results"
-KF_NBL_RESULTS = "/mnt/isilon/taylor_lab/data/projects/BIFO_2026/bifo_run_nbl/kf_nbl_results"
 
-OUTPUT_FILE = "supp_tables_ST1_ST4.md"
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
-# =============================================================================
-# HELPERS
-# =============================================================================
 
-def check_path(path, label):
-    if not os.path.exists(path):
-        print(f"ERROR: {label} not found at:\n  {path}", file=sys.stderr)
-        sys.exit(1)
+def read_csv(path):
+    with path.open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
 
-def fmt_score(val):
-    try:
-        f = float(val)
-        if abs(f) < 0.001:
-            return f"{f:.3e}"
-        return f"{f:.4f}"
-    except (ValueError, TypeError):
-        return str(val)
 
-def yes_no(val):
-    try:
-        if str(val).strip().lower() in ('true', '1', 'yes'):
-            return "✓"
-        return "—"
-    except:
-        return "—"
+def write_csv(path, fields, rows):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
-def md_table(headers, rows):
-    lines = []
-    lines.append("| " + " | ".join(str(h) for h in headers) + " |")
-    lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
-    for row in rows:
-        lines.append("| " + " | ".join(str(c) for c in row) + " |")
+
+def truth(value):
+    if value not in {"True", "False", "true", "false", "1", "0"}:
+        raise ValueError(f"Unexpected Boolean value {value!r}")
+    return value.lower() in {"true", "1"}
+
+
+def import_frozen(source, destination):
+    existing_manifest = destination / "manifest.json"
+    if existing_manifest.exists():
+        expected = json.loads(existing_manifest.read_text())
+        if expected["source_commit"] != SOURCE_COMMIT:
+            raise ValueError("Existing input manifest refers to another source commit")
+        for entry in expected["files"]:
+            if sha256(source / entry["source_path"]) != entry["source_sha256"]:
+                raise ValueError(f"Original source hash mismatch: {entry['source_path']}")
+    destination.mkdir(parents=True, exist_ok=True)
+    manifest = {"source_repository": SOURCE_REPO, "source_commit": SOURCE_COMMIT,
+                "description": "Pathway aggregates from completed 10,000-permutation analyses", "files": []}
+    for cohort in COHORTS:
+        score_rel = f"results/{cohort}/pathway_scores_standard.csv"
+        metrics_rel = f"results/{cohort}/pathway_metrics_standard.json"
+        short = cohort.removeprefix("kf_")
+        ref_rel = f"data/cohorts/{short}/{cohort}_cilia_reference.txt"
+        score_path = destination / f"{cohort}_pathways.csv"
+        write_csv(score_path, FIELDS, [{f: r[f] for f in FIELDS} for r in read_csv(source / score_rel)])
+        metrics_path = destination / f"{cohort}_metrics.json"
+        original = json.loads((source / metrics_rel).read_text())
+        metrics_path.write_text(json.dumps({k: original[k] for k in ("parameters", "metrics")},
+                                          indent=2, sort_keys=True) + "\n")
+        ref_path = destination / f"{cohort}_cilia_reference.txt"
+        ref_path.write_bytes((source / ref_rel).read_bytes())
+        for rel, output in [(score_rel, score_path), (metrics_rel, metrics_path), (ref_rel, ref_path)]:
+            source_bytes = (source / rel).read_bytes()
+            git_header = f"blob {len(source_bytes)}\0".encode()
+            manifest["files"].append({"path": output.name, "sha256": sha256(output),
+                "source_path": rel, "source_sha256": sha256(source / rel),
+                "source_git_blob": hashlib.sha1(git_header + source_bytes).hexdigest(),
+                "source_url": f"https://github.com/{SOURCE_REPO}/blob/{SOURCE_COMMIT}/{rel}"})
+    (destination / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+
+
+def minimum_ranks(rows, field):
+    return {float(r[field]): i for i, r in reversed(list(enumerate(rows, 1)))}
+
+
+def load_cohort(data, name):
+    rows = read_csv(data / f"{name}_pathways.csv")
+    meta = json.loads((data / f"{name}_metrics.json").read_text())
+    refs = set((data / f"{name}_cilia_reference.txt").read_text().split())
+    params, metrics = meta["parameters"], meta["metrics"]
+    if params["n_permutations"] != 10000:
+        raise ValueError(f"{name}: expected the 10,000-permutation export")
+    if len(rows) != int(metrics["n_pathways_scored"]):
+        raise ValueError(f"{name}: score/metrics row count mismatch")
+    if len({r["concept_id"] for r in rows}) != len(rows):
+        raise ValueError(f"{name}: duplicate pathway identifiers")
+    if refs != {r["concept_id"] for r in rows if truth(r["in_chd_set"])}:
+        raise ValueError(f"{name}: reference membership mismatch")
+    if len(refs) != int(params["n_chd_reference"]):
+        raise ValueError(f"{name}: reference count mismatch")
+    rows.sort(key=lambda r: (-float(r["degree_norm"]), r["concept_id"]))
+    cal = [r for r in rows if truth(r["null_calibrated"])]
+    if len(cal) != int(metrics["n_null_calibrated"]):
+        raise ValueError(f"{name}: calibration count mismatch")
+    score_rank = minimum_ranks(rows, "degree_norm")
+    cal_rank = minimum_ranks(cal, "degree_norm")
+    z_order = sorted(cal, key=lambda r: (-float(r["null_z"]), r["concept_id"]))
+    z_rank = minimum_ranks(z_order, "null_z")
+    for r in rows:
+        r["score_rank"] = score_rank[float(r["degree_norm"])]
+        r["calibrated_score_rank"] = cal_rank[float(r["degree_norm"])] if truth(r["null_calibrated"]) else ""
+        r["null_z_rank"] = z_rank[float(r["null_z"])] if truth(r["null_calibrated"]) else ""
+    return {"label": COHORTS[name], "rows": rows, "calibrated": cal,
+            "references": refs, "parameters": params, "metrics": metrics}
+
+
+def table(headers, rows):
+    out = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
+    out.extend("| " + " | ".join(str(x) for x in row) + " |" for row in rows)
+    return "\n".join(out)
+
+
+def number(value, places=2):
+    return f"{float(value):.{places}f}" if value and math.isfinite(float(value)) else "NA"
+
+
+def probability(value):
+    if not value or not math.isfinite(float(value)):
+        return "NA"
+    return f"{float(value):.3e}" if float(value) < .001 else f"{float(value):.5f}"
+
+
+def render_benchmark_tables():
+    data = ROOT / "data/recovered_20261128/benchmark"
+    manifest = json.loads((data / "manifest.json").read_text())
+    required = {f"cbb86aa_scores_{arm}.csv" for arm in ("full", "ablation", "mech")}
+    required.add("cbb86aa_baseline_ranks.csv")
+    recorded = {item["file"]: item for item in manifest["derived_files"]}
+    for name in required:
+        if sha256(data / name) != recorded[name]["sha256"]:
+            raise ValueError("Recovered benchmark hash mismatch: " + name)
+    lines = ["### ST1: Top-10 ranked pathways per propagation arm, curated CHD benchmark", "",
+        "These tables reproduce the historical primary experiment at analysis commit "
+        "`cbb86aa0ca84a805052301d3039423229f2840b6`. Its scoring universe contains 550 pathways "
+        "and 18 eligible CHD references. Membership sizes range from 8 to 300. The separate "
+        "563-pathway exhaustive analysis uses a broader membership filter. "
+        "Scores are conditioned direct PPR divided by the square root of member count. "
+        "Equal scores retain the source node order. A check mark identifies a reference pathway.", ""]
+    for arm, label in (("full", "BIFO-PPR full arm"), ("ablation", "Raw-input ablation")):
+        rows = read_csv(data / f"cbb86aa_scores_{arm}.csv")
+        if len(rows) != 550 or sum(truth(row["in_chd_set"]) for row in rows) != 18:
+            raise ValueError("Historical primary universe mismatch: " + arm)
+        rows.sort(key=lambda row: (-float(row["degree_norm"]), int(row["source_order"])))
+        rendered = [[rank, row["name"], row["sab"], f"{float(row['degree_norm']):.4e}",
+                     row["member_gene_count"], "✓" if truth(row["in_chd_set"]) else ""]
+                    for rank, row in enumerate(rows[:10], 1)]
+        lines.extend([f"**{label}**", "", table(["Rank", "Pathway", "SAB", "degree_norm", "Members", "Ref."], rendered), ""])
+    mech = read_csv(data / "cbb86aa_scores_mech.csv")
+    if len(mech) != 550 or any(float(row["degree_norm"]) != 0 or float(row["direct"]) != 0 for row in mech):
+        raise ValueError("Mechanistic zero-score result differs from the recovered export")
+    lines.extend(["**Mechanistic arm**", "",
+        "All 550 direct and degree-normalized pathway scores equal zero. Ranking metrics are unevaluable "
+        "because every pathway is tied. The raw-input ablation retains 1,106 Pathway Contribution edges "
+        "compared with 43,698 in the full arm.", "",
+        "### ST2: Recovered primary benchmark method rankings", "",
+        "The following top-20 rankings use the same 550-pathway historical universe with 18 eligible references. "
+        "The score column contains the recorded degree-weighted overlap, preranked enrichment score or "
+        "degree-normalized pathway score for the indicated method. Complete aggregate rankings and source "
+        "hashes are in `data/recovered_20261128/benchmark`.", "",
+        "The earlier standalone Fisher output uses an inconsistent query and background. Its previous tables "
+        "are preserved in `archive/supplementary_benchmark_before_recovery_20261128.md`. A valid matched "
+        "Fisher comparison requires a background that includes eligible query genes. Section SM3 describes "
+        "the separately implemented resampling and external Fisher comparisons.", ""])
+    baseline = read_csv(data / "cbb86aa_baseline_ranks.csv")
+    for method, label in (("degree_overlap", "Degree-weighted seed overlap"),
+                          ("raw_ppr_gsea", "Preranked enrichment of raw PPR gene scores"),
+                          ("cond_ppr_gsea", "Preranked enrichment of conditioned PPR gene scores"),
+                          ("bifo_full", "BIFO-PPR degree-normalized pathway score")):
+        rows = sorted((row for row in baseline if row["method"] == method), key=lambda row: int(row["rank"]))
+        if len(rows) != 550 or [int(row["rank"]) for row in rows] != list(range(1, 551)):
+            raise ValueError("Incomplete historical baseline ordering: " + method)
+        rendered = [[row["rank"], row["name"], row["sab"], f"{float(row['stat']):.6g}",
+                     row["pathway_size"] or "NA", "✓" if truth(row["in_chd_set"]) else ""] for row in rows[:20]]
+        lines.extend([f"**{label}**", "", table(["Rank", "Pathway", "SAB", "Recorded score", "Members", "Ref."], rendered), ""])
     return "\n".join(lines)
 
-# =============================================================================
-# ST1 — Top-10 ranked pathways per arm, curated CHD benchmark
-# top_50 entry fields: concept_id, name, sab, degree_norm, member_gene_count,
-#                      degree_flag, in_chd_set, contributing_seeds
-# =============================================================================
 
-def build_ST1():
-    print("Building ST1...")
-    lines = []
-    lines.append("### ST1 — Top-10 ranked pathways per propagation arm, curated CHD benchmark\n")
-    lines.append(
-        "Three-arm comparison: Full BIFO (94,309 propagating edges), "
-        "Ablation (16,026 propagating edges, no Pathway Contribution bridge edges), "
-        "and Mechanistic-only (9,710 edges). Pathway universe: 550 pathways (8–300 members). "
-        "CHD reference pathways marked with ✓ in the Ref. column. "
-        "Score = degree_norm (direct PPR score at pathway node / √member count).\n"
-    )
-
-    arm_configs = [
-        ('full',     'Full BIFO',                    False),
-        ('ablation', 'Ablation (no bridge edges)',   False),
-        ('mech',     'Mechanistic-only',             True),
-    ]
-
-    for arm, label, is_mech in arm_configs:
-        metrics_path = os.path.join(CHD_BENCHMARK, f"pathway_metrics_{arm}.json")
-        check_path(metrics_path, f"pathway_metrics_{arm}.json")
-
-        with open(metrics_path) as f:
-            metrics = json.load(f)
-
-        lines.append(f"**{label}**\n")
-
-        if is_mech:
-            lines.append(
-                "*All 550 pathway scores are exactly zero under mechanistic-only propagation. "
-                "Pathway nodes are structurally unreachable from seed genes through mechanistic "
-                "edges alone; gene-to-pathway connectivity requires Pathway Contribution bridge "
-                "edges. P@10 = 0.00, Enrichment@10 = 0×.*\n"
-            )
-            continue
-
-        ranked = metrics.get('top_50', [])
-        if not ranked:
-            lines.append(f"*[No top_50 entries found in {arm} metrics file.]*\n")
-            continue
-
-        headers = ["Rank", "Pathway name", "SAB", "Score (degree_norm)", "Members", "Ref."]
-        rows = []
-        for i, entry in enumerate(ranked[:10], 1):
-            rows.append([
-                i,
-                entry['name'],
-                entry.get('sab', '—'),
-                fmt_score(entry['degree_norm']),
-                entry.get('member_gene_count', '—'),
-                yes_no(entry.get('in_chd_set', False))
-            ])
-        lines.append(md_table(headers, rows))
-        lines.append("\n")
-
+def render_st3(cohorts):
+    lines = ["### ST3: Top 20 pathways by BIFO-PPR score in the KF cohorts", "",
+        "Pathways are ordered by descending degree_norm in the complete scored universe. "
+        "The calibration rank uses the same score ordering after applying the recorded null_calibrated flag. "
+        "The rewiring null used 10,000 permutations. BH adjustment used the calibrated pathways within each cohort. "
+        "The minimum empirical p-value is 1/10,001. Equal q-values retain their ties. "
+        "A check mark identifies a member of the frozen 17-pathway cilia reference.", "",
+        "Earlier enrichment-method tables are preserved in the repository archive. "
+        "Their source reconciliation is described in ST5.", ""]
+    for cohort in cohorts.values():
+        lines.extend([f"**{cohort['label']}**", "",
+            f"{len(cohort['rows']):,} pathways scored; {len(cohort['calibrated']):,} pathways calibrated.", ""])
+        rows = [[r["score_rank"], r["name"], f"{float(r['degree_norm']):.3e}", number(r["null_z"]),
+                 probability(r["empirical_q"]), r["calibrated_score_rank"] or "NA",
+                 "✓" if truth(r["in_chd_set"]) else ""] for r in cohort["rows"][:20]]
+        lines.extend([table(["Score rank", "Pathway", "degree_norm", "Null z", "BH q", "Calibration rank", "Cilia ref."], rows), ""])
+        excluded = [r["name"] for r in cohort["rows"] if not truth(r["null_calibrated"])]
+        lines.extend(["NA identifies " + ", ".join(excluded) +
+            ". Its signal-to-null-mean ratio exceeds the recorded calibration threshold of 10.", ""])
     return "\n".join(lines)
 
-# =============================================================================
-# ST2 — Baseline enrichment comparison, curated CHD benchmark
-# Source: baseline_comparison.csv
-# Columns: method, rank, concept_id, name, sab, in_chd_set, stat,
-#          bh_adjusted_p, neg_log10_bh_p, overlap_or_es, pathway_size
-# =============================================================================
 
-def build_ST2():
-    print("Building ST2...")
-    lines = []
-    lines.append("### ST2 — Baseline enrichment method comparison, curated CHD benchmark\n")
-    lines.append(
-        "Top-20 ranked pathways under each enrichment method, evaluated on the identical "
-        "550-pathway universe. CHD reference pathways marked with ✓. "
-        "Score/stat column: degree_norm for B0 and B4; hypergeometric stat for B1/B2; "
-        "enrichment score for B3/B3b.\n"
-    )
-
-    bc_path = os.path.join(CHD_BENCHMARK, "baseline_comparison.csv")
-    check_path(bc_path, "chd baseline_comparison.csv")
-    bc = pd.read_csv(bc_path)
-
-    print(f"  Available methods: {sorted(bc['method'].unique().tolist())}")
-
-    method_order = [
-        ('degree_overlap',      'B0 — Degree-weighted seed overlap'),
-        ('seed_fisher',         'B1 — Seed-only Fisher (hypergeometric)'),
-        ('neighborhood_fisher', 'B2 — 1-hop neighborhood Fisher'),
-        ('raw_ppr_gsea',        'B3 — Raw PPR preranked GSEA'),
-        ('cond_ppr_gsea',       'B3b — Conditioned PPR preranked GSEA'),
-        ('bifo_full',           'B4 — BIFO full-arm (degree_norm)'),
-    ]
-
-    headers = ["Rank", "Pathway name", "SAB", "Score / stat", "Members", "Ref."]
-
-    for method_key, method_label in method_order:
-        subset = bc[bc['method'] == method_key].sort_values('rank').head(20)
-        if subset.empty:
-            lines.append(f"**{method_label}**\n")
-            lines.append(f"*[Method key '{method_key}' not found. "
-                        f"Available: {sorted(bc['method'].unique().tolist())}]*\n")
-            continue
-
-        lines.append(f"**{method_label}**\n")
-        rows = []
-        for _, row in subset.iterrows():
-            # Use stat if available, else overlap_or_es
-            score = row.get('stat') if pd.notna(row.get('stat', float('nan'))) \
-                    else row.get('overlap_or_es', '—')
-            rows.append([
-                int(row['rank']),
-                row['name'],
-                row.get('sab', '—'),
-                fmt_score(score),
-                int(row['pathway_size']) if pd.notna(row.get('pathway_size', float('nan'))) else '—',
-                yes_no(row.get('in_chd_set', False))
-            ])
-        lines.append(md_table(headers, rows))
-        lines.append("\n")
-
-    return "\n".join(lines)
-
-# =============================================================================
-# ST3 — Top-20 ranked pathways per method, KF-CHD and KF-NBL
-# Source: baseline_comparison.csv from each cohort results directory
-# =============================================================================
-
-def build_ST3():
-    print("Building ST3...")
-    lines = []
-    lines.append("### ST3 — Top-20 ranked pathways per method, KF-CHD and KF-NBL cohorts\n")
-    lines.append(
-        "Five enrichment methods evaluated in discovery mode (no reference pathway "
-        "pre-specified). KF-CHD: 5,124 pathways scored; KF-NBL: 5,203 pathways scored. "
-        "Cilia reference pathways marked with ✓.\n"
-    )
-
-    method_order = [
-        ('seed_fisher',         'Seed Fisher corrected (B1)'),
-        ('neighborhood_fisher', 'Neighborhood Fisher (B2)'),
-        ('raw_ppr_gsea',        'Raw PPR GSEA (B3)'),
-        ('cond_ppr_gsea',       'Conditioned PPR GSEA (B3b)'),
-        ('bifo_full',           'BIFO full-arm (B4)'),
-    ]
-
-    cohorts = [
-        ('KF-CHD', KF_CHD_RESULTS),
-        ('KF-NBL', KF_NBL_RESULTS),
-    ]
-
-    headers = ["Rank", "Pathway name", "SAB", "Score / stat", "Members", "Cilia ref."]
-
-    for cohort_label, results_dir in cohorts:
-        bc_path = os.path.join(results_dir, "baseline_comparison.csv")
-        check_path(bc_path, f"{cohort_label} baseline_comparison.csv")
-        bc = pd.read_csv(bc_path)
-        print(f"  {cohort_label} methods: {sorted(bc['method'].unique().tolist())}")
-
-        lines.append(f"**{cohort_label}**\n")
-
-        for method_key, method_label in method_order:
-            subset = bc[bc['method'] == method_key].sort_values('rank').head(20)
-            if subset.empty:
-                lines.append(f"*{method_label}* — method key '{method_key}' not found\n")
-                continue
-
-            lines.append(f"*{method_label}*\n")
-            rows = []
-            for _, row in subset.iterrows():
-                score = row.get('stat') if pd.notna(row.get('stat', float('nan'))) \
-                        else row.get('overlap_or_es', '—')
-                # cilia ref flag — try in_chd_set (present in both cohort files per header)
-                cilia = yes_no(row.get('in_chd_set', False))
-                rows.append([
-                    int(row['rank']),
-                    row['name'],
-                    row.get('sab', '—'),
-                    fmt_score(score),
-                    int(row['pathway_size']) if pd.notna(row.get('pathway_size', float('nan'))) else '—',
-                    cilia
-                ])
-            lines.append(md_table(headers, rows))
-            lines.append("\n")
-
-    return "\n".join(lines)
-
-# =============================================================================
-# ST4 — Full cilia pathway cluster ranking under BIFO, KF-CHD and KF-NBL
-# Source: pathway_scores_standard.csv from each cohort
-# Columns: concept_id, name, sab, direct, member_mean, member_max, degree_norm,
-#          local_bg, direct_raw, raw_vs_cond_delta, member_gene_count, degree,
-#          degree_flag, in_chd_set, contributing_seeds
-# Cilia pathways identified by in_chd_set flag OR name pattern
-# =============================================================================
-
-CILIA_TERMS = [
-    'ciliopath', 'ciliar', 'intraflagellar', 'joubert', 'bardet-biedl',
-    'bardet biedl', 'primary ciliary', 'cilium assembly', 'cilium',
-    ' cilia', 'hedgehog signaling', 'hedgehog pathway',
-    'nephronophthisis', 'meckel', 'alstrom', 'senior-loken',
-    'bbsome', 'leber congenital amaurosis'
-]
-
-def is_cilia(name):
-    n = str(name).lower()
-    return any(t in n for t in CILIA_TERMS)
-
-def build_ST4():
-    print("Building ST4...")
-    lines = []
-    lines.append("### ST4 — Full cilia pathway cluster ranking under BIFO, KF-CHD and KF-NBL\n")
-    lines.append(
-        "All cilia, ciliopathy, and hedgehog pathway annotations in the scored universe "
-        "identified by name pattern matching, ordered by KF-CHD BIFO rank. "
-        "Score = degree_norm. Hub-flagged pathways (degree_flag = True) are high-degree "
-        "graph hubs not driven by specific cilia signal.\n"
-    )
-
-    chd_path = os.path.join(KF_CHD_RESULTS, "pathway_scores_standard.csv")
-    nbl_path = os.path.join(KF_NBL_RESULTS, "pathway_scores_standard.csv")
-    check_path(chd_path, "KF-CHD pathway_scores_standard.csv")
-    check_path(nbl_path, "KF-NBL pathway_scores_standard.csv")
-
-    chd = pd.read_csv(chd_path)
-    nbl = pd.read_csv(nbl_path)
-
-    # Rank by degree_norm descending
-    chd = chd.sort_values('degree_norm', ascending=False).reset_index(drop=True)
-    chd['bifo_rank'] = chd.index + 1
-
-    nbl = nbl.sort_values('degree_norm', ascending=False).reset_index(drop=True)
-    nbl['bifo_rank'] = nbl.index + 1
-
-    # Identify cilia pathways: in_chd_set==True OR name matches pattern
-    chd_cilia = chd[chd['name'].apply(is_cilia) | chd['in_chd_set'].astype(str).str.lower().eq('true')].copy()
-
-    print(f"  CHD cilia pathways identified: {len(chd_cilia)}")
-
-    if chd_cilia.empty:
-        lines.append("*[No cilia pathways identified. Check CILIA_TERMS in script.]*\n")
-        return "\n".join(lines)
-
-    # NBL lookup by concept_id
-    nbl_idx = nbl.set_index('concept_id')
-
-    headers = [
-        "Pathway name", "Source DB",
-        "KF-CHD rank", "KF-CHD score",
-        "KF-NBL rank", "KF-NBL score",
-        "Members", "Hub"
-    ]
+def render_st4(cohorts):
+    lines = ["### ST4: Cilia reference pathways in the frozen 10,000-permutation results", "",
+        "All 17 reference pathways occur in both scored universes. Rows are ordered by KF-CHD null z. "
+        "Score ranks refer to the complete scored universe. Negative z-values indicate scores below the rewiring-null mean. "
+        "ST5 provides full precision scores, empirical p-values and BH-adjusted q-values.", ""]
+    chd, nbl = cohorts["kf_chd"], cohorts["kf_nbl"]
+    nbl_by_id = {r["concept_id"]: r for r in nbl["rows"]}
+    ref_rows = sorted([r for r in chd["rows"] if r["concept_id"] in chd["references"]],
+                      key=lambda r: (-float(r["null_z"]), r["concept_id"]))
     rows = []
-    for _, row in chd_cilia.sort_values('bifo_rank').iterrows():
-        cui = row['concept_id']
-        if cui in nbl_idx.index:
-            nbl_rank  = int(nbl_idx.loc[cui, 'bifo_rank'])
-            nbl_score = fmt_score(nbl_idx.loc[cui, 'degree_norm'])
-        else:
-            nbl_rank  = '—'
-            nbl_score = '—'
-        hub = yes_no(row.get('degree_flag', False))
-        rows.append([
-            row['name'],
-            row.get('sab', '—'),
-            int(row['bifo_rank']),
-            fmt_score(row['degree_norm']),
-            nbl_rank,
-            nbl_score,
-            int(row['member_gene_count']) if pd.notna(row.get('member_gene_count', float('nan'))) else '—',
-            hub
-        ])
+    for r in ref_rows:
+        n = nbl_by_id[r["concept_id"]]
+        rows.append([r["name"], r["score_rank"], f"{float(r['degree_norm']):.3e}", number(r["null_z"]),
+                     n["score_rank"], f"{float(n['degree_norm']):.3e}", number(n["null_z"])])
+    lines.append(table(["Pathway", "CHD rank", "CHD score", "CHD null z", "NBL rank", "NBL score", "NBL null z"], rows))
+    return "\n".join(lines) + "\n"
 
-    lines.append(md_table(headers, rows))
-    lines.append("\n")
-    lines.append(
-        f"*{len(rows)} cilia-related pathways identified across "
-        f"{len(chd):,} scored pathways (KF-CHD universe).*\n"
-    )
 
-    return "\n".join(lines)
+def render_st5():
+    return "\n".join(["### ST5: Full cohort pathway scores and source reconciliation", "",
+        "The complete BIFO-PPR pathway tables are supplied as "
+        "`supplementary_data_ST5a_kf_chd_pathway_scores.csv` and "
+        "`supplementary_data_ST5b_kf_nbl_pathway_scores.csv` in `data/frozen_10k/`. "
+        "They contain the pathway identifier, source, membership count, score rank, calibration rank, null-z rank, "
+        "degree_norm, null parameters, empirical p-value, BH-adjusted q-value and cilia reference flag.", "",
+        "The associated `manifest.json` records the source commit and SHA-256 hashes for the source exports and aggregate inputs. "
+        "The tables were generated by `scripts/generate_supp_tables.py` from analysis commit "
+        f"`{SOURCE_COMMIT}`.", "", "**Comparison-source reconciliation**", "",
+        "The frozen cohort `baseline_comparison.csv` files retain earlier Fisher ranks and an earlier pathway universe. "
+        "The previous ST3 enrichment-method blocks and ST5 comparison descriptions are preserved in "
+        "`archive/supplementary_prior_10k_reconciliation.md`. "
+        "A current comparison requires a corrected Fisher export matched to the canonical pathway identifiers and seed universe. "
+        "The ST5 files supplied with this revision contain the verified BIFO-PPR results.", ""])
 
-# =============================================================================
-# MAIN
-# =============================================================================
 
-if __name__ == '__main__':
-    out = []
-    out.append("## Supplementary Tables ST1–ST4\n")
-    out.append("*Generated by generate_supp_tables.py — review before pasting into 07.supplementary.md*\n")
-    out.append("\n---\n")
-    out.append(build_ST1())
-    out.append("\n---\n")
-    out.append(build_ST2())
-    out.append("\n---\n")
-    out.append(build_ST3())
-    out.append("\n---\n")
-    out.append(build_ST4())
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data-directory", type=Path, default=ROOT / "data/frozen_10k")
+    parser.add_argument("--import-frozen", type=Path, help="Pinned analysis checkout or verified downloaded file tree")
+    parser.add_argument("--update-supplement", action="store_true")
+    parser.add_argument("--output", type=Path, default=ROOT / "output/supp_tables_ST1_ST5.md")
+    args = parser.parse_args()
+    if args.import_frozen:
+        import_frozen(args.import_frozen, args.data_directory)
+    manifest = json.loads((args.data_directory / "manifest.json").read_text())
+    if manifest["source_commit"] != SOURCE_COMMIT:
+        raise ValueError("Input provenance differs from the pinned analysis commit")
+    for entry in manifest["files"]:
+        if sha256(args.data_directory / entry["path"]) != entry["sha256"]:
+            raise ValueError(f"Input hash mismatch: {entry['path']}")
+    cohorts = {c: load_cohort(args.data_directory, c) for c in COHORTS}
+    content = "\n".join([render_benchmark_tables(), render_st3(cohorts), render_st4(cohorts), render_st5()])
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(content, encoding="utf-8")
+    for letter, (name, cohort) in zip("ab", cohorts.items()):
+        fields = ["score_rank", "calibrated_score_rank", "null_z_rank"] + FIELDS
+        destination = args.data_directory / f"supplementary_data_ST5{letter}_{name}_pathway_scores.csv"
+        write_csv(destination, fields, cohort["rows"])
+    if args.update_supplement:
+        path = ROOT / "content/07.supplementary.md"
+        original = path.read_text()
+        start, end = original.index("### ST1:"), original.index("### ST6:")
+        path.write_text(original[:start] + content + "\n" + original[end:], encoding="utf-8")
+    for name, cohort in cohorts.items():
+        print(f"{name}: {len(cohort['rows'])} scored, {len(cohort['calibrated'])} calibrated, "
+              f"{len(cohort['references'])} reference pathways")
+    print(f"Wrote {args.output}")
 
-    with open(OUTPUT_FILE, 'w') as f:
-        f.write("\n".join(out))
 
-    print(f"\nDone. Output written to: {OUTPUT_FILE}")
-    print("Check for any lines containing '[' which indicate missing data or key mismatches.")
+if __name__ == "__main__":
+    main()

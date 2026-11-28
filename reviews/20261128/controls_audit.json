@@ -1,0 +1,29 @@
+{
+  "source_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+  "controls": {
+    "c4_notch": {
+      "n_pathways_scored": 550,
+      "n_chd_in_reference": 11,
+      "top10_precision": 0.5,
+      "top10_enrichment_ratio": 25.0,
+      "mean_rank_chd_cond": 72.72727272727273,
+      "mean_rank_chd_raw": 41.18181818181818,
+      "rank_improvement_cond_vs_raw": -31.545454545454554,
+      "average_precision": 0.45033629017054905,
+      "source_pathway_rank": 1
+    },
+    "c4_mapk": {
+      "n_pathways_scored": 550,
+      "n_chd_in_reference": 10,
+      "top10_precision": 0.1,
+      "top10_enrichment_ratio": 5.500000000000001,
+      "mean_rank_chd_cond": 148.7,
+      "mean_rank_chd_raw": 94.3,
+      "rank_improvement_cond_vs_raw": -54.39999999999999,
+      "average_precision": 0.17385837796792505,
+      "source_pathway_rank": 1
+    }
+  },
+  "rank_comparison_definition": "Raw direct PPR ranks minus conditioned degree-normalized ranks. This comparison combines conditioning and normalization.",
+  "status": "passed"
+}

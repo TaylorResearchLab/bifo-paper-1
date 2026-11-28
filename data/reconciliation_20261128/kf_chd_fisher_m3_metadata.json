@@ -1,0 +1,32 @@
+{
+  "cohort": "kf_chd",
+  "gmt_files": [
+    "h.all.v7.4.symbols.gmt",
+    "c2.cp.v7.4.symbols.gmt"
+  ],
+  "maf_tier": "M3",
+  "max_size": 300,
+  "min_size": 8,
+  "n_background_genes": 12756,
+  "n_pathways_tested": 2619,
+  "n_q_lt_001": 47,
+  "n_q_lt_01": 86,
+  "n_q_lt_05": 137,
+  "n_seeds_dropped_no_pathway": 206,
+  "n_seeds_input": 1305,
+  "n_seeds_used": 1099,
+  "pathway_prefixes": [
+    "HALLMARK_",
+    "REACTOME_",
+    "KEGG_",
+    "WP_",
+    "BIOCARTA_",
+    "PID_"
+  ],
+  "wp_ciliopathies_n_pathway": 184,
+  "wp_ciliopathies_n_seeds_in_pathway": 61,
+  "wp_ciliopathies_odds_ratio": 5.510706956780551,
+  "wp_ciliopathies_p_value": 2.7615445562349346e-21,
+  "wp_ciliopathies_q_value": 7.232485192779294e-18,
+  "wp_ciliopathies_rank": 1
+}
