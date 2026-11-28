@@ -1,0 +1,56 @@
+{
+  "cohort": "kf_chd",
+  "maf_tier": "M3",
+  "n_pathways_bifo": 1988,
+  "n_pathways_fisher": 2619,
+  "n_pathways_intersection": 1988,
+  "reference_pathways": [
+    {
+      "bifo_null_z": 13.238322243060727,
+      "bifo_rank": 1,
+      "fisher_n_pathway": 184,
+      "fisher_n_seeds_in_pathway": 61,
+      "fisher_odds_ratio": 5.51071,
+      "fisher_q_value": 7.232490000000001e-18,
+      "fisher_rank": 1,
+      "pathway_id": "WP_CILIOPATHIES"
+    },
+    {
+      "bifo_null_z": 10.606264264622297,
+      "bifo_rank": 2,
+      "fisher_n_pathway": 246,
+      "fisher_n_seeds_in_pathway": 70,
+      "fisher_odds_ratio": 4.43762,
+      "fisher_q_value": 6.96871e-17,
+      "fisher_rank": 2,
+      "pathway_id": "REACTOME_DISEASES_OF_METABOLISM"
+    },
+    {
+      "bifo_null_z": 7.364726847654626,
+      "bifo_rank": 13,
+      "fisher_n_pathway": 77,
+      "fisher_n_seeds_in_pathway": 28,
+      "fisher_odds_ratio": 6.19341,
+      "fisher_q_value": 1.21196e-08,
+      "fisher_rank": 3,
+      "pathway_id": "WP_JOUBERT_SYNDROME"
+    },
+    {
+      "bifo_null_z": 3.998384269530179,
+      "bifo_rank": 33,
+      "fisher_n_pathway": 202,
+      "fisher_n_seeds_in_pathway": 37,
+      "fisher_odds_ratio": 2.42655,
+      "fisher_q_value": 0.000519879,
+      "fisher_rank": 36,
+      "pathway_id": "REACTOME_CILIUM_ASSEMBLY"
+    }
+  ],
+  "spearman_rho_full_intersection": 0.7510326205006498,
+  "topn_jaccard": {
+    "top_10": 0.25,
+    "top_100": 0.5384615384615384,
+    "top_250": 0.6025641025641025,
+    "top_30": 0.3333333333333333
+  }
+}

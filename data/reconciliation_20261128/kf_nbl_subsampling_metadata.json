@@ -1,0 +1,22 @@
+{
+  "alpha": 0.5,
+  "background_rate": 0.008268482490272374,
+  "cohort": "kf_nbl",
+  "n_boots": 500,
+  "pathway_universe": 2056,
+  "primary_run": {
+    "bifo_ap": 0.12546597212601132,
+    "bifo_p10": 0.2,
+    "boot_id": -1,
+    "seed_size": 1395,
+    "sf_ap": 0.14926520109145525,
+    "sf_p10": 0.3
+  },
+  "reference_size": 17,
+  "sampling_description": "Uniform seed subsampling without replacement within each draw. Each seed size has 500 stored draws. boot_id -1 denotes the full seed run.",
+  "seed_sizes": [
+    10,
+    20,
+    30
+  ]
+}

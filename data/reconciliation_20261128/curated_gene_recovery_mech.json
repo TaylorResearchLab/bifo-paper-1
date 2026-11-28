@@ -1,0 +1,56 @@
+{
+  "conditioned": {
+    "auprc": 0.1485592388229305,
+    "auroc": 0.9982675705429052,
+    "entropy": 4.769676108074777,
+    "localization": 0.004770791843917583,
+    "topk_100": 0.04,
+    "topk_50": 0.08
+  },
+  "graph_stats": {
+    "conditioned_propagating_edges": 9710,
+    "flow_class_distribution": {
+      "Genetic Regulatory Modulation": 20,
+      "Perturbational Effect": 1800,
+      "Protein Interaction": 6,
+      "Signal Termination": 484,
+      "Signal Transduction": 5786,
+      "Transcription": 1568,
+      "Translation": 46
+    },
+    "raw_concept_edges": 174352
+  },
+  "metadata_filtered": {
+    "auprc": 0.22147852147852148,
+    "auroc": 0.9997102960774089,
+    "entropy": 5.648174741741464,
+    "localization": 0.018275446354078097,
+    "topk_100": 0.05,
+    "topk_50": 0.1
+  },
+  "parameters": {
+    "alpha": 0.5,
+    "missing_heldout": [],
+    "missing_seeds": [],
+    "n_heldout_in_graph": 5,
+    "n_heldout_provided": 5,
+    "n_seeds_in_graph": 10,
+    "n_seeds_provided": 10
+  },
+  "random_sparsification_control": {
+    "auprc": 0.048560746809103134,
+    "auroc": 0.9817892114259227,
+    "entropy": 4.775401853697168,
+    "localization": 0.002866384661281943,
+    "topk_100": 0.02,
+    "topk_50": 0.04
+  },
+  "raw": {
+    "auprc": 0.22147852147852148,
+    "auroc": 0.9997102960774089,
+    "entropy": 5.727778839654352,
+    "localization": 0.014658712674831972,
+    "topk_100": 0.05,
+    "topk_50": 0.1
+  }
+}

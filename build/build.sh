@@ -12,16 +12,12 @@ export TZ=Etc/UTC
 export LC_ALL=en_US.UTF-8
 
 
-# Set DOCKER_RUNNING to true if docker is running, otherwise false.
-DOCKER_RUNNING="$(docker info &> /dev/null && echo "true" || (true && echo "false"))"
-
 # Set option defaults
 CI="${CI:-false}"
 BUILD_PDF="${BUILD_PDF:-true}"
 BUILD_DOCX="${BUILD_DOCX:-false}"
 BUILD_LATEX="${BUILD_LATEX:-false}"
 SPELLCHECK="${SPELLCHECK:-false}"
-MANUBOT_USE_DOCKER="${MANUBOT_USE_DOCKER:-$DOCKER_RUNNING}"
 # Pandoc's configuration is specified via files of option defaults
 # located in the $PANDOC_DATA_DIR/defaults directory.
 PANDOC_DATA_DIR="${PANDOC_DATA_DIR:-build/pandoc}"
@@ -46,42 +42,14 @@ pandoc --verbose \
   --defaults=common.yaml \
   --defaults=html.yaml
 
-# Create PDF output (unless BUILD_PDF environment variable equals "false")
-# If Docker is not available, use WeasyPrint to create PDF
-if [ "${BUILD_PDF}" != "false" ] && [ "${MANUBOT_USE_DOCKER}" != "true" ]; then
-  echo >&2 "Exporting PDF manuscript using WeasyPrint"
-  if [ -L images ]; then rm images; fi  # if images is a symlink, remove it
-  ln -s content/images
-  pandoc \
-    --data-dir="$PANDOC_DATA_DIR" \
-    --defaults=common.yaml \
-    --defaults=html.yaml \
-    --defaults=pdf-weasyprint.yaml
-  rm images
-fi
-
-# If Docker is available, use athenapdf to create PDF
-if [ "${BUILD_PDF}" != "false" ] && [ "${MANUBOT_USE_DOCKER}" == "true" ]; then
-  echo >&2 "Exporting PDF manuscript using Docker + Athena"
-  if [ "${CI}" = "true" ]; then
-    # Incease --delay for CI builds to ensure the webpage fully renders, even when the CI server is under high load.
-    # Local builds default to a shorter --delay to minimize runtime, assuming proper rendering is less crucial.
-    MANUBOT_ATHENAPDF_DELAY="${MANUBOT_ATHENAPDF_DELAY:-5000}"
-    echo >&2 "Continuous integration build detected. Setting athenapdf --delay=$MANUBOT_ATHENAPDF_DELAY"
-  fi
-  if [ -d output/images ]; then rm -rf output/images; fi  # if images is a directory, remove it
-  cp -R -L content/images output/
-  docker run \
-    --rm \
-    --shm-size=1g \
-    --volume="$(pwd)/output:/converted/" \
-    --security-opt=seccomp:unconfined \
-    arachnysdocker/athenapdf:2.16.0 \
-    athenapdf \
-    --delay=${MANUBOT_ATHENAPDF_DELAY:-1100} \
-    --pagesize=A4 \
-    manuscript.html manuscript.pdf
-  rm -rf output/images
+# Pandoc emits MathML. Local MathJax converts equations to SVG for WeasyPrint.
+if [ "${BUILD_PDF}" != "false" ]; then
+  echo >&2 "Exporting PDF manuscript with local MathJax and WeasyPrint"
+  python build/render_pdf.py \
+    --html output/manuscript.html \
+    --image-root content \
+    --standalone-html output/manuscript-local.html \
+    --output output/manuscript.pdf
 fi
 
 # Create DOCX output (if BUILD_DOCX environment variable equals "true")

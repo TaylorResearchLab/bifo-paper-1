@@ -6,3 +6,4 @@ build/citations.tsv
 __pycache__/
 .DS_Store
 updated_md.zip
+build/node_modules/

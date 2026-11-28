@@ -22,10 +22,9 @@ include-after-body:
 ### third-party plugins
 - build/plugins/analytics.html
 - build/plugins/hypothesis.html
-- build/plugins/mathjax.html
 #- build/plugins/scite.html
 variables:
   document-css: false
   math: ""
 html-math-method:
-  method: mathjax
+  method: mathml

@@ -47,6 +47,22 @@ jobs:
           auto-activate-base: false
           miniforge-version: latest
 
+      - name: Install Node.js for local equations
+        if: github.event.inputs.BUILD_PDF != 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install local equation renderer
+        if: github.event.inputs.BUILD_PDF != 'false'
+        run: npm ci --prefix build --ignore-scripts --no-audit --no-fund
+
+      - name: Verify frozen cohort results and supplement
+        run: |
+          python scripts/verify_10k_results.py --output "$RUNNER_TEMP/10k_numeric_audit.json"
+          python scripts/generate_supp_tables.py --update-supplement
+          git diff --exit-code -- content/07.supplementary.md data/frozen_10k/supplementary_data_ST5*.csv
+
       - name: Build Manuscript
         run: bash build/build.sh
 

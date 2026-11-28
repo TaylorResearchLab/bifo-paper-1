@@ -67,16 +67,35 @@ Because the build process is dependent on having the appropriate version of the 
 it is necessary to use the version specified in `environment.yml`.
 The latest `manubot` release on PyPI may not be compatible with the latest version of this rootstock repository.
 
-## Building PDFs
+## Building PDFs with local equation rendering
 
-If Docker is available, `build.sh` uses the [Athena](https://www.athenapdf.com/) [Docker image](https://hub.docker.com/r/arachnysdocker/athenapdf) to build the PDF.
-Otherwise, `build.sh` uses [WeasyPrint](https://weasyprint.org/) to build the PDF.
-It is common for WeasyPrint to generate many warnings and errors that can be safely ignored.
-Examples are shown below:
+The PDF build uses Pandoc's native MathML output. MathJax 3.2.2 converts each expression to SVG in a local Node.js process. WeasyPrint 53.4 embeds the SVG equations and figure images in the PDF. The renderer accepts embedded data URLs only. It also writes `output/manuscript-local.html` as a self-contained review copy.
 
-```text
-WARNING: Ignored `pointer-events: none` at 3:16, unknown property.
-WARNING: Ignored `font-display:auto` at 1:53114, descriptor not supported.
-ERROR: Failed to load font at "https://use.fontawesome.com/releases/v5.7.2/webfonts/fa-brands-400.eot#iefix"
-WARNING: Expected a media type, got only/**/screen
+Install Node.js 20 or later, activate the manuscript Python environment and install the locked rendering dependencies from the repository root.
+
+```sh
+npm ci --prefix build --ignore-scripts --no-audit --no-fund
+bash build/build.sh
 ```
+
+Set `BUILD_PDF=false` for HTML only. The GitHub Actions workflow uses the same renderer. `build/render_pdf.py` records tool versions, figure and equation counts, page count, source and output SHA-256 hashes, and the resource policy in `output/manuscript.render.json`.
+
+The build needs network access to install dependencies. Equation conversion and PDF generation operate locally with the locked MathJax package and embedded figures.
+
+### Cached references
+
+`content/manual-references.json` contains the 23 references from the previously compiled manuscript and the DOI metadata for the separately published BIFO ontology preprint. Manubot loads these records through its standard manual-reference mechanism. This preserves citation identities and allows the current bibliography to build from local metadata. A new citation needs a corresponding verified bibliographic record.
+
+### Reproducing the November 2026 review build
+
+The build uses Pandoc 2.19.2, the Manubot commit pinned in `environment.yml`, MathJax 3.2.2, WeasyPrint 53.4, pydyf 0.5.0 and lxml 6.1.1. The Node dependencies are pinned with integrity hashes in `build/package-lock.json`. The review environment used Node.js 24.22.3, Python 3.12.14 and PyYAML 6.0.2 for Python 3.12 compatibility. CI selects Node.js 20. The repository Conda environment retains its Python 3.11 and PyYAML 6.0 pins. Equations, figures and references come from the same source files in both environments. System font and Pango versions may affect page breaks, so output hashes are recorded for each build.
+
+For numerical provenance, verify the cohort aggregates and regenerate the supplement before building.
+
+```sh
+python scripts/verify_10k_results.py --output /tmp/bifo-10k-audit.json
+python scripts/generate_supp_tables.py --update-supplement
+bash build/build.sh
+```
+
+The first two commands use only the Python standard library. They read committed pathway aggregates. They do not run graph propagation or permutations. CI also checks that supplementary regeneration leaves the committed manuscript tables and ST5 CSV files unchanged.

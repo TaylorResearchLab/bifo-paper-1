@@ -1,0 +1,157 @@
+{
+  "bh_family": "Finite empirical p-values on rows with null_calibrated=True",
+  "calibration_rule": "Observed degree_norm divided by the null mean is at most 10",
+  "cohorts": {
+    "kf_chd": {
+      "calibrated": 1987,
+      "calibration_exclusions": [
+        {
+          "concept_id": "MSIGDB:M27006",
+          "member_gene_count": 8,
+          "name": "REACTOME_TERMINAL_PATHWAY_OF_COMPLEMENT",
+          "score_to_null_mean": 10.896894095117782
+        }
+      ],
+      "ciliopathies": {
+        "concept_id": "MSIGDB:M39880",
+        "degree_norm": 2.299977323877757e-06,
+        "empirical_p": 9.999000099990002e-05,
+        "empirical_q": 0.0060206100602061005,
+        "null_z": 13.238322243060729,
+        "null_z_rank": 1,
+        "score_rank": 1
+      },
+      "empirical_p_floor": 9.999000099990002e-05,
+      "empirical_p_floor_fraction": "1/10001",
+      "maximum_absolute_bh_error": 0.0,
+      "maximum_absolute_z_error": 0.0,
+      "minimum_p_ties": 33,
+      "minimum_q_ties": 33,
+      "parameters": {
+        "n_chd_reference": 17,
+        "n_permutations": 10000,
+        "n_seeds_effective": 1276.0,
+        "n_seeds_provided": 1276,
+        "null_type": "membership-rewiring",
+        "ppr_alpha": 0.5,
+        "random_seed": 42,
+        "score_variant": "degree_norm"
+      },
+      "q_below_0_01": 40,
+      "q_below_0_05": 92,
+      "reference_pathways": 17,
+      "scored": 1988,
+      "status": "pass"
+    },
+    "kf_nbl": {
+      "calibrated": 2055,
+      "calibration_exclusions": [
+        {
+          "concept_id": "MSIGDB:M27006",
+          "member_gene_count": 8,
+          "name": "REACTOME_TERMINAL_PATHWAY_OF_COMPLEMENT",
+          "score_to_null_mean": 10.519531814597466
+        }
+      ],
+      "ciliopathies": {
+        "concept_id": "MSIGDB:M39880",
+        "degree_norm": 2.184283123174937e-06,
+        "empirical_p": 9.999000099990002e-05,
+        "empirical_q": 0.025684931506849317,
+        "null_z": 13.113573977864261,
+        "null_z_rank": 1,
+        "score_rank": 1
+      },
+      "empirical_p_floor": 9.999000099990002e-05,
+      "empirical_p_floor_fraction": "1/10001",
+      "maximum_absolute_bh_error": 0.0,
+      "maximum_absolute_z_error": 0.0,
+      "minimum_p_ties": 8,
+      "minimum_q_ties": 8,
+      "parameters": {
+        "n_chd_reference": 17,
+        "n_permutations": 10000,
+        "n_seeds_effective": 1395.0,
+        "n_seeds_provided": 1395,
+        "null_type": "membership-rewiring",
+        "ppr_alpha": 0.5,
+        "random_seed": 42,
+        "score_variant": "degree_norm"
+      },
+      "q_below_0_01": 0,
+      "q_below_0_05": 60,
+      "reference_pathways": 17,
+      "scored": 2056,
+      "status": "pass"
+    }
+  },
+  "rank_definition": "One plus the count of strictly greater values; ties retain the minimum rank",
+  "scope": "Aggregate arithmetic, provenance and copied values; existing propagation and permutations reused",
+  "script": "scripts/verify_10k_results.py",
+  "script_sha256": "b1d6c9a60a507d1c60d9c22e8869865f0eb957882880564680f428650ae099a1",
+  "source_commit": "0d18047c67d764cde82f47e738f63838eb014f68",
+  "source_files": [
+    {
+      "aggregate_hash_verified": true,
+      "original_bytes_verified": true,
+      "path": "kf_chd_pathways.csv",
+      "sha256": "cb56d7c9906252c18a4e5650db3efb651dd6461d70fdaf782b74488a4f6aeaba",
+      "source_git_blob": "e11db4321bea2011cbd64835255a07a1e4bfbba0",
+      "source_path": "results/kf_chd/pathway_scores_standard.csv",
+      "source_sha256": "523a4e0d5ff4fd5987fa6e590e69ac83bdc69ac9d551ecdad49dbe99c6ebbe4b",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/kf_chd/pathway_scores_standard.csv"
+    },
+    {
+      "aggregate_hash_verified": true,
+      "original_bytes_verified": true,
+      "path": "kf_chd_metrics.json",
+      "sha256": "f17d309f0baa5457abc6c23df5d0ff40e6a67c3a4c2f4158a3f96c45a948689f",
+      "source_git_blob": "52575f19fc542619511cc311401291f84a54916b",
+      "source_path": "results/kf_chd/pathway_metrics_standard.json",
+      "source_sha256": "a231b38d16b005f847fa508a415d44b1c280337c034a44803d660a8ee88b8d7e",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/kf_chd/pathway_metrics_standard.json"
+    },
+    {
+      "aggregate_hash_verified": true,
+      "original_bytes_verified": true,
+      "path": "kf_chd_cilia_reference.txt",
+      "sha256": "edbd3219af6c43e958888ae69ffe96eefa4405df96462bfd09f63b57cf158de7",
+      "source_git_blob": "45e96a784134070fdb8661c58a83ebec098e26c8",
+      "source_path": "data/cohorts/chd/kf_chd_cilia_reference.txt",
+      "source_sha256": "edbd3219af6c43e958888ae69ffe96eefa4405df96462bfd09f63b57cf158de7",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/data/cohorts/chd/kf_chd_cilia_reference.txt"
+    },
+    {
+      "aggregate_hash_verified": true,
+      "original_bytes_verified": true,
+      "path": "kf_nbl_pathways.csv",
+      "sha256": "a13ce0f66cbc4ace54e7e75856e821dc30bacb81289a8a9442e25cd87bec0edd",
+      "source_git_blob": "c60056f32aa5700f4390f3eb8fc7fe4c498eb4b1",
+      "source_path": "results/kf_nbl/pathway_scores_standard.csv",
+      "source_sha256": "f61d1ea3438c98e4bbb76606280048584111dbb8f2fb564d9c6ddcbe0454efca",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/kf_nbl/pathway_scores_standard.csv"
+    },
+    {
+      "aggregate_hash_verified": true,
+      "original_bytes_verified": true,
+      "path": "kf_nbl_metrics.json",
+      "sha256": "a91d003a1af575f79a4fbae8034dc420528c5e08111c228e6bdfd27639746512",
+      "source_git_blob": "f08c642ab0e3350bf808325b15c10799efda9370",
+      "source_path": "results/kf_nbl/pathway_metrics_standard.json",
+      "source_sha256": "08b6d0be92320d7e96bde7fc576957c3970ca9bc6cd0a571529f4460f086bd20",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/results/kf_nbl/pathway_metrics_standard.json"
+    },
+    {
+      "aggregate_hash_verified": true,
+      "original_bytes_verified": true,
+      "path": "kf_nbl_cilia_reference.txt",
+      "sha256": "edbd3219af6c43e958888ae69ffe96eefa4405df96462bfd09f63b57cf158de7",
+      "source_git_blob": "45e96a784134070fdb8661c58a83ebec098e26c8",
+      "source_path": "data/cohorts/nbl/kf_nbl_cilia_reference.txt",
+      "source_sha256": "edbd3219af6c43e958888ae69ffe96eefa4405df96462bfd09f63b57cf158de7",
+      "source_url": "https://github.com/TaylorResearchLab/bifo-graph/blob/0d18047c67d764cde82f47e738f63838eb014f68/data/cohorts/nbl/kf_nbl_cilia_reference.txt"
+    }
+  ],
+  "source_repository": "TaylorResearchLab/bifo-graph",
+  "status": "pass"
+}

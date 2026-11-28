@@ -1,0 +1,9 @@
+{
+  "name": "bifo-manuscript-rendering",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local equation rendering for manuscript PDFs",
+  "dependencies": {
+    "mathjax-full": "3.2.2"
+  }
+}
